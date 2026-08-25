@@ -98,13 +98,14 @@
       ],
       maxBoundsViscosity: 1.0, // 100% solid boundary: blocks scrolling beyond top and bottom of map
       zoomControl: false, // Positioned bottom-right for clean UI
+      preferCanvas: false, // Native SVG vectors eliminate canvas bitmap reposition displacement
       dragging: true, // Native smooth mouse click-and-drag and touch drag panning
       inertia: true, // Kinetic momentum gliding when dragging the map
       touchZoom: true, // Native pinch-to-zoom on touchscreens
       scrollWheelZoom: true, // Smooth mouse wheel zoom
       wheelPxPerZoomLevel: 60, // Smooth scroll progression
       zoomAnimation: true, // Native smooth zoom animation
-      fadeAnimation: true, // Smooth tile cross-fade without sudden pops
+      fadeAnimation: true, // Smooth tile cross-fade
       markerZoomAnimation: true,
     });
 

@@ -36,15 +36,42 @@ export async function loadLayers() {
 // Atomic set tracking in-flight layer fetches to prevent duplicate layer instantiation
 const inFlightRequests = new Set<number>();
 
-// Shared Canvas renderer instance per map to ensure all vector points render on a single surface
-let sharedRenderer: import('leaflet').Canvas | null = null;
+// Shared SVG renderer with patched update logic to eliminate pan ghosting
+let sharedSvgRenderer: import('leaflet').SVG | null = null;
 
-function getSharedRenderer(map: LeafletMap, L: typeof import('leaflet')) {
-  if (!sharedRenderer) {
-    sharedRenderer = L.canvas({ padding: 0.5 });
-    sharedRenderer.addTo(map);
+function getSharedSvgRenderer(map: LeafletMap, L: typeof import('leaflet')) {
+  if (!sharedSvgRenderer) {
+    // 2.0 padding = SVG is 5x5 screen sizes (plenty of room to pan without hitting the edge)
+    sharedSvgRenderer = L.svg({ padding: 2.0 });
+    
+    // Monkey-patch _update to prevent Leaflet from resetting the SVG position on every pan release
+    const originalUpdate = sharedSvgRenderer._update;
+    sharedSvgRenderer._update = function() {
+      if (this._map && this._bounds && this._zoom === this._map.getZoom()) {
+        const mapSize = this._map.getSize();
+        const mapMin = this._map.containerPointToLayerPoint([0, 0]);
+        const mapMax = mapMin.add(mapSize);
+        const mapBounds = (L as any).bounds(mapMin, mapMax);
+        
+        // Define a safe zone inside the SVG (e.g., 0.5 screen widths from the edge)
+        const safeMargin = mapSize.multiplyBy(0.5);
+        const safeBounds = (L as any).bounds(
+            this._bounds.min.add(safeMargin),
+            this._bounds.max.subtract(safeMargin)
+        );
+        
+        // If the current screen is safely inside the SVG bounds, skip the reposition/redraw!
+        if (safeBounds.contains(mapBounds)) {
+            return; // Eliminates the 1-frame position delta ghosting on pan release
+        }
+      }
+      
+      originalUpdate.call(this);
+    };
+
+    sharedSvgRenderer.addTo(map);
   }
-  return sharedRenderer;
+  return sharedSvgRenderer;
 }
 
 export async function showLayer(
@@ -80,6 +107,7 @@ export async function showLayer(
     }
 
     const style = layer.style_config || {};
+    const renderer = getSharedSvgRenderer(map, L);
     let geojsonLayer: L.GeoJSON;
 
     const onEachFeature = (feature: GeoJSON.Feature, featureLayer: import('leaflet').Layer) => {
@@ -89,12 +117,7 @@ export async function showLayer(
         },
         mouseover: (e: import('leaflet').LeafletMouseEvent) => {
           const target = e.target as any;
-          if (layer.type === 'point') {
-            target.setStyle({
-              radius: ((style.radius as number) || 7) + 2,
-              weight: ((style.weight as number) || 1.5) + 1,
-            });
-          } else if (target.setStyle) {
+          if (layer.type !== 'point' && target.setStyle) {
             target.setStyle({
               weight: ((style.weight as number) || 2) + 2,
               fillOpacity: Math.min(((style.fillOpacity as number) || 0.5) + 0.2, 1),
@@ -103,12 +126,7 @@ export async function showLayer(
         },
         mouseout: (e: import('leaflet').LeafletMouseEvent) => {
           const target = e.target as any;
-          if (layer.type === 'point') {
-            target.setStyle({
-              radius: (style.radius as number) || 7,
-              weight: (style.weight as number) || 1.5,
-            });
-          } else if (geojsonLayer) {
+          if (layer.type !== 'point' && geojsonLayer) {
             geojsonLayer.resetStyle(target);
           }
         },
@@ -119,20 +137,42 @@ export async function showLayer(
       geojsonLayer = L.geoJSON(geojsonData, {
         onEachFeature,
         pointToLayer: (_feature, latlng) => {
-          return L.circleMarker(latlng, {
-            radius: (style.radius as number) || 7,
-            fillColor: (style.fillColor as string) || '#3b82f6',
-            color: (style.color as string) || '#2563eb',
-            weight: (style.weight as number) || 1.5,
-            opacity: 1,
-            fillOpacity: (style.fillOpacity as number) || 0.85,
+          const radius = (style.radius as number) || 7;
+          const diameter = radius * 2;
+          const fillColor = (style.fillColor as string) || '#3b82f6';
+          const color = (style.color as string) || '#2563eb';
+          const weight = (style.weight as number) || 1.5;
+          const fillOpacity = (style.fillOpacity as number) || 0.85;
+
+          const html = `<div style="
+            width: ${diameter}px;
+            height: ${diameter}px;
+            background-color: ${fillColor};
+            border: ${weight}px solid ${color};
+            border-radius: 50%;
+            opacity: ${fillOpacity};
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+          " onmouseover="this.style.transform='scale(1.3)'; this.style.borderWidth='${weight + 1}px';" 
+             onmouseout="this.style.transform='scale(1)'; this.style.borderWidth='${weight}px';"></div>`;
+
+          const icon = L.divIcon({
+            html,
+            className: 'custom-point-icon',
+            iconSize: [diameter, diameter],
+            iconAnchor: [radius, radius]
           });
+
+          return L.marker(latlng, { icon });
         },
       });
     } else {
       geojsonLayer = L.geoJSON(geojsonData, {
+        renderer,
         onEachFeature,
         style: () => ({
+          renderer,
           color: (style.color as string) || '#3b82f6',
           weight: (style.weight as number) || 2,
           opacity: (style.opacity as number) || 1,

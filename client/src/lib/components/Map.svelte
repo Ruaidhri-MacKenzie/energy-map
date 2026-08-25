@@ -53,17 +53,13 @@
       } catch (e) {}
     }
 
-    // Create and add new tile layer with extensive buffering to eliminate zoom flashing
+    // Create and add new tile layer
     const newTileLayer = leafletLib.tileLayer(tileUrl, {
       attribution: tileAttribution,
       maxZoom,
       maxNativeZoom,
       subdomains,
-      keepBuffer: 16, // Generous tile buffer retention so tiles are kept in memory across zoom levels
-      updateWhenZooming: false, // Prevents redraw thrashing during zoom transitions
-      updateWhenIdle: true, // Only fetch new tiles when zoom/pan settles
-      updateInterval: 150,
-      crossOrigin: 'anonymous',
+      keepBuffer: 8,
     });
 
     newTileLayer.addTo(mapInstance);
@@ -71,7 +67,6 @@
     currentTileLayer = newTileLayer;
     currentBasemapId = selectedId;
 
-    // Update container background colors
     if (mapContainer) {
       mapContainer.style.backgroundColor = bgColor;
     }
@@ -103,20 +98,14 @@
       ],
       maxBoundsViscosity: 1.0, // 100% solid boundary: blocks scrolling beyond top and bottom of map
       zoomControl: false, // Positioned bottom-right for clean UI
-      preferCanvas: true, // Use HTML5 Canvas renderer for 60fps performance with real GIS points
       dragging: true, // Native smooth mouse click-and-drag and touch drag panning
+      inertia: true, // Kinetic momentum gliding when dragging the map
       touchZoom: true, // Native pinch-to-zoom on touchscreens
       scrollWheelZoom: true, // Smooth mouse wheel zoom
-      wheelDebounceTime: 120, // Coalesces rapid mouse wheel ticks to prevent rapid strobe zoom
-      wheelPxPerZoomLevel: 120, // Clean zoom progression per wheel notch
-      zoomSnap: 1, // Integer zoom levels prevent fractional tile alignment jitter
-      zoomDelta: 1,
-      doubleClickZoom: true,
-      boxZoom: true,
-      // Disable zoom and marker animations to completely prevent canvas scaling ghosting / double-point flashes
-      zoomAnimation: false,
-      markerZoomAnimation: false,
-      fadeAnimation: false,
+      wheelPxPerZoomLevel: 60, // Smooth scroll progression
+      zoomAnimation: true, // Native smooth zoom animation
+      fadeAnimation: true, // Smooth tile cross-fade without sudden pops
+      markerZoomAnimation: true,
     });
 
     mapInstance = map;
@@ -160,39 +149,12 @@
     height: 100%;
     min-height: 0;
     z-index: 0;
-    background-color: #e5e3df; /* Warm neutral matching OSM basemap land tone */
-  }
-
-  /* Set Leaflet map container and panes background to match the map theme with ZERO CSS transitions to prevent contrast flashes */
-  :global(.leaflet-container),
-  :global(.leaflet-pane),
-  :global(.leaflet-tile-pane),
-  :global(.leaflet-tile-container) {
-    background-color: inherit;
-    transition: none !important;
-  }
-
-  /* Solid tile opacity with no fade-in or loading transparency gaps */
-  :global(.leaflet-tile) {
-    opacity: 1 !important;
-    image-rendering: auto;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    transform: translate3d(0, 0, 0);
-  }
-
-  /* Prevent canvas scaling artifacts or ghosting during map movements */
-  :global(.leaflet-tile-container),
-  :global(.leaflet-zoom-animated),
-  :global(.leaflet-overlay-pane canvas),
-  :global(.leaflet-pane canvas) {
-    transition: none !important;
-    animation: none !important;
+    background-color: #e5e3df;
   }
 
   @media (prefers-color-scheme: dark) {
     .map-wrapper {
-      background-color: #12161a !important; /* Matches Carto Dark basemap tone */
+      background-color: #12161a;
     }
   }
 

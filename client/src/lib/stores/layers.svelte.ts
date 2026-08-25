@@ -80,8 +80,6 @@ export async function showLayer(
     }
 
     const style = layer.style_config || {};
-    const renderer = getSharedRenderer(map, L);
-
     let geojsonLayer: L.GeoJSON;
 
     const onEachFeature = (feature: GeoJSON.Feature, featureLayer: import('leaflet').Layer) => {
@@ -119,11 +117,9 @@ export async function showLayer(
 
     if (layer.type === 'point') {
       geojsonLayer = L.geoJSON(geojsonData, {
-        renderer,
         onEachFeature,
         pointToLayer: (_feature, latlng) => {
           return L.circleMarker(latlng, {
-            renderer,
             radius: (style.radius as number) || 7,
             fillColor: (style.fillColor as string) || '#3b82f6',
             color: (style.color as string) || '#2563eb',
@@ -135,10 +131,8 @@ export async function showLayer(
       });
     } else {
       geojsonLayer = L.geoJSON(geojsonData, {
-        renderer,
         onEachFeature,
         style: () => ({
-          renderer,
           color: (style.color as string) || '#3b82f6',
           weight: (style.weight as number) || 2,
           opacity: (style.opacity as number) || 1,

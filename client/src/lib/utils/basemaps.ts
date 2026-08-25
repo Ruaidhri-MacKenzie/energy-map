@@ -27,10 +27,11 @@ export const BASEMAPS: Record<string, BasemapOption> = {
     id: 'osm',
     name: 'OpenStreetMap',
     description: 'Detailed roads, towns, and terrain features',
-    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
     maxZoom: 19,
     maxNativeZoom: 19,
+    subdomains: ['a', 'b', 'c', 'd'],
     background: '#e5e3df',
     icon: 'street'
   },

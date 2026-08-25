@@ -39,9 +39,9 @@
         subdomains = ['a', 'b', 'c', 'd'];
         bgColor = '#12161a';
       } else {
-        tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-        tileAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-        subdomains = ['a', 'b', 'c'];
+        tileUrl = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png';
+        tileAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+        subdomains = ['a', 'b', 'c', 'd'];
         bgColor = '#e5e3df';
       }
     }

@@ -16,7 +16,7 @@
   let {
     layers,
     activeLayers,
-    selectedBasemap = 'default',
+    selectedBasemap = 'dark',
     onToggleLayer,
     onToggleAll,
     onSelectBasemap,
@@ -245,10 +245,10 @@
   .preview-satellite {
     background: #1e3a24;
   }
-  .preview-carto_light {
+  .preview-esri_light {
     background: #f2f3f4;
   }
-  .preview-carto_dark {
+  .preview-esri_dark {
     background: #181c24;
   }
   .preview-topo {

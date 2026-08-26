@@ -14,7 +14,7 @@
 
   let layers = $state<Layer[]>([]);
   let activeLayers = $state(new Set<number>());
-  let selectedBasemap = $state<string>('default');
+  let selectedBasemap = $state<string>('dark');
   let sidebarOpen = $state(true);
   let isMobile = $state(false);
   let mapInstance = $state<any>(null);

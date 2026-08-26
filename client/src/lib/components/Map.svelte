@@ -9,7 +9,7 @@
     onMapReady?: (map: L.Map, L: typeof import('leaflet')) => void;
   }
 
-  let { basemap = 'default', onMapReady }: Props = $props();
+  let { basemap = 'dark', onMapReady }: Props = $props();
 
   let mapContainer: HTMLDivElement;
   let mapInstance = $state<import('leaflet').Map | null>(null);
@@ -22,8 +22,7 @@
     if (!mapInstance || !leafletLib) return;
     if (currentBasemapId === selectedId && currentTileLayer) return;
 
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const option = BASEMAPS[selectedId] || BASEMAPS['default'];
+    const option = BASEMAPS[selectedId] || BASEMAPS['dark'];
 
     let tileUrl = option.url;
     let tileAttribution = option.attribution;
@@ -31,20 +30,6 @@
     let maxNativeZoom = option.maxNativeZoom || 19;
     let subdomains = option.subdomains || ['a', 'b', 'c'];
     let bgColor = option.background;
-
-    if (selectedId === 'default' || !tileUrl) {
-      if (prefersDark) {
-        tileUrl = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png';
-        tileAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
-        subdomains = ['a', 'b', 'c', 'd'];
-        bgColor = '#12161a';
-      } else {
-        tileUrl = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png';
-        tileAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
-        subdomains = ['a', 'b', 'c', 'd'];
-        bgColor = '#e5e3df';
-      }
-    }
 
     // Remove existing tile layer
     if (currentTileLayer) {

@@ -220,11 +220,11 @@
     background: #1e3a24;
     border-color: #122416;
   }
-  .preview-carto_light {
+  .preview-esri_light {
     background: #f2f3f4;
     border-color: #d1d5db;
   }
-  .preview-carto_dark {
+  .preview-esri_dark {
     background: #181c24;
     border-color: #0f1218;
   }

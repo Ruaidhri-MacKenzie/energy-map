@@ -57,13 +57,16 @@ export async function seedRealGIS() {
   const ukPlants = allRows.filter(r => r.country === 'GBR');
   console.log(`Successfully parsed ${ukPlants.length} real UK power plants from WRI.`);
 
-  // Group real plants by category
+  // Group real plants by category & primary fuel source
   const solarPlants = ukPlants.filter(r => r.primary_fuel === 'Solar');
   const windPlants = ukPlants.filter(r => r.primary_fuel === 'Wind');
-  const hydroPlants = ukPlants.filter(r => r.primary_fuel === 'Hydro' || r.primary_fuel === 'Wave and Tidal');
-  const thermalAndNuclear = ukPlants.filter(r => 
-    ['Nuclear', 'Gas', 'Biomass', 'Waste', 'Coal', 'Oil', 'Cogeneration', 'Storage'].includes(r.primary_fuel)
-  );
+  const nuclearPlants = ukPlants.filter(r => r.primary_fuel === 'Nuclear');
+  const gasPlants = ukPlants.filter(r => r.primary_fuel === 'Gas');
+  const biomassPlants = ukPlants.filter(r => r.primary_fuel === 'Biomass');
+  const wastePlants = ukPlants.filter(r => r.primary_fuel === 'Waste');
+  const storageAndOtherPlants = ukPlants.filter(r => ['Storage', 'Oil', 'Coal', 'Cogeneration'].includes(r.primary_fuel));
+  const hydroPlants = ukPlants.filter(r => r.primary_fuel === 'Hydro');
+  const tidalPlants = ukPlants.filter(r => r.primary_fuel === 'Wave and Tidal');
 
   // 3. Real UK Transmission Interconnectors (National Grid ESO & subsea HVDC corridors)
   const realTransmissionLines = [
@@ -398,29 +401,44 @@ export async function seedRealGIS() {
       0
     ).lastInsertRowid;
 
-    // LAYER 3: Thermal & Low-Carbon Power Stations
-    const thermalLayerId = insertLayer.run(
-      'UK Thermal & Nuclear Power Stations',
-      'Nuclear stations, gas-fired facilities, biomass plants, and grid-scale battery storage.',
+    // LAYER 3: Nuclear Power Stations
+    const nuclearLayerId = insertLayer.run(
+      'UK Nuclear Power Stations',
+      'Operating and strategic nuclear power stations delivering continuous, zero-carbon baseload electricity.',
       'point',
       JSON.stringify({
-        color: '#e11d48',
-        fillColor: '#fb7185',
-        fillOpacity: 0.9,
-        radius: 8,
+        color: '#be123c',
+        fillColor: '#f43f5e',
+        fillOpacity: 0.95,
+        radius: 8.5,
         weight: 2
       }),
       0
     ).lastInsertRowid;
 
-    // LAYER 4: Hydroelectric & Pumped Storage
-    const hydroLayerId = insertLayer.run(
-      'UK Hydroelectric & Pumped Storage',
-      'Conventional hydroelectric power stations and mountain pumped-storage schemes.',
+    // LAYER 4: Gas-Fired Power Stations
+    const gasLayerId = insertLayer.run(
+      'UK Gas-Fired Power Stations',
+      'Combined-cycle (CCGT) and open-cycle (OCGT) gas turbine generation facilities providing flexible grid power.',
       'point',
       JSON.stringify({
-        color: '#7c3aed',
-        fillColor: '#a78bfa',
+        color: '#c2410c',
+        fillColor: '#fb923c',
+        fillOpacity: 0.85,
+        radius: 7.5,
+        weight: 1.5
+      }),
+      0
+    ).lastInsertRowid;
+
+    // LAYER 5: Biomass & Bioenergy Plants
+    const biomassLayerId = insertLayer.run(
+      'UK Biomass & Bioenergy Plants',
+      'Commercial biomass generation units and sustainable bioenergy facilities across Great Britain.',
+      'point',
+      JSON.stringify({
+        color: '#15803d',
+        fillColor: '#4ade80',
         fillOpacity: 0.85,
         radius: 7,
         weight: 1.5
@@ -428,7 +446,67 @@ export async function seedRealGIS() {
       0
     ).lastInsertRowid;
 
-    // LAYER 5: Major Transmission Interconnectors
+    // LAYER 6: Energy from Waste Facilities
+    const wasteLayerId = insertLayer.run(
+      'UK Energy from Waste Facilities',
+      'Municipal and commercial energy-from-waste recovery and high-efficiency thermal incineration plants.',
+      'point',
+      JSON.stringify({
+        color: '#7e22ce',
+        fillColor: '#c084fc',
+        fillOpacity: 0.85,
+        radius: 6.5,
+        weight: 1.5
+      }),
+      0
+    ).lastInsertRowid;
+
+    // LAYER 7: Battery Storage & Standby Capacity
+    const storageLayerId = insertLayer.run(
+      'UK Battery Storage & Standby Capacity',
+      'Grid-scale battery energy storage systems (BESS), industrial cogeneration, and fast-start standby capacity.',
+      'point',
+      JSON.stringify({
+        color: '#0f766e',
+        fillColor: '#2dd4bf',
+        fillOpacity: 0.85,
+        radius: 7,
+        weight: 1.5
+      }),
+      0
+    ).lastInsertRowid;
+
+    // LAYER 8: Hydroelectric & Pumped Storage
+    const hydroLayerId = insertLayer.run(
+      'UK Hydroelectric & Pumped Storage',
+      'Conventional hydroelectric power stations, run-of-river schemes, and mountain pumped-storage facilities.',
+      'point',
+      JSON.stringify({
+        color: '#4338ca',
+        fillColor: '#818cf8',
+        fillOpacity: 0.85,
+        radius: 7,
+        weight: 1.5
+      }),
+      0
+    ).lastInsertRowid;
+
+    // LAYER 9: Marine, Wave & Tidal Energy
+    const tidalLayerId = insertLayer.run(
+      'UK Marine, Wave & Tidal Energy',
+      'Pioneering tidal stream turbines, subsea marine generation arrays, and offshore wave energy demonstrators.',
+      'point',
+      JSON.stringify({
+        color: '#0284c7',
+        fillColor: '#38bdf8',
+        fillOpacity: 0.95,
+        radius: 8.5,
+        weight: 2
+      }),
+      0
+    ).lastInsertRowid;
+
+    // LAYER 10: Major Transmission Interconnectors
     const transmissionLayerId = insertLayer.run(
       'UK Transmission & Interconnectors',
       'High-voltage subsea HVDC interconnectors and key national transmission corridors.',
@@ -442,7 +520,7 @@ export async function seedRealGIS() {
       0
     ).lastInsertRowid;
 
-    // LAYER 6: National Landscapes & Protected Areas
+    // LAYER 11: National Landscapes & Protected Areas
     const constraintLayerId = insertLayer.run(
       'UK Landscape Constraint Zones',
       'Designated National Parks and protected areas relevant to energy planning and environmental constraints.',
@@ -494,14 +572,39 @@ export async function seedRealGIS() {
       insertPlant(windLayerId, p);
     }
 
-    // Insert Thermal, Nuclear & Storage Plants
-    for (const p of thermalAndNuclear) {
-      insertPlant(thermalLayerId, p);
+    // Insert Nuclear Plants
+    for (const p of nuclearPlants) {
+      insertPlant(nuclearLayerId, p);
+    }
+
+    // Insert Gas Plants
+    for (const p of gasPlants) {
+      insertPlant(gasLayerId, p);
+    }
+
+    // Insert Biomass Plants
+    for (const p of biomassPlants) {
+      insertPlant(biomassLayerId, p);
+    }
+
+    // Insert Waste-to-Energy Plants
+    for (const p of wastePlants) {
+      insertPlant(wasteLayerId, p);
+    }
+
+    // Insert Battery Storage & Other Plants
+    for (const p of storageAndOtherPlants) {
+      insertPlant(storageLayerId, p);
     }
 
     // Insert Hydro Plants
     for (const p of hydroPlants) {
       insertPlant(hydroLayerId, p);
+    }
+
+    // Insert Marine, Wave & Tidal Plants
+    for (const p of tidalPlants) {
+      insertPlant(tidalLayerId, p);
     }
 
     // Insert Transmission Lines
@@ -584,7 +687,7 @@ export async function seedRealGIS() {
         co2_abatement_tons: 0,
         status: 'strategic-hub',
         summary: 'The national operational headquarters of Great British Energy, anchoring Aberdeen as Europe’s clean energy transition capital.',
-        details: 'GBE HQ coordinates nationwide public-private investments, supply chain localization, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.',
+        details: 'GBE HQ coordinates nationwide public-private investments, supply chain localisation, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.',
         partner_orgs: JSON.stringify(['Robert Gordon University', 'Aberdeen City Council', 'ETZ Ltd', 'Scottish Enterprise']),
         media_url: 'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
         is_featured: 1
@@ -606,7 +709,7 @@ export async function seedRealGIS() {
         co2_abatement_tons: 195000,
         status: 'development',
         summary: 'Pioneering 100MW floating wind demonstrator testing next-generation floating substructures in deep Scottish waters.',
-        details: 'Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelized cost of energy for deepwater offshore wind.',
+        details: 'Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelised cost of energy for deepwater offshore wind.',
         partner_orgs: JSON.stringify(['Highland Council', 'Crown Estate Scotland', 'Copenhagen Offshore Partners']),
         media_url: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
         is_featured: 1
@@ -627,7 +730,7 @@ export async function seedRealGIS() {
         annual_bill_savings: 6500,
         co2_abatement_tons: 340000,
         status: 'in-construction',
-        summary: 'Expanding world-class British PEM electrolyser manufacturing to decarbonize heavy industry and power long-duration storage.',
+        summary: 'Expanding world-class British PEM electrolyser manufacturing to decarbonise heavy industry and power long-duration storage.',
         details: 'Backing ITM Power to scale British-built electrolyser stacks for green hydrogen production, directly supporting heavy transport, steelmaking, and clean chemical manufacturing.',
         partner_orgs: JSON.stringify(['ITM Power', 'National Wealth Fund', 'University of Sheffield AMRC']),
         media_url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
@@ -671,7 +774,7 @@ export async function seedRealGIS() {
         annual_bill_savings: 35000,
         co2_abatement_tons: 420000,
         status: 'in-construction',
-        summary: 'Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centers.',
+        summary: 'Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centres.',
         details: 'Saving taxpayer millions in public utility costs while providing clean on-site generation, smart EV charging, and grid flexibility across public facilities.',
         partner_orgs: JSON.stringify(['NHS England & NHS Scotland', 'Department for Education', 'Local Authorities']),
         media_url: 'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80',
@@ -694,7 +797,7 @@ export async function seedRealGIS() {
         co2_abatement_tons: 2200000,
         status: 'development',
         summary: 'Major joint initiative with The Crown Estate to unlock 4.5GW of commercial floating offshore wind in the Celtic Sea.',
-        details: 'Modernizing deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.',
+        details: 'Modernising deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.',
         partner_orgs: JSON.stringify(['The Crown Estate', 'Welsh Government', 'Associated British Ports']),
         media_url: 'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80',
         is_featured: 1
@@ -715,7 +818,7 @@ export async function seedRealGIS() {
         annual_bill_savings: 12000,
         co2_abatement_tons: 1400000,
         status: 'development',
-        summary: 'Decarbonizing the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.',
+        summary: 'Decarbonising the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.',
         details: 'Providing clean fuel switching for heavy refineries, chemical processors, and regional logistics fleets across Humberside.',
         partner_orgs: JSON.stringify(['Equinor', 'Centrica', 'Humber Industrial Cluster Plan']),
         media_url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
@@ -737,7 +840,7 @@ export async function seedRealGIS() {
         annual_bill_savings: 22000,
         co2_abatement_tons: 1800000,
         status: 'in-construction',
-        summary: 'Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centers.',
+        summary: 'Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centres.',
         details: 'Essential strategic transmission corridor bypassing onshore bottlenecks and securing resilient, low-cost power distribution.',
         partner_orgs: JSON.stringify(['SSEN Transmission', 'National Grid Electricity Transmission', 'Ofgem']),
         media_url: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80',
@@ -967,7 +1070,7 @@ export async function seedRealGIS() {
     }
 
     const result = {
-      layers: 6,
+      layers: 11,
       totalFeatures: featureTotal,
       gbeProjects: gbeProjects.length,
       gbeTargets: gbeTargets.length,
@@ -977,8 +1080,13 @@ export async function seedRealGIS() {
       breakdown: {
         solar: solarPlants.length,
         wind: windPlants.length,
-        thermalNuclear: thermalAndNuclear.length,
+        nuclear: nuclearPlants.length,
+        gas: gasPlants.length,
+        biomass: biomassPlants.length,
+        waste: wastePlants.length,
+        batteryAndOther: storageAndOtherPlants.length,
         hydro: hydroPlants.length,
+        tidal: tidalPlants.length,
         transmissionLines: realTransmissionLines.length,
         constraintZones: realConstraintZones.length
       }

@@ -5,7 +5,7 @@
 <div class="about-container" class:touch-scale={gbeStore.touchTableMode}>
   <div class="about-header">
     <span class="badge">HEADQUARTERS & STRATEGIC PLAN</span>
-    <h2>Great British Energy — Organisation, Mission & Targets</h2>
+    <h2>Great British Energy - Organisation, Mission & Targets</h2>
     <p class="about-sub">
       A publicly owned clean energy company headquartered in Aberdeen, established to deliver clean power by 2030, secure UK energy independence, and create enduring regional prosperity.
     </p>

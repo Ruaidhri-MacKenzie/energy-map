@@ -2,14 +2,7 @@
   import { gbeStore } from '$lib/stores/gbe.svelte';
   import type { GbeLiveSolarSite } from '$lib/utils/gbeData';
 
-  interface Props {
-    onFlyToSite?: (site: GbeLiveSolarSite) => void;
-  }
-
-  let { onFlyToSite }: Props = $props();
-
   let filterType = $state<'all' | 'school' | 'hospital'>('all');
-  let selectedSite = $state<GbeLiveSolarSite | null>(null);
 
   let filteredSites = $derived(
     gbeStore.solarSites.filter(s => {
@@ -17,14 +10,6 @@
       return s.facility_type === filterType;
     })
   );
-
-  function handleFlyTo(s: GbeLiveSolarSite) {
-    selectedSite = s;
-    gbeStore.setTab('map');
-    if (onFlyToSite) {
-      onFlyToSite(s);
-    }
-  }
 </script>
 
 <div class="solar-feed-container" class:touch-scale={gbeStore.touchTableMode}>
@@ -113,13 +98,7 @@
     <!-- Facilities Grid -->
     <div class="facility-grid">
       {#each filteredSites as site (site.id)}
-        <div
-          class="facility-card"
-          onclick={() => handleFlyTo(site)}
-          role="button"
-          tabindex="0"
-          onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleFlyTo(site); }}
-        >
+        <div class="facility-card">
           <div class="fac-header">
             <div class="fac-type-badge" class:hospital={site.facility_type === 'hospital'}>
               {site.facility_type === 'hospital' ? '🏥 NHS TRUST' : '🏫 EDUCATION'}
@@ -145,15 +124,10 @@
           </div>
 
           <div class="fac-footer">
-            <button class="view-map-btn" onclick={(e) => { e.stopPropagation(); handleFlyTo(site); }}>
-              <span>Show on Map</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </button>
+            <span class="telemetry-label">Status</span>
             <div class="status-indicator">
               <span class="dot active"></span>
-              <span>Online</span>
+              <span>Live Telemetry Online</span>
             </div>
           </div>
         </div>
@@ -198,12 +172,6 @@
     background: #00d26a;
     border-radius: 50%;
     box-shadow: 0 0 8px #00d26a;
-    animation: liveBlink 1.5s infinite;
-  }
-
-  @keyframes liveBlink {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.85); }
   }
 
   .top-title-group h2 {
@@ -325,16 +293,9 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 14px;
     padding: 16px 20px;
-    cursor: pointer;
-    transition: all 0.2s ease;
     display: flex;
     flex-direction: column;
-  }
-
-  .facility-card:hover {
-    border-color: rgba(0, 210, 106, 0.5);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   }
 
   .fac-header {
@@ -345,18 +306,20 @@
   }
 
   .fac-type-badge {
-    background: rgba(56, 189, 248, 0.15);
-    color: #38bdf8;
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
     font-size: 0.68rem;
     font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
     letter-spacing: 0.5px;
   }
 
   .fac-type-badge.hospital {
-    background: rgba(244, 63, 94, 0.15);
-    color: #fb7185;
+    background: rgba(0, 94, 184, 0.25);
+    color: #60a5fa;
+    border-color: rgba(96, 165, 250, 0.45);
   }
 
   .fac-region {
@@ -414,23 +377,12 @@
     border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
 
-  .view-map-btn {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    background: transparent;
-    border: none;
-    color: #34d399;
-    font-size: 0.75rem;
+  .telemetry-label {
+    font-size: 0.72rem;
     font-weight: 700;
-    cursor: pointer;
-    padding: 4px 8px;
-    border-radius: 4px;
-    transition: background 0.2s ease;
-  }
-
-  .view-map-btn:hover {
-    background: rgba(0, 210, 106, 0.15);
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
 
   .status-indicator {

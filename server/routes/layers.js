@@ -15,7 +15,7 @@ const LAYER_DESCRIPTIONS = {
 function formatLayer(row) {
   return {
     ...row,
-    description: LAYER_DESCRIPTIONS[row.id] || row.description || '',
+    description: row.description || '',
     style_config: row.style_config ? JSON.parse(row.style_config) : {},
     visible: Boolean(row.visible)
   };

@@ -33,7 +33,7 @@ export const BASEMAPS: Record<string, BasemapOption> = {
   light: {
     id: 'light',
     name: 'Light',
-    description: 'Light minimalist basemap for high-contrast data visualization',
+    description: 'Light minimalist basemap for high-contrast data visualisation',
     url: CARTO_KEY
       ? `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?api_key=${CARTO_KEY}`
       : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',

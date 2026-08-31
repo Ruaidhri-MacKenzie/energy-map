@@ -1,4 +1,4 @@
-﻿import express from 'express';
+import express from 'express';
 import db from '../db/connection.js';
 
 const router = express.Router();
@@ -7,7 +7,7 @@ const router = express.Router();
 router.get('/projects', (req, res, next) => {
   try {
     const projects = db.prepare(`
-      SELECT * FROM gbe_projects ORDER BY is_featured DESC, investment_gbe DESC
+      SELECT * FROM gbe_projects ORDER BY (slug = 'gbe-hq-aberdeen' OR status = 'strategic-hub') DESC, is_featured DESC, investment_gbe DESC
     `).all();
 
     const formatted = projects.map(p => ({

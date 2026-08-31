@@ -11,26 +11,30 @@
   import AboutGbeModal from '$lib/components/AboutGbeModal.svelte';
   import LayerPanel from '$lib/components/LayerPanel.svelte';
   import FeaturePopup from '$lib/components/FeaturePopup.svelte';
-  import SearchBar from '$lib/components/SearchBar.svelte';
-  import LocateButton from '$lib/components/LocateButton.svelte';
   import BasemapSelector from '$lib/components/BasemapSelector.svelte';
   import type { Layer } from '$lib/utils/api';
-  import { loadLayers, toggleLayer, showLayer, hideLayer, getLayerState } from '$lib/stores/layers.svelte';
+  import { 
+    loadLayers, 
+    toggleLayer, 
+    showLayer, 
+    hideLayer, 
+    getLayerState, 
+    GBE_LAYER_ID, 
+    preloadAllLayers 
+  } from '$lib/stores/layers.svelte';
   import { gbeStore } from '$lib/stores/gbe.svelte';
   import type { GbeProject, GbeLiveSolarSite } from '$lib/utils/gbeData';
   import { initKeyboardShortcuts, destroyKeyboardShortcuts } from '$lib/utils/keyboard';
 
   let layers = $state<Layer[]>([]);
-  let activeLayers = $state(new Set<number>());
+  let activeLayers = $state(new Set<number>([GBE_LAYER_ID]));
   let selectedBasemap = $state<string>('dark');
   let sidebarOpen = $state(false); // Collapsed by default for clean touch presentation
   let mapInstance = $state<any>(null);
   let leafletLib = $state<any>(null);
-  let searchBarApi = $state<any>(null);
 
   let selectedFeature = $state<GeoJSON.Feature | null>(null);
   let selectedLatLng = $state<any>(null);
-  let gbeMarkersLayer = $state<any>(null);
 
   function onFeatureSelect(feature: GeoJSON.Feature, latlng: any) {
     selectedFeature = feature;
@@ -43,6 +47,11 @@
 
     loadLayers().then(() => {
       layers = getLayerState().layers;
+      activeLayers = new Set(getLayerState().activeLayers);
+      if (mapInstance && leafletLib) {
+        showLayer(GBE_LAYER_ID, mapInstance, leafletLib, onFeatureSelect);
+        preloadAllLayers();
+      }
     });
 
     return () => {
@@ -58,65 +67,14 @@
     mapInstance = map;
     leafletLib = L;
 
-    renderGbeProjectMarkers(map, L);
+    showLayer(GBE_LAYER_ID, map, L, onFeatureSelect);
+    preloadAllLayers();
 
     initKeyboardShortcuts({
       map: mapInstance,
       onToggleLayerPanel: () => { sidebarOpen = !sidebarOpen; },
-      onFocusSearch: () => { searchBarApi?.focus(); },
       onCloseAll: handleCloseAll,
     });
-  }
-
-  function renderGbeProjectMarkers(map: any, L: any) {
-    if (!map || !L) return;
-
-    if (gbeMarkersLayer) {
-      map.removeLayer(gbeMarkersLayer);
-    }
-
-    const markerGroup = L.layerGroup();
-
-    for (const proj of gbeStore.projects) {
-      const isHq = proj.slug === 'gbe-hq-aberdeen';
-      const iconHtml = `
-        <div class="gbe-pin-beacon ${isHq ? 'hq' : ''}">
-          <div class="gbe-pin-pulse"></div>
-          <div class="gbe-pin-core"></div>
-        </div>
-      `;
-
-      const customIcon = L.divIcon({
-        html: iconHtml,
-        className: 'gbe-custom-pin',
-        iconSize: isHq ? [44, 44] : [32, 32],
-        iconAnchor: isHq ? [22, 22] : [16, 16]
-      });
-
-      const marker = L.marker([proj.lat, proj.lng], { icon: customIcon });
-
-      const featureObj: GeoJSON.Feature = {
-        type: 'Feature',
-        id: proj.id,
-        geometry: {
-          type: 'Point',
-          coordinates: [proj.lng, proj.lat]
-        },
-        properties: {
-          ...proj
-        }
-      };
-
-      marker.on('click', (e: any) => {
-        onFeatureSelect(featureObj, e.latlng);
-        gbeStore.selectProject(proj);
-      });
-
-      markerGroup.addLayer(marker);
-    }
-
-    markerGroup.addTo(map);
-    gbeMarkersLayer = markerGroup;
   }
 
   function handleCloseAll() {
@@ -138,78 +96,82 @@
   async function handleToggleAll(showAll: boolean) {
     if (!mapInstance || !leafletLib) return;
     for (const layer of layers) {
-      const isActive = activeLayers.has(layer.id);
-      if (showAll && !isActive) {
+      if (showAll) {
         await showLayer(layer.id, mapInstance, leafletLib, onFeatureSelect);
-      } else if (!showAll && isActive) {
+      } else {
         hideLayer(layer.id, mapInstance);
       }
     }
     activeLayers = new Set(getLayerState().activeLayers);
   }
 
-  function handleFlyTo(feature: GeoJSON.Feature) {
+  $effect(() => {
+    if (gbeStore.activeTab === 'map' && mapInstance) {
+      setTimeout(() => {
+        mapInstance.invalidateSize();
+      }, 50);
+    }
+  });
+
+  async function performFlyInToLocation(
+    lat: number,
+    lng: number,
+    zoom: number = 13,
+    featureObj: GeoJSON.Feature | null = null,
+    gbeProj: GbeProject | null = null
+  ) {
+    gbeStore.setTab('map');
     if (!mapInstance || !leafletLib) return;
-    const layer = leafletLib.geoJSON(feature);
-    const bounds = layer.getBounds();
-    
-    if (feature.geometry.type === 'Point') {
-      mapInstance.flyTo(bounds.getCenter(), 13, { duration: 1.5 });
-    } else {
-      mapInstance.flyToBounds(bounds, { padding: [60, 60], duration: 1.5 });
+
+    // Ensure GBE layer is active if viewing a GBE project
+    if (gbeProj && !activeLayers.has(GBE_LAYER_ID)) {
+      await showLayer(GBE_LAYER_ID, mapInstance, leafletLib, onFeatureSelect);
+      activeLayers = new Set(getLayerState().activeLayers);
     }
-    selectedFeature = feature;
+
+    if (gbeProj) {
+      gbeStore.selectProject(gbeProj);
+    }
+
+    if (featureObj) {
+      selectedFeature = featureObj;
+      selectedLatLng = leafletLib.latLng(lat, lng);
+    }
+
+    // 1. Immediately reset view to whole UK overview without animation
+    mapInstance.invalidateSize();
+    mapInstance.setView([54.5, -2.5], 6, { animate: false });
+
+    // 2. Smoothly fly from whole UK overview into the location
+    setTimeout(() => {
+      if (!mapInstance) return;
+      mapInstance.invalidateSize();
+      mapInstance.flyTo([lat, lng], zoom, {
+        duration: 3.2,
+        easeLinearity: 0.2
+      });
+    }, 100);
   }
 
-  function flyToAberdeenHq() {
-    gbeStore.setTab('map');
-    if (mapInstance) {
-      mapInstance.flyTo([57.1497, -2.0943], 12, { duration: 1.8 });
-      const hqProj = gbeStore.projects.find(p => p.slug === 'gbe-hq-aberdeen');
-      if (hqProj) {
-        gbeStore.selectProject(hqProj);
-        selectedFeature = {
-          type: 'Feature',
-          id: hqProj.id,
-          geometry: { type: 'Point', coordinates: [hqProj.lng, hqProj.lat] },
-          properties: { ...hqProj }
-        };
-      }
-    }
+  async function flyToAberdeenHq() {
+    const hqProj = gbeStore.projects.find(p => p.slug === 'gbe-hq-aberdeen');
+    const featureObj: GeoJSON.Feature = {
+      type: 'Feature',
+      id: hqProj?.id || 1,
+      geometry: { type: 'Point', coordinates: [hqProj?.lng || -2.0943, hqProj?.lat || 57.1497] },
+      properties: { ...(hqProj || {}) }
+    };
+    await performFlyInToLocation(57.1497, -2.0943, 13, featureObj, hqProj || null);
   }
 
-  function flyToGbeProject(project: GbeProject) {
-    gbeStore.setTab('map');
-    if (mapInstance) {
-      mapInstance.flyTo([project.lat, project.lng], 12, { duration: 1.5 });
-      selectedFeature = {
-        type: 'Feature',
-        id: project.id,
-        geometry: { type: 'Point', coordinates: [project.lng, project.lat] },
-        properties: { ...project }
-      };
-    }
-  }
-
-  function flyToSolarSite(site: GbeLiveSolarSite) {
-    gbeStore.setTab('map');
-    if (mapInstance) {
-      mapInstance.flyTo([site.lat, site.lng], 14, { duration: 1.5 });
-      selectedFeature = {
-        type: 'Feature',
-        id: site.id,
-        geometry: { type: 'Point', coordinates: [site.lng, site.lat] },
-        properties: {
-          name: site.facility_name,
-          category: site.facility_type === 'hospital' ? 'NHS Hospital Solar' : 'School Solar',
-          region: site.region,
-          capacity_kw: site.capacity_kw,
-          current_generation_kw: site.current_generation_kw,
-          daily_generation_kwh: site.daily_generation_kwh,
-          annual_bill_savings_gbp: site.annual_bill_savings_gbp
-        }
-      };
-    }
+  async function flyToGbeProject(project: GbeProject) {
+    const featureObj: GeoJSON.Feature = {
+      type: 'Feature',
+      id: project.id,
+      geometry: { type: 'Point', coordinates: [project.lng, project.lat] },
+      properties: { ...project }
+    };
+    await performFlyInToLocation(project.lat, project.lng, 13, featureObj, project);
   }
 
   function handleSelectBasemap(basemapId: string) {
@@ -252,14 +214,6 @@
       <!-- Map Surface -->
       <div class="map-area">
         <Map onMapReady={handleMapReady} basemap={selectedBasemap} />
-        
-        <!-- Search Bar -->
-        <div class="search-container">
-          <SearchBar
-            onFlyTo={handleFlyTo}
-            onMounted={(api) => { searchBarApi = api; }}
-          />
-        </div>
 
         <!-- Basemap Quick Selector -->
         <div class="basemap-control-container">
@@ -268,13 +222,6 @@
             onSelectBasemap={handleSelectBasemap}
           />
         </div>
-
-        <!-- Locate User Location -->
-        {#if mapInstance && leafletLib}
-          <div class="locate-container">
-            <LocateButton map={mapInstance} L={leafletLib} />
-          </div>
-        {/if}
 
         <!-- Selected Feature Detail Card -->
         {#if selectedFeature}
@@ -297,7 +244,7 @@
 
     <!-- 4. Live Solar on Schools & Hospitals Telemetry Feed -->
     {#if gbeStore.activeTab === 'solar'}
-      <LiveSolarFeed onFlyToSite={flyToSolarSite} />
+      <LiveSolarFeed />
     {/if}
 
     <!-- 5. Strategic Technology Verticals -->
@@ -343,7 +290,15 @@
   }
 
   .map-view-wrapper.hidden {
-    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -10;
+    visibility: hidden;
   }
 
   .sidebar {
@@ -404,27 +359,10 @@
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
   }
 
-  .search-container {
-    position: absolute;
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 500;
-    width: 90%;
-    max-width: 420px;
-  }
-
   .basemap-control-container {
     position: absolute;
     bottom: 24px;
     left: 16px;
-    z-index: 500;
-  }
-
-  .locate-container {
-    position: absolute;
-    bottom: 90px;
-    right: 16px;
     z-index: 500;
   }
 </style>

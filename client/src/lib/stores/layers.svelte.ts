@@ -1,5 +1,24 @@
 import { fetchLayers, fetchFeatures, type Layer } from '$lib/utils/api';
-import type { GeoJSON, Map as LeafletMap } from 'leaflet';
+import { gbeStore } from '$lib/stores/gbe.svelte';
+import { FALLBACK_GBE_PROJECTS } from '$lib/utils/gbeData';
+import type { GeoJSON, Map as LeafletMap, LayerGroup } from 'leaflet';
+
+export const GBE_LAYER_ID = 999;
+
+export const GBE_PROJECTS_LAYER: Layer = {
+  id: GBE_LAYER_ID,
+  name: 'GBE Confirmed Projects & HQ',
+  description: 'Strategic anchor investments, pioneer demonstrator projects, and National Headquarters in Aberdeen.',
+  type: 'point',
+  style_config: {
+    color: '#00d26a',
+    fillColor: '#00d26a',
+    radius: 9,
+    weight: 2
+  },
+  visible: true,
+  created_at: new Date().toISOString()
+};
 
 interface LayerState {
   layers: Layer[];
@@ -10,8 +29,8 @@ interface LayerState {
 }
 
 const state: LayerState = $state({
-  layers: [],
-  activeLayers: new Set(),
+  layers: [GBE_PROJECTS_LAYER],
+  activeLayers: new Set([GBE_LAYER_ID]),
   layerObjects: new Map(),
   loading: false,
   error: null,
@@ -25,11 +44,28 @@ export async function loadLayers() {
   state.loading = true;
   state.error = null;
   try {
-    state.layers = await fetchLayers();
+    const fetched = await fetchLayers();
+    const cleaned = fetched.filter(l => l.id !== GBE_LAYER_ID);
+    state.layers = [GBE_PROJECTS_LAYER, ...cleaned];
+    state.activeLayers.add(GBE_LAYER_ID);
   } catch (e) {
     state.error = e instanceof Error ? e.message : 'Failed to load layers';
+    state.layers = [GBE_PROJECTS_LAYER];
+    state.activeLayers.add(GBE_LAYER_ID);
   } finally {
     state.loading = false;
+  }
+}
+
+// In-memory feature cache for 0ms instant layer toggling
+const featureCache = new Map<number, any>();
+
+export async function preloadAllLayers() {
+  for (const layer of state.layers) {
+    if (layer.id === GBE_LAYER_ID || featureCache.has(layer.id)) continue;
+    fetchFeatures(layer.id)
+      .then(data => featureCache.set(layer.id, data))
+      .catch(() => {});
   }
 }
 
@@ -41,10 +77,8 @@ let sharedSvgRenderer: import('leaflet').SVG | null = null;
 
 function getSharedSvgRenderer(map: LeafletMap, L: typeof import('leaflet')) {
   if (!sharedSvgRenderer) {
-    // 2.0 padding = SVG is 5x5 screen sizes (plenty of room to pan without hitting the edge)
     sharedSvgRenderer = L.svg({ padding: 2.0 });
     
-    // Monkey-patch _update to prevent Leaflet from resetting the SVG position on every pan release
     const rendererAny = sharedSvgRenderer as any;
     const originalUpdate = rendererAny._update;
     rendererAny._update = function() {
@@ -54,16 +88,14 @@ function getSharedSvgRenderer(map: LeafletMap, L: typeof import('leaflet')) {
         const mapMax = mapMin.add(mapSize);
         const mapBounds = (L as any).bounds(mapMin, mapMax);
         
-        // Define a safe zone inside the SVG (e.g., 0.5 screen widths from the edge)
         const safeMargin = mapSize.multiplyBy(0.5);
         const safeBounds = (L as any).bounds(
-            this._bounds.min.add(safeMargin),
-            this._bounds.max.subtract(safeMargin)
+          this._bounds.min.add(safeMargin),
+          this._bounds.max.subtract(safeMargin)
         );
         
-        // If the current screen is safely inside the SVG bounds, skip the reposition/redraw!
         if (safeBounds.contains(mapBounds)) {
-            return; // Eliminates the 1-frame position delta ghosting on pan release
+          return;
         }
       }
       
@@ -75,16 +107,82 @@ function getSharedSvgRenderer(map: LeafletMap, L: typeof import('leaflet')) {
   return sharedSvgRenderer;
 }
 
+let gbeMarkerGroup: LayerGroup | null = null;
+
+export function renderGbeMarkers(
+  map: LeafletMap,
+  L: typeof import('leaflet'),
+  onFeatureClick?: (feature: GeoJSON.Feature, latlng: import('leaflet').LatLng) => void
+) {
+  if (gbeMarkerGroup && map.hasLayer(gbeMarkerGroup)) {
+    map.removeLayer(gbeMarkerGroup);
+  }
+
+  const markerGroup = L.layerGroup();
+  const projects = gbeStore.projects && gbeStore.projects.length > 0 ? gbeStore.projects : FALLBACK_GBE_PROJECTS;
+
+  for (const proj of projects) {
+    const isHq = proj.slug === 'gbe-hq-aberdeen';
+    const iconHtml = `
+      <div class="gbe-pin-beacon ${isHq ? 'hq' : ''}">
+        <div class="gbe-pin-pulse"></div>
+        <div class="gbe-pin-core"></div>
+      </div>
+    `;
+
+    const customIcon = L.divIcon({
+      html: iconHtml,
+      className: 'gbe-custom-pin',
+      iconSize: isHq ? [44, 44] : [32, 32],
+      iconAnchor: isHq ? [22, 22] : [16, 16]
+    });
+
+    const marker = L.marker([proj.lat, proj.lng], { icon: customIcon });
+
+    const featureObj: GeoJSON.Feature = {
+      type: 'Feature',
+      id: proj.id,
+      geometry: {
+        type: 'Point',
+        coordinates: [proj.lng, proj.lat]
+      },
+      properties: {
+        ...proj
+      }
+    };
+
+    marker.on('click', (e: any) => {
+      onFeatureClick?.(featureObj, e.latlng);
+      gbeStore.selectProject(proj);
+    });
+
+    markerGroup.addLayer(marker);
+  }
+
+  markerGroup.addTo(map);
+  gbeMarkerGroup = markerGroup;
+  return markerGroup;
+}
+
 export async function showLayer(
   layerId: number,
   map: LeafletMap,
   L: typeof import('leaflet'),
   onFeatureClick?: (feature: GeoJSON.Feature, latlng: import('leaflet').LatLng) => void
 ) {
-  // If already active or currently being loaded, prevent duplicate execution
+  // 1. Handle GBE Projects Layer
+  if (layerId === GBE_LAYER_ID) {
+    if (!gbeMarkerGroup || !map.hasLayer(gbeMarkerGroup)) {
+      renderGbeMarkers(map, L, onFeatureClick);
+    }
+    state.activeLayers.add(GBE_LAYER_ID);
+    return;
+  }
+
+  // 2. Prevent duplicate execution
   if (state.activeLayers.has(layerId) || inFlightRequests.has(layerId)) return;
 
-  // If layer already built in memory, simply ensure it's on the map
+  // 3. If layer already built in memory, simply re-add to map (0ms instant)
   const existingLayer = state.layerObjects.get(layerId);
   if (existingLayer) {
     if (!map.hasLayer(existingLayer)) {
@@ -100,9 +198,12 @@ export async function showLayer(
   inFlightRequests.add(layerId);
 
   try {
-    const geojsonData = await fetchFeatures(layerId);
+    let geojsonData = featureCache.get(layerId);
+    if (!geojsonData) {
+      geojsonData = await fetchFeatures(layerId);
+      featureCache.set(layerId, geojsonData);
+    }
     
-    // Double check state after async fetch
     if (state.activeLayers.has(layerId) || state.layerObjects.has(layerId)) {
       return;
     }
@@ -118,16 +219,16 @@ export async function showLayer(
         },
         mouseover: (e: import('leaflet').LeafletMouseEvent) => {
           const target = e.target as any;
-          if (layer.type !== 'point' && target.setStyle) {
+          if (target.setStyle) {
             target.setStyle({
               weight: ((style.weight as number) || 2) + 2,
-              fillOpacity: Math.min(((style.fillOpacity as number) || 0.5) + 0.2, 1),
+              fillOpacity: 1,
             });
           }
         },
         mouseout: (e: import('leaflet').LeafletMouseEvent) => {
           const target = e.target as any;
-          if (layer.type !== 'point' && geojsonLayer) {
+          if (geojsonLayer) {
             geojsonLayer.resetStyle(target);
           }
         },
@@ -135,39 +236,27 @@ export async function showLayer(
     };
 
     if (layer.type === 'point') {
+      const radius = (style.radius as number) || 6;
+      const fillColor = (style.fillColor as string) || '#3b82f6';
+      const color = (style.color as string) || '#2563eb';
+      const weight = (style.weight as number) || 1.5;
+      const fillOpacity = (style.fillOpacity as number) || 0.85;
+
       geojsonLayer = L.geoJSON(geojsonData, {
+        renderer,
         onEachFeature,
-        pointToLayer: (_feature, latlng) => {
-          const radius = (style.radius as number) || 7;
-          const diameter = radius * 2;
-          const fillColor = (style.fillColor as string) || '#3b82f6';
-          const color = (style.color as string) || '#2563eb';
-          const weight = (style.weight as number) || 1.5;
-          const fillOpacity = (style.fillOpacity as number) || 0.85;
-
-          const html = `<div style="
-            width: ${diameter}px;
-            height: ${diameter}px;
-            background-color: ${fillColor};
-            border: ${weight}px solid ${color};
-            border-radius: 50%;
-            opacity: ${fillOpacity};
-            box-sizing: border-box;
-            transition: all 0.2s ease;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-          " onmouseover="this.style.transform='scale(1.3)'; this.style.borderWidth='${weight + 1}px';" 
-             onmouseout="this.style.transform='scale(1)'; this.style.borderWidth='${weight}px';"></div>`;
-
-          const icon = L.divIcon({
-            html,
-            className: 'custom-point-icon',
-            iconSize: [diameter, diameter],
-            iconAnchor: [radius, radius]
+        pointToLayer: (_feature: any, latlng: any) => {
+          return L.circleMarker(latlng, {
+            renderer,
+            radius,
+            fillColor,
+            color,
+            weight,
+            fillOpacity,
+            opacity: 1
           });
-
-          return L.marker(latlng, { icon });
-        },
-      });
+        }
+      } as any);
     } else {
       geojsonLayer = L.geoJSON(geojsonData, {
         renderer,
@@ -195,6 +284,14 @@ export async function showLayer(
 }
 
 export function hideLayer(layerId: number, map: LeafletMap) {
+  if (layerId === GBE_LAYER_ID) {
+    if (gbeMarkerGroup && map.hasLayer(gbeMarkerGroup)) {
+      map.removeLayer(gbeMarkerGroup);
+    }
+    state.activeLayers.delete(GBE_LAYER_ID);
+    return;
+  }
+
   const layerObj = state.layerObjects.get(layerId);
   if (layerObj && map.hasLayer(layerObj)) {
     map.removeLayer(layerObj);

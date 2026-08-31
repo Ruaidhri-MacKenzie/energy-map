@@ -1,4 +1,4 @@
-﻿export interface GbeProject {
+export interface GbeProject {
   id: number;
   slug: string;
   name: string;
@@ -92,7 +92,7 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     co2_abatement_tons: 0,
     status: 'strategic-hub',
     summary: 'The national operational headquarters of Great British Energy, anchoring Aberdeen as Europe’s clean energy transition capital.',
-    details: 'GBE HQ coordinates nationwide public-private investments, supply chain localization, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.',
+    details: 'GBE HQ coordinates nationwide public-private investments, supply chain localisation, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.',
     partner_orgs: ['Robert Gordon University', 'Aberdeen City Council', 'ETZ Ltd', 'Scottish Enterprise'],
     media_url: 'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
@@ -116,7 +116,7 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     co2_abatement_tons: 195000,
     status: 'development',
     summary: 'Pioneering 100MW floating wind demonstrator testing next-generation floating substructures in deep Scottish waters.',
-    details: 'Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelized cost of energy for deepwater offshore wind.',
+    details: 'Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelised cost of energy for deepwater offshore wind.',
     partner_orgs: ['Highland Council', 'Crown Estate Scotland', 'Copenhagen Offshore Partners'],
     media_url: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
@@ -139,7 +139,7 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 6500,
     co2_abatement_tons: 340000,
     status: 'in-construction',
-    summary: 'Expanding world-class British PEM electrolyser manufacturing to decarbonize heavy industry and power long-duration storage.',
+    summary: 'Expanding world-class British PEM electrolyser manufacturing to decarbonise heavy industry and power long-duration storage.',
     details: 'Backing ITM Power to scale British-built electrolyser stacks for green hydrogen production, directly supporting heavy transport, steelmaking, and clean chemical manufacturing.',
     partner_orgs: ['ITM Power', 'National Wealth Fund', 'University of Sheffield AMRC'],
     media_url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
@@ -187,7 +187,7 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 35000,
     co2_abatement_tons: 420000,
     status: 'in-construction',
-    summary: 'Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centers.',
+    summary: 'Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centres.',
     details: 'Saving taxpayer millions in public utility costs while providing clean on-site generation, smart EV charging, and grid flexibility across public facilities.',
     partner_orgs: ['NHS England & NHS Scotland', 'Department for Education', 'Local Authorities'],
     media_url: 'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80',
@@ -212,7 +212,7 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     co2_abatement_tons: 2200000,
     status: 'development',
     summary: 'Major joint initiative with The Crown Estate to unlock 4.5GW of commercial floating offshore wind in the Celtic Sea.',
-    details: 'Modernizing deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.',
+    details: 'Modernising deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.',
     partner_orgs: ['The Crown Estate', 'Welsh Government', 'Associated British Ports'],
     media_url: 'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
@@ -235,7 +235,7 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 12000,
     co2_abatement_tons: 1400000,
     status: 'development',
-    summary: 'Decarbonizing the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.',
+    summary: 'Decarbonising the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.',
     details: 'Providing clean fuel switching for heavy refineries, chemical processors, and regional logistics fleets across Humberside.',
     partner_orgs: ['Equinor', 'Centrica', 'Humber Industrial Cluster Plan'],
     media_url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
@@ -259,7 +259,7 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 22000,
     co2_abatement_tons: 1800000,
     status: 'in-construction',
-    summary: 'Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centers.',
+    summary: 'Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centres.',
     details: 'Essential strategic transmission corridor bypassing onshore bottlenecks and securing resilient, low-cost power distribution.',
     partner_orgs: ['SSEN Transmission', 'National Grid Electricity Transmission', 'Ofgem'],
     media_url: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80',

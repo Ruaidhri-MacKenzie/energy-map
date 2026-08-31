@@ -20,22 +20,30 @@
   ];
 
   let filteredProjects = $derived(
-    gbeStore.projects.filter(p => {
-      const matchCat =
-        selectedCategory === 'all' ||
-        (selectedCategory === 'FLOW' && p.category.includes('Floating')) ||
-        (selectedCategory === 'Hydrogen' && p.category.includes('Hydrogen')) ||
-        (selectedCategory === 'Solar' && (p.category.includes('Solar') || p.category.includes('Heat'))) ||
-        (selectedCategory === 'Strategic' && (p.category.includes('Strategic') || p.category.includes('Grid')));
+    gbeStore.projects
+      .filter(p => {
+        const matchCat =
+          selectedCategory === 'all' ||
+          (selectedCategory === 'FLOW' && p.category.includes('Floating')) ||
+          (selectedCategory === 'Hydrogen' && p.category.includes('Hydrogen')) ||
+          (selectedCategory === 'Solar' && (p.category.includes('Solar') || p.category.includes('Heat'))) ||
+          (selectedCategory === 'Strategic' && (p.category.includes('Strategic') || p.category.includes('Grid') || p.slug === 'gbe-hq-aberdeen'));
 
-      const matchSearch =
-        searchQuery.trim() === '' ||
-        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.region.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.technology.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchSearch =
+          searchQuery.trim() === '' ||
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.region.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.technology.toLowerCase().includes(searchQuery.toLowerCase());
 
-      return matchCat && matchSearch;
-    })
+        return matchCat && matchSearch;
+      })
+      .sort((a, b) => {
+        const aIsHq = a.slug === 'gbe-hq-aberdeen' || a.status === 'strategic-hub';
+        const bIsHq = b.slug === 'gbe-hq-aberdeen' || b.status === 'strategic-hub';
+        if (aIsHq && !bIsHq) return -1;
+        if (!aIsHq && bIsHq) return 1;
+        return 0;
+      })
   );
 
   function handleSelect(p: GbeProject) {
@@ -71,10 +79,7 @@
     <div class="top-row">
       <div class="title-wrap">
         <h2>GBE Project & Investment Portfolio</h2>
-        <p class="subtitle">Confirmed capital commitments, pioneer demonstrators, and national rollout programs</p>
-      </div>
-      <div class="summary-pill">
-        <span>{filteredProjects.length} Projects</span>
+        <p class="subtitle">Confirmed capital commitments, pioneer demonstrators, and national rollout programmes.</p>
       </div>
     </div>
 
@@ -108,7 +113,6 @@
     {#each filteredProjects as project (project.id)}
       <div
         class="project-card"
-        class:is-active={gbeStore.selectedProject?.id === project.id}
         onclick={() => handleSelect(project)}
         role="button"
         tabindex="0"
@@ -174,7 +178,7 @@
                 <circle cx="12" cy="12" r="10"/>
                 <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
               </svg>
-              <span>Fly to Location</span>
+              <span>View on Map</span>
             </button>
             <span class="loc-text">{project.location_name}</span>
           </div>
@@ -221,16 +225,6 @@
     font-size: 0.92rem;
     color: #94a3b8;
     margin: 0;
-  }
-
-  .summary-pill {
-    background: rgba(0, 210, 106, 0.15);
-    border: 1px solid #00d26a;
-    color: #34d399;
-    font-size: 0.85rem;
-    font-weight: 700;
-    padding: 6px 16px;
-    border-radius: 20px;
   }
 
   .filters-row {
@@ -301,24 +295,13 @@
 
   .project-card {
     background: rgba(15, 27, 48, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 16px;
     overflow: hidden;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     flex-direction: column;
-  }
-
-  .project-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(0, 210, 106, 0.5);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 210, 106, 0.2);
-  }
-
-  .project-card.is-active {
-    border-color: #00d26a;
-    box-shadow: 0 0 24px rgba(0, 210, 106, 0.35);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   }
 
   .card-image-wrap {
@@ -331,11 +314,6 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-
-  .project-card:hover .card-image-wrap img {
-    transform: scale(1.05);
   }
 
   .img-status-overlay {

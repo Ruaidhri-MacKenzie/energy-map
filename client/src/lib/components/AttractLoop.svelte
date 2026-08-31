@@ -7,7 +7,7 @@
 
   const slides = [
     {
-      badge: 'NATIONAL HEADQUARTERS — ABERDEEN',
+      badge: 'NATIONAL HEADQUARTERS - ABERDEEN',
       title: 'Powering Britain’s Clean Energy Future',
       subtitle: 'Great British Energy is the publicly owned clean energy company driving the UK’s transition to energy security and lower bills.',
       highlightVal: '100%',
@@ -17,7 +17,7 @@
     {
       badge: 'PUBLIC-PRIVATE CAPITAL MOBILISATION',
       title: 'Mobilising £25B+ Clean Energy Capital',
-      subtitle: 'Crowding in institutional and private investment to co-fund floating offshore wind, gigawatt hydrogen, and grid modernization.',
+      subtitle: 'Crowding in institutional and private investment to co-fund floating offshore wind, gigawatt hydrogen, and grid modernisation.',
       highlightVal: '3 : 1',
       highlightLabel: 'Private Co-Investment Multiplier',
       accentColor: '#38bdf8'

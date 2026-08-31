@@ -10,7 +10,7 @@
   let { layer, active, onToggle }: Props = $props();
 
   const swatchColor = $derived(
-    layer.style_config?.color || layer.style_config?.fillColor || '#3b82f6'
+    String(layer.style_config?.color || layer.style_config?.fillColor || '#3b82f6')
   );
 </script>
 

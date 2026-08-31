@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import layersRouter from './routes/layers.js';
 import featuresRouter from './routes/features.js';
+import gbeRouter from './routes/gbe.js';
 import errorHandler from './middleware/errorHandler.js';
 
 const app = express();
@@ -22,6 +23,7 @@ app.get('/api/health', (req, res) => {
 // Routes
 app.use('/api/layers', layersRouter);
 app.use('/api/features', featuresRouter);
+app.use('/api/gbe', gbeRouter);
 
 // Error Handling Middleware
 app.use(errorHandler);

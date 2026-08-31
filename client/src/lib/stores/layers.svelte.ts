@@ -45,8 +45,9 @@ function getSharedSvgRenderer(map: LeafletMap, L: typeof import('leaflet')) {
     sharedSvgRenderer = L.svg({ padding: 2.0 });
     
     // Monkey-patch _update to prevent Leaflet from resetting the SVG position on every pan release
-    const originalUpdate = sharedSvgRenderer._update;
-    sharedSvgRenderer._update = function() {
+    const rendererAny = sharedSvgRenderer as any;
+    const originalUpdate = rendererAny._update;
+    rendererAny._update = function() {
       if (this._map && this._bounds && this._zoom === this._map.getZoom()) {
         const mapSize = this._map.getSize();
         const mapMin = this._map.containerPointToLayerPoint([0, 0]);
@@ -180,7 +181,7 @@ export async function showLayer(
           fillOpacity: (style.fillOpacity as number) || 0.3,
           dashArray: (style.dashArray as string) || undefined,
         }),
-      });
+      } as any);
     }
 
     geojsonLayer.addTo(map);

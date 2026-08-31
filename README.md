@@ -1,15 +1,24 @@
-# Energy Map
+# Great British Energy (GBE) HQ Touch-Table Digital Showcase
 
-Interactive data layer explorer on a 2D Leaflet map. Touch-first, responsive from smartphone to large screen.
+Interactive digital display developed for **Great British Energy's new headquarters in Aberdeen**, delivering a dynamic, evidence-led showcase for touch-screen tables (Annex A) and kiosk environments.
+
+## Showcase Features
+
+1. **Aberdeen HQ & Regional Locus**: Dedicated focus on Aberdeen as the clean energy capital of Europe, workforce skills transition, and regional economic partnerships (RGU, ETZ, Scottish Enterprise).
+2. **Interactive UK Geospatial Explorer**: Real UK Open GIS energy layers coupled with confirmed GBE anchor investments (Pentland Floating Offshore Wind, ITM Power Hydrogen Gigafactory, Naked Energy Solar Heat, Solar on Schools & Hospitals, Celtic Sea FLOW, Humber Hydrogen, ScotWind HVDC).
+3. **National Economic Impact & Growth Forecaster**: Interactive scenario simulator modeling public capital multiplier (3:1 leverage), jobs created (100k+), clean gigawatts added, and regional economic distribution.
+4. **Live Solar on Schools & Hospitals Telemetry Feed**: Real-time telemetry monitoring generation, cumulative kWh, and public bill savings across Scottish and UK public facilities.
+5. **Strategic Pillars & Technology Deep-Dives**: Comprehensive multimedia guides on Floating Offshore Wind (FLOW), Green Hydrogen, Rooftop Solar PV/Thermal, and Grid Transmission.
+6. **Touch-Table Kiosk Ergonomics & Attract Loop**: Ambient screensaver loop for lobby tables, large 48px+ touch targets, and full offline resilience for external exhibitions and conferences.
 
 ## Tech Stack
 
 | Layer | Technology |
 |:---|:---|
-| Frontend | SvelteKit (Svelte 5) + Leaflet |
+| Frontend | SvelteKit (Svelte 5) + Leaflet + Vite |
 | Backend | Node.js + Express |
-| Database | SQLite (better-sqlite3) |
-| Build | Vite |
+| Database | SQLite (node:sqlite DatabaseSync) |
+| Offline | Standalone client bundling & static fallback dataset |
 
 ## Prerequisites
 
@@ -19,54 +28,24 @@ Interactive data layer explorer on a 2D Leaflet map. Touch-first, responsive fro
 ## Getting Started
 
 ```bash
-# Install all dependencies (root, server, client)
+# 1. Install all dependencies (root, server, client)
 npm install
 
-# Set up the database with sample data
+# 2. Set up and seed database with real GIS and GBE data
 npm run db:seed
 
-# Start development servers (API + SvelteKit)
+# 3. Start development servers (API + SvelteKit)
 npm run dev
 ```
 
-The API server runs on `http://localhost:3001` and the SvelteKit dev server on `http://localhost:5173` (with API proxy).
-
-## Project Structure
-
-```
-energy-map/
-├── server/             # Express API + SQLite
-│   ├── index.js        # Server entry point
-│   ├── db/             # Database connection, schema, seeds
-│   ├── routes/         # API route handlers
-│   └── middleware/      # Error handling, etc.
-├── client/             # SvelteKit frontend
-│   ├── src/
-│   │   ├── lib/        # Components, stores, utilities
-│   │   └── routes/     # SvelteKit pages
-│   └── static/         # Static assets
-├── package.json        # Root workspace config
-└── README.md
-```
-
-## Real UK Open GIS Energy Layers
-
-- **Simplified Layer Item Interface**: Removed the "Visible on map" / "Hidden from map" text strings and GIS shape labels (`point`, `line`, `polygon`) from layer rows for a clean, minimal interface.
-- **Rewritten Layer Descriptions**:
-  1. **UK Solar Generation Sites**: *Solar photovoltaic installations and commercial solar farms across the UK.*
-  2. **UK Wind Farms (Onshore & Offshore)**: *Onshore and offshore wind generation facilities, including major offshore arrays.*
-  3. **UK Thermal & Nuclear Power Stations**: *Nuclear stations, gas-fired facilities, biomass plants, and grid-scale battery storage.*
-  4. **UK Hydroelectric & Pumped Storage**: *Conventional hydroelectric power stations and mountain pumped-storage schemes.*
-  5. **UK Transmission & Interconnectors**: *High-voltage subsea HVDC interconnectors and key national transmission corridors.*
-  6. **UK Landscape Constraint Zones**: *Designated National Parks and protected areas relevant to energy planning and environmental constraints.*
+- SvelteKit Frontend: `http://localhost:5173`
+- Express REST API: `http://localhost:3001` (mounted at `/api/gbe` and `/api/layers`)
 
 ## Scripts
 
 | Command | Description |
 |:---|:---|
 | `npm run dev` | Start both servers in development mode |
-| `npm run build` | Build the client for production |
-| `npm run db:migrate` | Run database migrations |
-| `npm run db:seed` | Seed database with sample data |
-| `npm run lint` | Check code formatting |
-| `npm run format` | Auto-format all code |
+| `npm run build` | Build the client for production / offline kiosks |
+| `npm run db:seed` | Seed database with real UK GIS & GBE datasets |
+| `npm run check` | Run SvelteKit & TypeScript type checking |

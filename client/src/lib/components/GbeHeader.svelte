@@ -249,14 +249,8 @@
     height: 8px;
     background: #00d26a;
     border-radius: 50%;
-    box-shadow: 0 0 8px #00d26a;
-    animation: pulse 1.8s infinite;
-  }
-
-  @keyframes pulse {
-    0% { transform: scale(0.9); opacity: 0.8; }
-    50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 12px #00d26a; }
-    100% { transform: scale(0.9); opacity: 0.8; }
+    box-shadow: 0 0 8px rgba(0, 210, 106, 0.9);
+    flex-shrink: 0;
   }
 
   .kiosk-controls {

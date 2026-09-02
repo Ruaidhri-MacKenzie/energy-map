@@ -56,12 +56,8 @@
 </script>
 
 <div class="attract-loop-overlay" onclick={handleTouch} role="button" tabindex="0" onkeydown={handleTouch}>
-  <!-- Ambient background glow rings -->
-  <div class="ambient-fx">
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <div class="energy-waves"></div>
-  </div>
+  <!-- Ambient background glow -->
+  <div class="ambient-fx"></div>
 
   <div class="attract-card">
     <div class="card-header">
@@ -110,15 +106,14 @@
     position: absolute;
     inset: 0;
     z-index: 2000;
-    background: rgba(5, 12, 24, 0.88);
-    backdrop-filter: blur(12px);
+    background: rgba(5, 12, 24, 0.94);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     overflow: hidden;
     user-select: none;
-    animation: fadeIn 0.4s ease-out;
+    animation: fadeIn 0.3s ease-out;
   }
 
   @keyframes fadeIn {
@@ -130,36 +125,10 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-  }
-
-  .glow-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.4;
-    animation: float 10s infinite ease-in-out;
-  }
-
-  .orb-1 {
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, #00d26a 0%, transparent 70%);
-    top: 10%;
-    left: 15%;
-  }
-
-  .orb-2 {
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, #0284c7 0%, transparent 70%);
-    bottom: 10%;
-    right: 15%;
-    animation-delay: -5s;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-30px) scale(1.1); }
+    background:
+      radial-gradient(circle at 20% 25%, rgba(0, 210, 106, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(2, 132, 199, 0.22) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(0, 210, 106, 0.08) 0%, transparent 60%);
   }
 
   .attract-card {

@@ -78,51 +78,6 @@ router.get('/targets', (req, res, next) => {
   }
 });
 
-// 4. Get Live Solar on Schools & Hospitals Telemetry
-router.get('/live-solar', (req, res, next) => {
-  try {
-    const sites = db.prepare('SELECT * FROM gbe_live_solar ORDER BY capacity_kw DESC').all();
-    
-    // Add real-time jitter simulation to give live feel if accessed
-    const now = new Date();
-    const solarHour = (now.getUTCHours() + now.getUTCMinutes() / 60);
-    // Solar intensity curve factor
-    const daylightFactor = Math.max(0.15, Math.sin(Math.PI * Math.max(0, Math.min(1, (solarHour - 5) / 14))));
-    
-    const enriched = sites.map(site => {
-      const jitter = 0.95 + Math.random() * 0.1;
-      const currentGen = +(site.capacity_kw * 0.82 * daylightFactor * jitter).toFixed(1);
-      return {
-        ...site,
-        current_generation_kw: currentGen,
-        geometry: {
-          type: 'Point',
-          coordinates: [site.lng, site.lat]
-        }
-      };
-    });
-
-    const totalCapacity = enriched.reduce((acc, s) => acc + s.capacity_kw, 0);
-    const totalCurrentGen = enriched.reduce((acc, s) => acc + s.current_generation_kw, 0);
-    const totalDailyKwh = enriched.reduce((acc, s) => acc + s.daily_generation_kwh, 0);
-    const totalAnnualSavings = enriched.reduce((acc, s) => acc + s.annual_bill_savings_gbp, 0);
-
-    res.json({
-      summary: {
-        total_sites: enriched.length,
-        total_capacity_kw: +totalCapacity.toFixed(1),
-        total_current_generation_kw: +totalCurrentGen.toFixed(1),
-        total_daily_kwh: +totalDailyKwh.toFixed(1),
-        total_annual_savings_gbp: totalAnnualSavings,
-        timestamp: new Date().toISOString()
-      },
-      sites: enriched
-    });
-  } catch (error) {
-    next(error);
-  }
-});
-
 // 5. Get Aggregate Statistics
 router.get('/stats', (req, res, next) => {
   try {

@@ -23,7 +23,7 @@
     preloadAllLayers 
   } from '$lib/stores/layers.svelte';
   import { gbeStore } from '$lib/stores/gbe.svelte';
-  import type { GbeProject, GbeLiveSolarSite } from '$lib/utils/gbeData';
+  import type { GbeProject } from '$lib/utils/gbeData';
   import { initKeyboardShortcuts, destroyKeyboardShortcuts } from '$lib/utils/keyboard';
 
   let layers = $state<Layer[]>([]);

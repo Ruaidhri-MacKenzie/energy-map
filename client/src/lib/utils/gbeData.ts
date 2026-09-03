@@ -38,20 +38,6 @@ export interface GbeTarget {
   description: string;
 }
 
-export interface GbeLiveSolarSite {
-  id: number;
-  facility_name: string;
-  facility_type: 'school' | 'hospital' | 'community-hub';
-  region: string;
-  lat: number;
-  lng: number;
-  capacity_kw: number;
-  current_generation_kw: number;
-  daily_generation_kwh: number;
-  annual_bill_savings_gbp: number;
-  status: string;
-}
-
 export interface GbeVertical {
   id: number;
   slug: string;
@@ -335,22 +321,6 @@ export const FALLBACK_GBE_TARGETS: GbeTarget[] = [
     progress_percent: 24,
     description: 'Commercial scale deployment of floating offshore wind and green electrolytic hydrogen.'
   }
-];
-
-export const FALLBACK_GBE_SOLAR_SITES: GbeLiveSolarSite[] = [
-  { id: 1, facility_name: 'Aberdeen Grammar School', facility_type: 'school', region: 'Aberdeen City', lat: 57.146, lng: -2.115, capacity_kw: 120, current_generation_kw: 98.4, daily_generation_kwh: 580, annual_bill_savings_gbp: 24500, status: 'active' },
-  { id: 2, facility_name: 'Aberdeen Royal Infirmary (Foresterhill)', facility_type: 'hospital', region: 'Aberdeen City', lat: 57.155, lng: -2.138, capacity_kw: 450, current_generation_kw: 382.1, daily_generation_kwh: 2240, annual_bill_savings_gbp: 89000, status: 'active' },
-  { id: 3, facility_name: 'Robert Gordon University (Garthdee Campus)', facility_type: 'school', region: 'Aberdeen City', lat: 57.118, lng: -2.146, capacity_kw: 280, current_generation_kw: 236.5, daily_generation_kwh: 1410, annual_bill_savings_gbp: 56000, status: 'active' },
-  { id: 4, facility_name: 'Inverness Royal Academy', facility_type: 'school', region: 'Highland', lat: 57.458, lng: -4.225, capacity_kw: 150, current_generation_kw: 124.0, daily_generation_kwh: 740, annual_bill_savings_gbp: 31000, status: 'active' },
-  { id: 5, facility_name: 'Queen Elizabeth University Hospital (Glasgow)', facility_type: 'hospital', region: 'Glasgow City', lat: 55.861, lng: -4.339, capacity_kw: 600, current_generation_kw: 495.8, daily_generation_kwh: 2980, annual_bill_savings_gbp: 124000, status: 'active' },
-  { id: 6, facility_name: 'Royal Infirmary of Edinburgh', facility_type: 'hospital', region: 'Edinburgh City', lat: 55.922, lng: -3.136, capacity_kw: 520, current_generation_kw: 438.0, daily_generation_kwh: 2610, annual_bill_savings_gbp: 108000, status: 'active' },
-  { id: 7, facility_name: 'Newcastle Royal Victoria Infirmary', facility_type: 'hospital', region: 'North East England', lat: 54.978, lng: -1.624, capacity_kw: 380, current_generation_kw: 312.4, daily_generation_kwh: 1890, annual_bill_savings_gbp: 78000, status: 'active' },
-  { id: 8, facility_name: 'Leeds General Infirmary', facility_type: 'hospital', region: 'Yorkshire', lat: 53.803, lng: -1.553, capacity_kw: 320, current_generation_kw: 268.0, daily_generation_kwh: 1610, annual_bill_savings_gbp: 67000, status: 'active' },
-  { id: 9, facility_name: 'Manchester Royal Infirmary', facility_type: 'hospital', region: 'North West', lat: 53.461, lng: -2.227, capacity_kw: 410, current_generation_kw: 345.2, daily_generation_kwh: 2060, annual_bill_savings_gbp: 84000, status: 'active' },
-  { id: 10, facility_name: 'Birmingham Queen Elizabeth Hospital', facility_type: 'hospital', region: 'West Midlands', lat: 52.451, lng: -1.940, capacity_kw: 500, current_generation_kw: 422.0, daily_generation_kwh: 2510, annual_bill_savings_gbp: 102000, status: 'active' },
-  { id: 11, facility_name: 'St Thomas’ Hospital (London)', facility_type: 'hospital', region: 'Greater London', lat: 51.499, lng: -0.119, capacity_kw: 480, current_generation_kw: 405.5, daily_generation_kwh: 2420, annual_bill_savings_gbp: 99000, status: 'active' },
-  { id: 12, facility_name: 'University Hospital of Wales (Cardiff)', facility_type: 'hospital', region: 'Wales', lat: 51.507, lng: -3.189, capacity_kw: 350, current_generation_kw: 294.0, daily_generation_kwh: 1760, annual_bill_savings_gbp: 72000, status: 'active' },
-  { id: 13, facility_name: 'Belfast City Hospital', facility_type: 'hospital', region: 'Northern Ireland', lat: 54.588, lng: -5.945, capacity_kw: 290, current_generation_kw: 241.0, daily_generation_kwh: 1450, annual_bill_savings_gbp: 59000, status: 'active' }
 ];
 
 export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [

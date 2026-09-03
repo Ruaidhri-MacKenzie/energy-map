@@ -78,11 +78,11 @@ class GbeStore {
   async initData() {
     try {
       const [projRes, tgtRes, vertRes, partRes, statsRes] = await Promise.allSettled([
-        fetch('/api/gbe/projects').then(r => r.ok ? r.json() : null),
-        fetch('/api/gbe/targets').then(r => r.ok ? r.json() : null),
-        fetch('/api/gbe/verticals').then(r => r.ok ? r.json() : null),
-        fetch('/api/gbe/partnerships').then(r => r.ok ? r.json() : null),
-        fetch('/api/gbe/stats').then(r => r.ok ? r.json() : null)
+        fetch('/data/gbe/projects.json').then(r => r.ok ? r.json() : null),
+        fetch('/data/gbe/targets.json').then(r => r.ok ? r.json() : null),
+        fetch('/data/gbe/verticals.json').then(r => r.ok ? r.json() : null),
+        fetch('/data/gbe/partnerships.json').then(r => r.ok ? r.json() : null),
+        fetch('/data/gbe/stats.json').then(r => r.ok ? r.json() : null)
       ]);
 
       let anyUpdated = false;

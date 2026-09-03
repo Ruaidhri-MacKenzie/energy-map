@@ -75,12 +75,15 @@ button {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Do not set transition on .gbe-custom-pin — Leaflet manages its transform positioning and zoom animation */
 }
 
 .gbe-custom-pin:hover {
-  transform: scale(1.3);
   z-index: 1000 !important;
+}
+
+.gbe-custom-pin:hover .gbe-pin-beacon {
+  transform: scale(1.25);
 }
 
 .gbe-pin-beacon {

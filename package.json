@@ -9,11 +9,14 @@
   ],
   "scripts": {
     "dev": "concurrently --names server,client --prefix-colors blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
-    "build": "npm run build -w client",
+    "build": "npm run db:export && npm run build -w client",
     "lint": "prettier --check .",
     "format": "prettier --write .",
     "db:migrate": "npm run db:migrate -w server",
-    "db:seed": "npm run db:seed -w server"
+    "db:seed": "npm run db:seed -w server",
+    "db:export": "node server/db/export-data.js",
+    "build:android": "npm run db:export && npm run build:android -w client",
+    "cap:open": "npm run cap:open -w client"
   },
   "devDependencies": {
     "concurrently": "^9.2.4",

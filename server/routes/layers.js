@@ -9,7 +9,7 @@ const LAYER_DESCRIPTIONS = {
   3: 'Nuclear stations, gas-fired facilities, biomass plants, and grid-scale battery storage.',
   4: 'Conventional hydroelectric power stations and mountain pumped-storage schemes.',
   5: 'High-voltage subsea HVDC interconnectors and key national transmission corridors.',
-  6: 'Designated National Parks and protected areas relevant to energy planning and environmental constraints.'
+  6: 'Designated National Parks and protected areas relevant to energy planning and environmental constraints.',
 };
 
 function formatLayer(row) {
@@ -17,7 +17,7 @@ function formatLayer(row) {
     ...row,
     description: row.description || '',
     style_config: row.style_config ? JSON.parse(row.style_config) : {},
-    visible: Boolean(row.visible)
+    visible: Boolean(row.visible),
   };
 }
 

@@ -18,17 +18,17 @@ export const BASEMAPS: Record<string, BasemapOption> = {
     id: 'dark',
     name: 'Dark',
     description: 'Dark theme basemap highlighting illuminated energy assets',
-    url: CARTO_KEY 
+    url: CARTO_KEY
       ? `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png?api_key=${CARTO_KEY}`
       : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-    attribution: CARTO_KEY 
+    attribution: CARTO_KEY
       ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
       : '&copy; <a href="https://www.esri.com/">Esri</a>',
     maxZoom: 19,
     maxNativeZoom: CARTO_KEY ? 19 : 16,
     subdomains: CARTO_KEY ? ['a', 'b', 'c', 'd'] : [],
     background: '#12161a',
-    icon: 'dark'
+    icon: 'dark',
   },
   light: {
     id: 'light',
@@ -44,7 +44,7 @@ export const BASEMAPS: Record<string, BasemapOption> = {
     maxNativeZoom: CARTO_KEY ? 19 : 16,
     subdomains: CARTO_KEY ? ['a', 'b', 'c', 'd'] : [],
     background: '#eaeaea',
-    icon: 'light'
+    icon: 'light',
   },
   osm: {
     id: 'osm',
@@ -60,7 +60,7 @@ export const BASEMAPS: Record<string, BasemapOption> = {
     maxNativeZoom: 19,
     subdomains: CARTO_KEY ? ['a', 'b', 'c', 'd'] : [],
     background: '#e5e3df',
-    icon: 'street'
+    icon: 'street',
   },
   satellite: {
     id: 'satellite',
@@ -71,19 +71,20 @@ export const BASEMAPS: Record<string, BasemapOption> = {
     maxZoom: 19,
     maxNativeZoom: 18,
     background: '#1a2218',
-    icon: 'satellite'
+    icon: 'satellite',
   },
   topo: {
     id: 'topo',
     name: 'Topographic',
     description: 'Elevation contours and physical terrain relief',
     url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Style: &copy; OpenTopoMap',
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Style: &copy; OpenTopoMap',
     maxZoom: 17,
     maxNativeZoom: 17,
     background: '#e0dfdb',
-    icon: 'terrain'
-  }
+    icon: 'terrain',
+  },
 };
 
 export const BASEMAP_LIST = Object.values(BASEMAPS);

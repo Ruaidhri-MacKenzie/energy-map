@@ -16,18 +16,22 @@
     { id: 'FLOW', label: 'Floating Wind (FLOW)' },
     { id: 'Hydrogen', label: 'Green Hydrogen' },
     { id: 'Solar', label: 'Solar & Public Heat' },
-    { id: 'Strategic', label: 'Aberdeen HQ & Grid' }
+    { id: 'Strategic', label: 'Aberdeen HQ & Grid' },
   ];
 
   let filteredProjects = $derived(
     gbeStore.projects
-      .filter(p => {
+      .filter((p) => {
         const matchCat =
           selectedCategory === 'all' ||
           (selectedCategory === 'FLOW' && p.category.includes('Floating')) ||
           (selectedCategory === 'Hydrogen' && p.category.includes('Hydrogen')) ||
-          (selectedCategory === 'Solar' && (p.category.includes('Solar') || p.category.includes('Heat'))) ||
-          (selectedCategory === 'Strategic' && (p.category.includes('Strategic') || p.category.includes('Grid') || p.slug === 'gbe-hq-aberdeen'));
+          (selectedCategory === 'Solar' &&
+            (p.category.includes('Solar') || p.category.includes('Heat'))) ||
+          (selectedCategory === 'Strategic' &&
+            (p.category.includes('Strategic') ||
+              p.category.includes('Grid') ||
+              p.slug === 'gbe-hq-aberdeen'));
 
         const matchSearch =
           searchQuery.trim() === '' ||
@@ -79,7 +83,9 @@
     <div class="top-row">
       <div class="title-wrap">
         <h2>GBE Project & Investment Portfolio</h2>
-        <p class="subtitle">Confirmed capital commitments, pioneer demonstrators, and national rollout programmes.</p>
+        <p class="subtitle">
+          Confirmed capital commitments, pioneer demonstrators, and national rollout programmes.
+        </p>
       </div>
     </div>
 
@@ -90,7 +96,7 @@
           <button
             class="filter-chip"
             class:active={selectedCategory === cat.id}
-            onclick={() => selectedCategory = cat.id}
+            onclick={() => (selectedCategory = cat.id)}
           >
             {cat.label}
           </button>
@@ -116,7 +122,9 @@
         onclick={() => handleSelect(project)}
         role="button"
         tabindex="0"
-        onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleSelect(project); }}
+        onkeydown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') handleSelect(project);
+        }}
       >
         {#if project.media_url && !failedImages.has(project.id)}
           <div class="card-image-wrap">
@@ -174,9 +182,16 @@
           <!-- Card Actions -->
           <div class="card-footer">
             <button class="fly-btn" onclick={(e) => handleFlyTo(project, e)}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
               </svg>
               <span>View on Map</span>
             </button>

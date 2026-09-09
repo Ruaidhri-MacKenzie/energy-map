@@ -1,0 +1,70 @@
+[
+  {
+    "id": 17,
+    "slug": "floating-offshore-wind",
+    "title": "Floating Offshore Wind (FLOW)",
+    "subtitle": "Unlocking deep-water clean energy across Scottish and Celtic seas",
+    "icon": "wind",
+    "summary": "Great British Energy is co-investing in deep-water floating substructures, commercial port infrastructure, and industrial fabrication pipelines to position the UK as a global exporter of floating wind engineering.",
+    "key_technologies": [
+      "Semi-submersible platforms",
+      "Tension-leg buoys",
+      "Dynamic subsea cables",
+      "Heavy-lift port assembly"
+    ],
+    "target_impact": "5GW+ pipeline by 2030, reducing levelised energy cost by 45%.",
+    "image_url": "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80",
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 18,
+    "slug": "green-hydrogen",
+    "title": "Green Hydrogen & Industrial Fuel Switching",
+    "subtitle": "Decarbonising heavy industry, freight transport, and long-duration storage",
+    "icon": "zap",
+    "summary": "Backing domestic electrolyser manufacturing and industrial hydrogen clusters in Yorkshire, Humberside, Teesside, and South Wales to replace fossil fuels in high-temperature manufacturing.",
+    "key_technologies": [
+      "Proton Exchange Membrane (PEM)",
+      "Alkaline Electrolysers",
+      "Salt Cavern Hydrogen Storage",
+      "Fuel-Switching Burners"
+    ],
+    "target_impact": "500MW+ manufacturing capacity and 340,000 tonnes annual CO2 abatement.",
+    "image_url": "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 19,
+    "slug": "public-estate-solar",
+    "title": "Solar on Schools, Hospitals & Community Hubs",
+    "subtitle": "Direct taxpayer bill savings and local clean power resilience",
+    "icon": "sun",
+    "summary": "Equipping public buildings with modern solar photovoltaic arrays, hybrid solar thermal collectors, and battery microgrids to protect public institutions from volatile global gas price shocks.",
+    "key_technologies": [
+      "Rooftop Solar PV",
+      "Virtu PVT Hybrid Solar Thermal",
+      "BTM Battery Storage",
+      "Smart Energy Management"
+    ],
+    "target_impact": "1,000+ public buildings by 2028 with £35M+ annual bill savings for public services.",
+    "image_url": "https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80",
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 20,
+    "slug": "aberdeen-energy-transition",
+    "title": "Aberdeen & Regional Energy Transition Hub",
+    "subtitle": "Leveraging world-class subsea engineering skills for clean energy leadership",
+    "icon": "anchor",
+    "summary": "Anchored at GBE Headquarters in Aberdeen, transferring tens of thousands of skilled North Sea oil & gas workers and engineering companies into offshore wind, hydrogen, and carbon storage projects.",
+    "key_technologies": [
+      "Subsea robotics & inspection",
+      "Harbour electrification",
+      "High-voltage grid links",
+      "Skills transition passports"
+    ],
+    "target_impact": "100,000 high-quality British jobs supported across regional supply chains.",
+    "image_url": "https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80",
+    "created_at": "2026-08-31 23:16:17"
+  }
+]

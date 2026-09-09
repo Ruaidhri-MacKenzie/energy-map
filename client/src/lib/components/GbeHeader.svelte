@@ -6,17 +6,6 @@
   }
 
   let { onFlyToAberdeen }: Props = $props();
-  let isFullscreen = $state(false);
-
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-      isFullscreen = true;
-    } else {
-      document.exitFullscreen().catch(() => {});
-      isFullscreen = false;
-    }
-  }
 
   const tabs: { id: DisplayTab; label: string; icon: string }[] = [
     { id: 'map', label: 'Map Explorer', icon: '🗺️' },
@@ -24,15 +13,26 @@
     { id: 'impact', label: 'Economic Impact', icon: '📈' },
     { id: 'solar', label: 'Live Solar Feed', icon: '☀️' },
     { id: 'verticals', label: 'Clean Technologies', icon: '🌊' },
-    { id: 'about', label: 'About GBE HQ', icon: '🏛️' }
+    { id: 'about', label: 'About GBE HQ', icon: '🏛️' },
   ];
 </script>
 
 <header class="gbe-header" class:touch-scale={gbeStore.touchTableMode}>
   <div class="header-left">
-    <button type="button" class="brand-group" onclick={() => gbeStore.setTab('about')} aria-label="About GBE Aberdeen HQ">
+    <button
+      type="button"
+      class="brand-group"
+      onclick={() => gbeStore.setTab('about')}
+      aria-label="About GBE Aberdeen HQ"
+    >
       <div class="logo-mark">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <circle cx="12" cy="12" r="10" stroke="#00d26a" stroke-width="2.5" />
           <path d="M12 2L15 9H9L12 2Z" fill="#00d26a" />
           <path d="M22 12L15 15V9L22 12Z" fill="#38bdf8" />
@@ -77,13 +77,40 @@
     <div class="kiosk-controls">
       <button
         class="icon-btn"
-        onclick={toggleFullscreen}
-        title="Toggle Fullscreen Kiosk Mode"
-        aria-label="Toggle fullscreen"
+        class:active={gbeStore.isFullscreen}
+        onclick={() => gbeStore.toggleFullscreen()}
+        title={gbeStore.isFullscreen
+          ? 'Exit Fullscreen Kiosk Mode'
+          : 'Toggle Fullscreen Kiosk Mode'}
+        aria-label={gbeStore.isFullscreen ? 'Exit fullscreen' : 'Toggle fullscreen'}
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
-        </svg>
+        {#if gbeStore.isFullscreen}
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"
+            />
+          </svg>
+        {:else}
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
+            />
+          </svg>
+        {/if}
       </button>
     </div>
   </div>
@@ -281,6 +308,13 @@
   .icon-btn:hover {
     background: rgba(255, 255, 255, 0.15);
     color: #ffffff;
+  }
+
+  .icon-btn.active {
+    background: rgba(0, 210, 106, 0.2);
+    border-color: #00d26a;
+    color: #00d26a;
+    box-shadow: 0 0 10px rgba(0, 210, 106, 0.3);
   }
 
   @media (max-width: 1100px) {

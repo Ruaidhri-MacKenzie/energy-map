@@ -13,14 +13,14 @@
   import FeaturePopup from '$lib/components/FeaturePopup.svelte';
   import BasemapSelector from '$lib/components/BasemapSelector.svelte';
   import type { Layer } from '$lib/utils/api';
-  import { 
-    loadLayers, 
-    toggleLayer, 
-    showLayer, 
-    hideLayer, 
-    getLayerState, 
-    GBE_LAYER_ID, 
-    preloadAllLayers 
+  import {
+    loadLayers,
+    toggleLayer,
+    showLayer,
+    hideLayer,
+    getLayerState,
+    GBE_LAYER_ID,
+    preloadAllLayers,
   } from '$lib/stores/layers.svelte';
   import { gbeStore } from '$lib/stores/gbe.svelte';
   import type { GbeProject } from '$lib/utils/gbeData';
@@ -72,7 +72,9 @@
 
     initKeyboardShortcuts({
       map: mapInstance,
-      onToggleLayerPanel: () => { sidebarOpen = !sidebarOpen; },
+      onToggleLayerPanel: () => {
+        sidebarOpen = !sidebarOpen;
+      },
       onCloseAll: handleCloseAll,
     });
   }
@@ -148,18 +150,18 @@
       mapInstance.invalidateSize();
       mapInstance.flyTo([lat, lng], zoom, {
         duration: 3.2,
-        easeLinearity: 0.2
+        easeLinearity: 0.2,
       });
     }, 100);
   }
 
   async function flyToAberdeenHq() {
-    const hqProj = gbeStore.projects.find(p => p.slug === 'gbe-hq-aberdeen');
+    const hqProj = gbeStore.projects.find((p) => p.slug === 'gbe-hq-aberdeen');
     const featureObj: GeoJSON.Feature = {
       type: 'Feature',
       id: hqProj?.id || 1,
       geometry: { type: 'Point', coordinates: [hqProj?.lng || -2.0943, hqProj?.lat || 57.1497] },
-      properties: { ...(hqProj || {}) }
+      properties: { ...(hqProj || {}) },
     };
     await performFlyInToLocation(57.1497, -2.0943, 13, featureObj, hqProj || null);
   }
@@ -169,7 +171,7 @@
       type: 'Feature',
       id: project.id,
       geometry: { type: 'Point', coordinates: [project.lng, project.lat] },
-      properties: { ...project }
+      properties: { ...project },
     };
     await performFlyInToLocation(project.lat, project.lng, 13, featureObj, project);
   }
@@ -196,16 +198,31 @@
           onToggleLayer={handleToggleLayer}
           onToggleAll={handleToggleAll}
           onSelectBasemap={handleSelectBasemap}
-          onClose={() => { sidebarOpen = false; }}
+          onClose={() => {
+            sidebarOpen = false;
+          }}
         />
       </div>
 
       {#if !sidebarOpen}
-        <button class="sidebar-toggle-btn" onclick={() => { sidebarOpen = true; }} aria-label="Open energy layers">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-            <polyline points="2 17 12 22 22 17"/>
-            <polyline points="2 12 12 17 22 12"/>
+        <button
+          class="sidebar-toggle-btn"
+          onclick={() => {
+            sidebarOpen = true;
+          }}
+          aria-label="Open energy layers"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
           </svg>
           <span class="btn-label">GIS Layers</span>
         </button>
@@ -217,10 +234,7 @@
 
         <!-- Basemap Quick Selector -->
         <div class="basemap-control-container">
-          <BasemapSelector
-            {selectedBasemap}
-            onSelectBasemap={handleSelectBasemap}
-          />
+          <BasemapSelector {selectedBasemap} onSelectBasemap={handleSelectBasemap} />
         </div>
 
         <!-- Selected Feature Detail Card -->

@@ -8,9 +8,7 @@
 
   // Format property keys: snake_case -> Title Case
   function formatKey(key: string): string {
-    return key
-      .replace(/_/g, ' ')
-      .replace(/\b\w/g, (c) => c.toUpperCase());
+    return key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   }
 
   // Format property values
@@ -44,7 +42,12 @@
 </script>
 
 {#if feature}
-  <div class="feature-popup" class:gbe-theme={isGbeProject} role="dialog" aria-label="Feature details">
+  <div
+    class="feature-popup"
+    class:gbe-theme={isGbeProject}
+    role="dialog"
+    aria-label="Feature details"
+  >
     <div class="popup-header">
       <div class="header-titles">
         {#if isGbeProject}
@@ -53,7 +56,14 @@
         <h3>{featureProps.name || 'Feature Details'}</h3>
       </div>
       <button class="close-btn" onclick={onClose} aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -67,7 +77,9 @@
             <img
               src={featureProps.media_url}
               alt=""
-              onerror={() => { imgFailed = true; }}
+              onerror={() => {
+                imgFailed = true;
+              }}
             />
             <div class="status-overlay" class:hub={featureProps.status === 'strategic-hub'}>
               {formatStatus(featureProps.status)}
@@ -164,9 +176,11 @@
 
   .feature-popup.gbe-theme {
     border-color: rgba(0, 210, 106, 0.5);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(0, 210, 106, 0.2);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.7),
+      0 0 24px rgba(0, 210, 106, 0.2);
   }
-  
+
   .popup-header {
     display: flex;
     justify-content: space-between;
@@ -200,12 +214,13 @@
     letter-spacing: 0.5px;
   }
 
-  .status-pill.hub, .status-overlay.hub {
+  .status-pill.hub,
+  .status-overlay.hub {
     background: linear-gradient(135deg, #00d26a 0%, #059669 100%);
     color: #061912;
     border: none;
   }
-  
+
   .popup-header h3 {
     margin: 0;
     font-size: 1.05rem;
@@ -213,7 +228,7 @@
     color: #ffffff;
     line-height: 1.3;
   }
-  
+
   .close-btn {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -227,7 +242,7 @@
     border-radius: 6px;
     transition: all 0.2s ease;
   }
-  
+
   .close-btn:hover {
     background-color: rgba(255, 255, 255, 0.2);
     color: #ffffff;
@@ -347,37 +362,36 @@
     padding: 2px 6px;
     border-radius: 4px;
   }
-  
+
   .popup-body {
     padding: 0;
     overflow-y: auto;
   }
-  
+
   .properties-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.85rem;
   }
-  
+
   .properties-table tr:nth-child(even) {
     background-color: rgba(255, 255, 255, 0.03);
   }
-  
+
   .properties-table td {
     padding: 8px 14px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
-  
+
   .prop-key {
     font-weight: 600;
     color: #94a3b8;
     width: 40%;
     vertical-align: top;
   }
-  
+
   .prop-value {
     color: #f1f5f9;
     word-break: break-word;
   }
 </style>
-

@@ -20,12 +20,10 @@
     onToggleLayer,
     onToggleAll,
     onSelectBasemap,
-    onClose
+    onClose,
   }: Props = $props();
 
-  const activeCount = $derived(
-    layers.filter(l => activeLayers.has(l.id)).length
-  );
+  const activeCount = $derived(layers.filter((l) => activeLayers.has(l.id)).length);
 </script>
 
 <aside class="layer-panel" role="navigation" aria-label="Data Layers and Map Styles">
@@ -48,7 +46,14 @@
       {/if}
       {#if onClose}
         <button class="close-btn" onclick={onClose} aria-label="Close layers panel">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -90,11 +95,7 @@
         <p class="empty-state">No layers available</p>
       {:else}
         {#each layers as layer (layer.id)}
-          <LayerItem
-            {layer}
-            active={activeLayers.has(layer.id)}
-            onToggle={onToggleLayer}
-          />
+          <LayerItem {layer} active={activeLayers.has(layer.id)} onToggle={onToggleLayer} />
         {/each}
       {/if}
     </div>
@@ -169,9 +170,9 @@
     color: var(--color-text-muted);
     border-radius: var(--radius-sm);
   }
-  
+
   :global(body.input-mouse) .close-btn:hover {
-    background: rgba(0,0,0,0.05);
+    background: rgba(0, 0, 0, 0.05);
     color: var(--color-text);
   }
 

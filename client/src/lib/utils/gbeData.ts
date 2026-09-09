@@ -77,12 +77,20 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 0,
     co2_abatement_tons: 0,
     status: 'strategic-hub',
-    summary: 'The national operational headquarters of Great British Energy, anchoring Aberdeen as Europe’s clean energy transition capital.',
-    details: 'GBE HQ coordinates nationwide public-private investments, supply chain localisation, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.',
-    partner_orgs: ['Robert Gordon University', 'Aberdeen City Council', 'ETZ Ltd', 'Scottish Enterprise'],
-    media_url: 'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
+    summary:
+      'The national operational headquarters of Great British Energy, anchoring Aberdeen as Europe’s clean energy transition capital.',
+    details:
+      'GBE HQ coordinates nationwide public-private investments, supply chain localisation, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.',
+    partner_orgs: [
+      'Robert Gordon University',
+      'Aberdeen City Council',
+      'ETZ Ltd',
+      'Scottish Enterprise',
+    ],
+    media_url:
+      'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-2.0943, 57.1497] }
+    geometry: { type: 'Point', coordinates: [-2.0943, 57.1497] },
   },
   {
     id: 2,
@@ -101,12 +109,15 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 4200,
     co2_abatement_tons: 195000,
     status: 'development',
-    summary: 'Pioneering 100MW floating wind demonstrator testing next-generation floating substructures in deep Scottish waters.',
-    details: 'Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelised cost of energy for deepwater offshore wind.',
+    summary:
+      'Pioneering 100MW floating wind demonstrator testing next-generation floating substructures in deep Scottish waters.',
+    details:
+      'Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelised cost of energy for deepwater offshore wind.',
     partner_orgs: ['Highland Council', 'Crown Estate Scotland', 'Copenhagen Offshore Partners'],
-    media_url: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
+    media_url:
+      'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-3.765, 58.612] }
+    geometry: { type: 'Point', coordinates: [-3.765, 58.612] },
   },
   {
     id: 3,
@@ -125,12 +136,15 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 6500,
     co2_abatement_tons: 340000,
     status: 'in-construction',
-    summary: 'Expanding world-class British PEM electrolyser manufacturing to decarbonise heavy industry and power long-duration storage.',
-    details: 'Backing ITM Power to scale British-built electrolyser stacks for green hydrogen production, directly supporting heavy transport, steelmaking, and clean chemical manufacturing.',
+    summary:
+      'Expanding world-class British PEM electrolyser manufacturing to decarbonise heavy industry and power long-duration storage.',
+    details:
+      'Backing ITM Power to scale British-built electrolyser stacks for green hydrogen production, directly supporting heavy transport, steelmaking, and clean chemical manufacturing.',
     partner_orgs: ['ITM Power', 'National Wealth Fund', 'University of Sheffield AMRC'],
-    media_url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+    media_url:
+      'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-1.415, 53.402] }
+    geometry: { type: 'Point', coordinates: [-1.415, 53.402] },
   },
   {
     id: 4,
@@ -149,12 +163,15 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 8200,
     co2_abatement_tons: 110000,
     status: 'operational',
-    summary: 'High-density solar thermal and combined photovoltaic-thermal (PVT) systems for hospitals, universities, and commercial heat networks.',
-    details: 'Naked Energy’s revolutionary Virtu collectors generate both clean heat and electricity with up to 4x the energy density of traditional solar PV, slashing heating bills across public estate assets.',
+    summary:
+      'High-density solar thermal and combined photovoltaic-thermal (PVT) systems for hospitals, universities, and commercial heat networks.',
+    details:
+      'Naked Energy’s revolutionary Virtu collectors generate both clean heat and electricity with up to 4x the energy density of traditional solar PV, slashing heating bills across public estate assets.',
     partner_orgs: ['Naked Energy', 'NHS Decarbonisation Fund', 'Barclays Sustainable Impact'],
-    media_url: 'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80',
+    media_url:
+      'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-0.191, 51.118] }
+    geometry: { type: 'Point', coordinates: [-0.191, 51.118] },
   },
   {
     id: 5,
@@ -173,12 +190,15 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 35000,
     co2_abatement_tons: 420000,
     status: 'in-construction',
-    summary: 'Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centres.',
-    details: 'Saving taxpayer millions in public utility costs while providing clean on-site generation, smart EV charging, and grid flexibility across public facilities.',
+    summary:
+      'Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centres.',
+    details:
+      'Saving taxpayer millions in public utility costs while providing clean on-site generation, smart EV charging, and grid flexibility across public facilities.',
     partner_orgs: ['NHS England & NHS Scotland', 'Department for Education', 'Local Authorities'],
-    media_url: 'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80',
+    media_url:
+      'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-3.188, 55.953] }
+    geometry: { type: 'Point', coordinates: [-3.188, 55.953] },
   },
   {
     id: 6,
@@ -197,12 +217,15 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 18000,
     co2_abatement_tons: 2200000,
     status: 'development',
-    summary: 'Major joint initiative with The Crown Estate to unlock 4.5GW of commercial floating offshore wind in the Celtic Sea.',
-    details: 'Modernising deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.',
+    summary:
+      'Major joint initiative with The Crown Estate to unlock 4.5GW of commercial floating offshore wind in the Celtic Sea.',
+    details:
+      'Modernising deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.',
     partner_orgs: ['The Crown Estate', 'Welsh Government', 'Associated British Ports'],
-    media_url: 'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80',
+    media_url:
+      'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-3.778, 51.588] }
+    geometry: { type: 'Point', coordinates: [-3.778, 51.588] },
   },
   {
     id: 7,
@@ -221,12 +244,15 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 12000,
     co2_abatement_tons: 1400000,
     status: 'development',
-    summary: 'Decarbonising the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.',
-    details: 'Providing clean fuel switching for heavy refineries, chemical processors, and regional logistics fleets across Humberside.',
+    summary:
+      'Decarbonising the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.',
+    details:
+      'Providing clean fuel switching for heavy refineries, chemical processors, and regional logistics fleets across Humberside.',
     partner_orgs: ['Equinor', 'Centrica', 'Humber Industrial Cluster Plan'],
-    media_url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+    media_url:
+      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-0.233, 53.744] }
+    geometry: { type: 'Point', coordinates: [-0.233, 53.744] },
   },
   {
     id: 8,
@@ -245,13 +271,16 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     annual_bill_savings: 22000,
     co2_abatement_tons: 1800000,
     status: 'in-construction',
-    summary: 'Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centres.',
-    details: 'Essential strategic transmission corridor bypassing onshore bottlenecks and securing resilient, low-cost power distribution.',
+    summary:
+      'Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centres.',
+    details:
+      'Essential strategic transmission corridor bypassing onshore bottlenecks and securing resilient, low-cost power distribution.',
     partner_orgs: ['SSEN Transmission', 'National Grid Electricity Transmission', 'Ofgem'],
-    media_url: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80',
+    media_url:
+      'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-1.783, 57.508] }
-  }
+    geometry: { type: 'Point', coordinates: [-1.783, 57.508] },
+  },
 ];
 
 export const FALLBACK_GBE_TARGETS: GbeTarget[] = [
@@ -264,7 +293,8 @@ export const FALLBACK_GBE_TARGETS: GbeTarget[] = [
     unit: '£ Billion',
     current_value: 2.1,
     progress_percent: 25,
-    description: 'Statutory capital allocation to direct equity co-investments and clean energy infrastructure.'
+    description:
+      'Statutory capital allocation to direct equity co-investments and clean energy infrastructure.',
   },
   {
     id: 2,
@@ -275,7 +305,8 @@ export const FALLBACK_GBE_TARGETS: GbeTarget[] = [
     unit: '£ Billion',
     current_value: 7.8,
     progress_percent: 31,
-    description: 'Crowding in private institutional and sovereign investment at a 3:1 co-investment ratio.'
+    description:
+      'Crowding in private institutional and sovereign investment at a 3:1 co-investment ratio.',
   },
   {
     id: 3,
@@ -286,7 +317,8 @@ export const FALLBACK_GBE_TARGETS: GbeTarget[] = [
     unit: 'Jobs',
     current_value: 28500,
     progress_percent: 29,
-    description: 'Direct, supply-chain, and regional transition employment across Scotland, Wales, and England.'
+    description:
+      'Direct, supply-chain, and regional transition employment across Scotland, Wales, and England.',
   },
   {
     id: 4,
@@ -297,7 +329,7 @@ export const FALLBACK_GBE_TARGETS: GbeTarget[] = [
     unit: '% Clean Power',
     current_value: 58.4,
     progress_percent: 58,
-    description: 'Zero-carbon electricity generation target across Great Britain by 2030.'
+    description: 'Zero-carbon electricity generation target across Great Britain by 2030.',
   },
   {
     id: 5,
@@ -308,7 +340,8 @@ export const FALLBACK_GBE_TARGETS: GbeTarget[] = [
     unit: 'Sites',
     current_value: 245,
     progress_percent: 25,
-    description: 'Rooftop solar and battery installations across schools, NHS hospitals, and public facilities.'
+    description:
+      'Rooftop solar and battery installations across schools, NHS hospitals, and public facilities.',
   },
   {
     id: 6,
@@ -319,8 +352,9 @@ export const FALLBACK_GBE_TARGETS: GbeTarget[] = [
     unit: 'GW Pipeline',
     current_value: 1.2,
     progress_percent: 24,
-    description: 'Commercial scale deployment of floating offshore wind and green electrolytic hydrogen.'
-  }
+    description:
+      'Commercial scale deployment of floating offshore wind and green electrolytic hydrogen.',
+  },
 ];
 
 export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [
@@ -330,10 +364,17 @@ export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [
     title: 'Floating Offshore Wind (FLOW)',
     subtitle: 'Unlocking deep-water clean energy across Scottish and Celtic seas',
     icon: 'wind',
-    summary: 'Great British Energy is co-investing in deep-water floating substructures, commercial port infrastructure, and industrial fabrication pipelines to position the UK as a global exporter of floating wind engineering.',
-    key_technologies: ['Semi-submersible platforms', 'Tension-leg buoys', 'Dynamic subsea cables', 'Heavy-lift port assembly'],
+    summary:
+      'Great British Energy is co-investing in deep-water floating substructures, commercial port infrastructure, and industrial fabrication pipelines to position the UK as a global exporter of floating wind engineering.',
+    key_technologies: [
+      'Semi-submersible platforms',
+      'Tension-leg buoys',
+      'Dynamic subsea cables',
+      'Heavy-lift port assembly',
+    ],
     target_impact: '5GW+ pipeline by 2030, reducing levelised energy cost by 45%.',
-    image_url: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80'
+    image_url:
+      'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 2,
@@ -341,10 +382,17 @@ export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [
     title: 'Green Hydrogen & Industrial Fuel Switching',
     subtitle: 'Decarbonising heavy industry, freight transport, and long-duration storage',
     icon: 'zap',
-    summary: 'Backing domestic electrolyser manufacturing and industrial hydrogen clusters in Yorkshire, Humberside, Teesside, and South Wales to replace fossil fuels in high-temperature manufacturing.',
-    key_technologies: ['Proton Exchange Membrane (PEM)', 'Alkaline Electrolysers', 'Salt Cavern Hydrogen Storage', 'Fuel-Switching Burners'],
+    summary:
+      'Backing domestic electrolyser manufacturing and industrial hydrogen clusters in Yorkshire, Humberside, Teesside, and South Wales to replace fossil fuels in high-temperature manufacturing.',
+    key_technologies: [
+      'Proton Exchange Membrane (PEM)',
+      'Alkaline Electrolysers',
+      'Salt Cavern Hydrogen Storage',
+      'Fuel-Switching Burners',
+    ],
     target_impact: '500MW+ manufacturing capacity and 340,000 tonnes annual CO2 abatement.',
-    image_url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80'
+    image_url:
+      'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 3,
@@ -352,10 +400,18 @@ export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [
     title: 'Solar on Schools, Hospitals & Community Hubs',
     subtitle: 'Direct taxpayer bill savings and local clean power resilience',
     icon: 'sun',
-    summary: 'Equipping public buildings with modern solar photovoltaic arrays, hybrid solar thermal collectors, and battery microgrids to protect public institutions from volatile global gas price shocks.',
-    key_technologies: ['Rooftop Solar PV', 'Virtu PVT Hybrid Solar Thermal', 'BTM Battery Storage', 'Smart Energy Management'],
-    target_impact: '1,000+ public buildings by 2028 with £35M+ annual bill savings for public services.',
-    image_url: 'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80'
+    summary:
+      'Equipping public buildings with modern solar photovoltaic arrays, hybrid solar thermal collectors, and battery microgrids to protect public institutions from volatile global gas price shocks.',
+    key_technologies: [
+      'Rooftop Solar PV',
+      'Virtu PVT Hybrid Solar Thermal',
+      'BTM Battery Storage',
+      'Smart Energy Management',
+    ],
+    target_impact:
+      '1,000+ public buildings by 2028 with £35M+ annual bill savings for public services.',
+    image_url:
+      'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 4,
@@ -363,11 +419,18 @@ export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [
     title: 'Aberdeen & Regional Energy Transition Hub',
     subtitle: 'Leveraging world-class subsea engineering skills for clean energy leadership',
     icon: 'anchor',
-    summary: 'Anchored at GBE Headquarters in Aberdeen, transferring tens of thousands of skilled North Sea oil & gas workers and engineering companies into offshore wind, hydrogen, and carbon storage projects.',
-    key_technologies: ['Subsea robotics & inspection', 'Harbour electrification', 'High-voltage grid links', 'Skills transition passports'],
+    summary:
+      'Anchored at GBE Headquarters in Aberdeen, transferring tens of thousands of skilled North Sea oil & gas workers and engineering companies into offshore wind, hydrogen, and carbon storage projects.',
+    key_technologies: [
+      'Subsea robotics & inspection',
+      'Harbour electrification',
+      'High-voltage grid links',
+      'Skills transition passports',
+    ],
     target_impact: '100,000 high-quality British jobs supported across regional supply chains.',
-    image_url: 'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80'
-  }
+    image_url:
+      'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
+  },
 ];
 
 export const FALLBACK_GBE_PARTNERSHIPS: GbePartnership[] = [
@@ -376,39 +439,47 @@ export const FALLBACK_GBE_PARTNERSHIPS: GbePartnership[] = [
     name: 'The Crown Estate & Crown Estate Scotland',
     type: 'government',
     role: 'Seabed Leasing & Offshore Co-investment Partner',
-    description: 'Collaborating on seabed rights, accelerated offshore wind leasing rounds, and supply chain investment frameworks.',
-    logo_url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/The_Crown_Estate_logo.svg'
+    description:
+      'Collaborating on seabed rights, accelerated offshore wind leasing rounds, and supply chain investment frameworks.',
+    logo_url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/The_Crown_Estate_logo.svg',
   },
   {
     id: 2,
     name: 'Robert Gordon University (RGU)',
     type: 'academic',
     role: 'Digital Innovation & Energy Transition Academic Partner',
-    description: 'Leading digital interactive showcases, data analysis, skills mapping, and technical innovation at GBE Aberdeen HQ.',
-    logo_url: 'https://upload.wikimedia.org/wikipedia/en/3/3d/Robert_Gordon_University_logo.svg'
+    description:
+      'Leading digital interactive showcases, data analysis, skills mapping, and technical innovation at GBE Aberdeen HQ.',
+    logo_url: 'https://upload.wikimedia.org/wikipedia/en/3/3d/Robert_Gordon_University_logo.svg',
   },
   {
     id: 3,
     name: 'Great British Nuclear',
     type: 'government',
     role: 'Small Modular Reactor (SMR) & Clean Baseload Partner',
-    description: 'Coordinating low-carbon baseload electricity strategies and nuclear supply chain development.',
-    logo_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png'
+    description:
+      'Coordinating low-carbon baseload electricity strategies and nuclear supply chain development.',
+    logo_url:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
   },
   {
     id: 4,
     name: 'National Wealth Fund (NWF)',
     type: 'government',
     role: 'Institutional Co-investment Partner',
-    description: 'Unlocking private pension and institutional capital to multiply public investment impact by 3:1.',
-    logo_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png'
+    description:
+      'Unlocking private pension and institutional capital to multiply public investment impact by 3:1.',
+    logo_url:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
   },
   {
     id: 5,
     name: 'Scottish Enterprise & Highlands & Islands Enterprise',
     type: 'regional',
     role: 'Regional Economic & Port Infrastructure Partner',
-    description: 'Upgrading Scottish deepwater ports, supply chain factories, and regional workforce retraining hubs.',
-    logo_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png'
-  }
+    description:
+      'Upgrading Scottish deepwater ports, supply chain factories, and regional workforce retraining hubs.',
+    logo_url:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
+  },
 ];

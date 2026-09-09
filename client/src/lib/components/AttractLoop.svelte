@@ -9,35 +9,39 @@
     {
       badge: 'NATIONAL HEADQUARTERS - ABERDEEN',
       title: 'Powering Britain’s Clean Energy Future',
-      subtitle: 'Great British Energy is the publicly owned clean energy company driving the UK’s transition to energy security and lower bills.',
+      subtitle:
+        'Great British Energy is the publicly owned clean energy company driving the UK’s transition to energy security and lower bills.',
       highlightVal: '100%',
       highlightLabel: 'Clean Power by 2030',
-      accentColor: '#00d26a'
+      accentColor: '#00d26a',
     },
     {
       badge: 'PUBLIC-PRIVATE CAPITAL MOBILISATION',
       title: 'Mobilising £25B+ Clean Energy Capital',
-      subtitle: 'Crowding in institutional and private investment to co-fund floating offshore wind, gigawatt hydrogen, and grid modernisation.',
+      subtitle:
+        'Crowding in institutional and private investment to co-fund floating offshore wind, gigawatt hydrogen, and grid modernisation.',
       highlightVal: '3 : 1',
       highlightLabel: 'Private Co-Investment Multiplier',
-      accentColor: '#38bdf8'
+      accentColor: '#38bdf8',
     },
     {
       badge: 'REGIONAL WORKFORCE & SKILLS',
       title: '100,000 High-Quality Clean Energy Jobs',
-      subtitle: 'Harnessing North Sea offshore engineering expertise to anchor enduring industrial supply chains across the UK.',
+      subtitle:
+        'Harnessing North Sea offshore engineering expertise to anchor enduring industrial supply chains across the UK.',
       highlightVal: '100,000',
       highlightLabel: 'Transition Jobs Supported',
-      accentColor: '#fbbf24'
+      accentColor: '#fbbf24',
     },
     {
       badge: 'PUBLIC ESTATE IMPACT',
       title: 'Solar on 1,000+ Schools & Hospitals',
-      subtitle: 'Protecting public services from volatile energy bills with on-site solar PV and battery storage across NHS trusts and schools.',
+      subtitle:
+        'Protecting public services from volatile energy bills with on-site solar PV and battery storage across NHS trusts and schools.',
       highlightVal: '£35M+',
       highlightLabel: 'Annual Public Bill Savings',
-      accentColor: '#a78bfa'
-    }
+      accentColor: '#a78bfa',
+    },
   ];
 
   onMount(() => {
@@ -55,7 +59,13 @@
   }
 </script>
 
-<div class="attract-loop-overlay" onclick={handleTouch} role="button" tabindex="0" onkeydown={handleTouch}>
+<div
+  class="attract-loop-overlay"
+  onclick={handleTouch}
+  role="button"
+  tabindex="0"
+  onkeydown={handleTouch}
+>
   <!-- Ambient background glow -->
   <div class="ambient-fx"></div>
 
@@ -78,7 +88,9 @@
     <p class="slide-subtitle">{slides[currentSlide].subtitle}</p>
 
     <div class="kpi-banner">
-      <div class="kpi-val" style="color: {slides[currentSlide].accentColor}">{slides[currentSlide].highlightVal}</div>
+      <div class="kpi-val" style="color: {slides[currentSlide].accentColor}">
+        {slides[currentSlide].highlightVal}
+      </div>
       <div class="kpi-lbl">{slides[currentSlide].highlightLabel}</div>
     </div>
 
@@ -92,8 +104,17 @@
     <!-- Call to Action -->
     <div class="cta-touch">
       <div class="touch-ripple">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00d26a" stroke-width="2">
-          <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#00d26a"
+          stroke-width="2"
+        >
+          <path
+            d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"
+          />
         </svg>
       </div>
       <span class="cta-text">TOUCH ANYWHERE TO EXPLORE GBE HQ SHOWCASE</span>
@@ -117,8 +138,12 @@
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   .ambient-fx {
@@ -141,7 +166,9 @@
     background: rgba(13, 27, 49, 0.85);
     border: 1px solid rgba(0, 210, 106, 0.4);
     border-radius: 24px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 210, 106, 0.15);
+    box-shadow:
+      0 25px 60px rgba(0, 0, 0, 0.6),
+      0 0 40px rgba(0, 210, 106, 0.15);
     text-align: center;
     display: flex;
     flex-direction: column;

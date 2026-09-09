@@ -1,0 +1,165 @@
+[
+  {
+    "id": 1,
+    "name": "UK Solar Generation Sites",
+    "description": "Solar photovoltaic installations and commercial solar farms across the UK.",
+    "type": "point",
+    "style_config": {
+      "color": "#d97706",
+      "fillColor": "#fbbf24",
+      "fillOpacity": 0.85,
+      "radius": 7,
+      "weight": 1.5
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 2,
+    "name": "UK Wind Farms (Onshore & Offshore)",
+    "description": "Onshore and offshore wind generation facilities, including major offshore arrays.",
+    "type": "point",
+    "style_config": {
+      "color": "#0284c7",
+      "fillColor": "#38bdf8",
+      "fillOpacity": 0.85,
+      "radius": 7,
+      "weight": 1.5
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 3,
+    "name": "UK Nuclear Power Stations",
+    "description": "Operating and strategic nuclear power stations delivering continuous, zero-carbon baseload electricity.",
+    "type": "point",
+    "style_config": {
+      "color": "#be123c",
+      "fillColor": "#f43f5e",
+      "fillOpacity": 0.95,
+      "radius": 8.5,
+      "weight": 2
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 4,
+    "name": "UK Gas-Fired Power Stations",
+    "description": "Combined-cycle (CCGT) and open-cycle (OCGT) gas turbine generation facilities providing flexible grid power.",
+    "type": "point",
+    "style_config": {
+      "color": "#c2410c",
+      "fillColor": "#fb923c",
+      "fillOpacity": 0.85,
+      "radius": 7.5,
+      "weight": 1.5
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 5,
+    "name": "UK Biomass & Bioenergy Plants",
+    "description": "Commercial biomass generation units and sustainable bioenergy facilities across Great Britain.",
+    "type": "point",
+    "style_config": {
+      "color": "#15803d",
+      "fillColor": "#4ade80",
+      "fillOpacity": 0.85,
+      "radius": 7,
+      "weight": 1.5
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 6,
+    "name": "UK Energy from Waste Facilities",
+    "description": "Municipal and commercial energy-from-waste recovery and high-efficiency thermal incineration plants.",
+    "type": "point",
+    "style_config": {
+      "color": "#7e22ce",
+      "fillColor": "#c084fc",
+      "fillOpacity": 0.85,
+      "radius": 6.5,
+      "weight": 1.5
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 7,
+    "name": "UK Battery Storage & Standby Capacity",
+    "description": "Grid-scale battery energy storage systems (BESS), industrial cogeneration, and fast-start standby capacity.",
+    "type": "point",
+    "style_config": {
+      "color": "#0f766e",
+      "fillColor": "#2dd4bf",
+      "fillOpacity": 0.85,
+      "radius": 7,
+      "weight": 1.5
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 8,
+    "name": "UK Hydroelectric & Pumped Storage",
+    "description": "Conventional hydroelectric power stations, run-of-river schemes, and mountain pumped-storage facilities.",
+    "type": "point",
+    "style_config": {
+      "color": "#4338ca",
+      "fillColor": "#818cf8",
+      "fillOpacity": 0.85,
+      "radius": 7,
+      "weight": 1.5
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 9,
+    "name": "UK Marine, Wave & Tidal Energy",
+    "description": "Pioneering tidal stream turbines, subsea marine generation arrays, and offshore wave energy demonstrators.",
+    "type": "point",
+    "style_config": {
+      "color": "#0284c7",
+      "fillColor": "#38bdf8",
+      "fillOpacity": 0.95,
+      "radius": 8.5,
+      "weight": 2
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 10,
+    "name": "UK Transmission & Interconnectors",
+    "description": "High-voltage subsea HVDC interconnectors and key national transmission corridors.",
+    "type": "line",
+    "style_config": {
+      "color": "#ea580c",
+      "weight": 3.5,
+      "opacity": 0.9,
+      "dashArray": "8, 4"
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 11,
+    "name": "UK Landscape Constraint Zones",
+    "description": "Designated National Parks and protected areas relevant to energy planning and environmental constraints.",
+    "type": "polygon",
+    "style_config": {
+      "color": "#059669",
+      "fillColor": "#34d399",
+      "fillOpacity": 0.25,
+      "weight": 2
+    },
+    "visible": false,
+    "created_at": "2026-08-31 23:16:17"
+  }
+]

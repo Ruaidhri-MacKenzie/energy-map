@@ -8,16 +8,17 @@ export const GBE_LAYER_ID = 999;
 export const GBE_PROJECTS_LAYER: Layer = {
   id: GBE_LAYER_ID,
   name: 'GBE Confirmed Projects & HQ',
-  description: 'Strategic anchor investments, pioneer demonstrator projects, and National Headquarters in Aberdeen.',
+  description:
+    'Strategic anchor investments, pioneer demonstrator projects, and National Headquarters in Aberdeen.',
   type: 'point',
   style_config: {
     color: '#00d26a',
     fillColor: '#00d26a',
     radius: 9,
-    weight: 2
+    weight: 2,
   },
   visible: true,
-  created_at: new Date().toISOString()
+  created_at: new Date().toISOString(),
 };
 
 interface LayerState {
@@ -45,7 +46,7 @@ export async function loadLayers() {
   state.error = null;
   try {
     const fetched = await fetchLayers();
-    const cleaned = fetched.filter(l => l.id !== GBE_LAYER_ID);
+    const cleaned = fetched.filter((l) => l.id !== GBE_LAYER_ID);
     state.layers = [GBE_PROJECTS_LAYER, ...cleaned];
     state.activeLayers.add(GBE_LAYER_ID);
   } catch (e) {
@@ -64,7 +65,7 @@ export async function preloadAllLayers() {
   for (const layer of state.layers) {
     if (layer.id === GBE_LAYER_ID || featureCache.has(layer.id)) continue;
     fetchFeatures(layer.id)
-      .then(data => featureCache.set(layer.id, data))
+      .then((data) => featureCache.set(layer.id, data))
       .catch(() => {});
   }
 }
@@ -78,27 +79,27 @@ let sharedSvgRenderer: import('leaflet').SVG | null = null;
 function getSharedSvgRenderer(map: LeafletMap, L: typeof import('leaflet')) {
   if (!sharedSvgRenderer) {
     sharedSvgRenderer = L.svg({ padding: 2.0 });
-    
+
     const rendererAny = sharedSvgRenderer as any;
     const originalUpdate = rendererAny._update;
-    rendererAny._update = function() {
+    rendererAny._update = function () {
       if (this._map && this._bounds && this._zoom === this._map.getZoom()) {
         const mapSize = this._map.getSize();
         const mapMin = this._map.containerPointToLayerPoint([0, 0]);
         const mapMax = mapMin.add(mapSize);
         const mapBounds = (L as any).bounds(mapMin, mapMax);
-        
+
         const safeMargin = mapSize.multiplyBy(0.5);
         const safeBounds = (L as any).bounds(
           this._bounds.min.add(safeMargin),
           this._bounds.max.subtract(safeMargin)
         );
-        
+
         if (safeBounds.contains(mapBounds)) {
           return;
         }
       }
-      
+
       originalUpdate.call(this);
     };
 
@@ -119,7 +120,8 @@ export function renderGbeMarkers(
   }
 
   const markerGroup = L.layerGroup();
-  const projects = gbeStore.projects && gbeStore.projects.length > 0 ? gbeStore.projects : FALLBACK_GBE_PROJECTS;
+  const projects =
+    gbeStore.projects && gbeStore.projects.length > 0 ? gbeStore.projects : FALLBACK_GBE_PROJECTS;
 
   for (const proj of projects) {
     const isHq = proj.slug === 'gbe-hq-aberdeen';
@@ -134,7 +136,7 @@ export function renderGbeMarkers(
       html: iconHtml,
       className: 'gbe-custom-pin',
       iconSize: isHq ? [44, 44] : [32, 32],
-      iconAnchor: isHq ? [22, 22] : [16, 16]
+      iconAnchor: isHq ? [22, 22] : [16, 16],
     });
 
     const marker = L.marker([proj.lat, proj.lng], { icon: customIcon });
@@ -144,11 +146,11 @@ export function renderGbeMarkers(
       id: proj.id,
       geometry: {
         type: 'Point',
-        coordinates: [proj.lng, proj.lat]
+        coordinates: [proj.lng, proj.lat],
       },
       properties: {
-        ...proj
-      }
+        ...proj,
+      },
     };
 
     marker.on('click', (e: any) => {
@@ -192,7 +194,7 @@ export async function showLayer(
     return;
   }
 
-  const layer = state.layers.find(l => l.id === layerId);
+  const layer = state.layers.find((l) => l.id === layerId);
   if (!layer) return;
 
   inFlightRequests.add(layerId);
@@ -203,7 +205,7 @@ export async function showLayer(
       geojsonData = await fetchFeatures(layerId);
       featureCache.set(layerId, geojsonData);
     }
-    
+
     if (state.activeLayers.has(layerId) || state.layerObjects.has(layerId)) {
       return;
     }
@@ -253,9 +255,9 @@ export async function showLayer(
             color,
             weight,
             fillOpacity,
-            opacity: 1
+            opacity: 1,
           });
-        }
+        },
       } as any);
     } else {
       geojsonLayer = L.geoJSON(geojsonData, {
@@ -300,8 +302,8 @@ export function hideLayer(layerId: number, map: LeafletMap) {
 }
 
 export async function toggleLayer(
-  layerId: number, 
-  map: LeafletMap, 
+  layerId: number,
+  map: LeafletMap,
   L: typeof import('leaflet'),
   onFeatureClick?: (feature: GeoJSON.Feature, latlng: import('leaflet').LatLng) => void
 ) {

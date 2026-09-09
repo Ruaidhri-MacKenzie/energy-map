@@ -1,0 +1,90 @@
+{
+  "total_projects": 8,
+  "total_gbe_investment": 2515,
+  "total_capital_mobilised": 10040,
+  "total_capacity_mw": 8650,
+  "total_jobs_created": 19870,
+  "total_annual_bill_savings": 105900,
+  "total_co2_abatement_tons": 6465000,
+  "clean_power_target_year": 2030,
+  "aberdeen_hq_hub": {
+    "name": "Great British Energy Aberdeen Headquarters",
+    "city": "Aberdeen",
+    "region": "North East Scotland",
+    "status": "Operational Launch"
+  },
+  "targets": [
+    {
+      "id": 29,
+      "pillar": "Public Buildings",
+      "title": "Schools & Hospitals with Solar",
+      "target_year": 2028,
+      "target_value": 1000,
+      "unit": "Sites",
+      "current_value": 245,
+      "progress_percent": 25,
+      "description": "Rooftop solar and battery installations across schools, NHS hospitals, and public facilities.",
+      "created_at": "2026-08-31 23:16:17"
+    },
+    {
+      "id": 25,
+      "pillar": "Capital & Investment",
+      "title": "Initial Capital Budget Deployed",
+      "target_year": 2029,
+      "target_value": 8.3,
+      "unit": "£ Billion",
+      "current_value": 2.1,
+      "progress_percent": 25,
+      "description": "Statutory capital allocation to direct equity co-investments and clean energy infrastructure.",
+      "created_at": "2026-08-31 23:16:17"
+    },
+    {
+      "id": 26,
+      "pillar": "Capital & Investment",
+      "title": "Private Capital Mobilised",
+      "target_year": 2029,
+      "target_value": 25,
+      "unit": "£ Billion",
+      "current_value": 7.8,
+      "progress_percent": 31,
+      "description": "Crowding in private institutional and sovereign investment at a 3:1 co-investment ratio.",
+      "created_at": "2026-08-31 23:16:17"
+    },
+    {
+      "id": 27,
+      "pillar": "Jobs & Economy",
+      "title": "Clean Energy & Transition Jobs",
+      "target_year": 2030,
+      "target_value": 100000,
+      "unit": "Jobs",
+      "current_value": 28500,
+      "progress_percent": 29,
+      "description": "Direct, supply-chain, and regional transition employment across Scotland, Wales, and England.",
+      "created_at": "2026-08-31 23:16:17"
+    },
+    {
+      "id": 28,
+      "pillar": "Clean Power 2030",
+      "title": "Decarbonised Electricity Generation",
+      "target_year": 2030,
+      "target_value": 100,
+      "unit": "% Clean Power",
+      "current_value": 58.4,
+      "progress_percent": 58,
+      "description": "Zero-carbon electricity generation target across Great Britain by 2030.",
+      "created_at": "2026-08-31 23:16:17"
+    },
+    {
+      "id": 30,
+      "pillar": "Frontier Tech",
+      "title": "Floating Offshore Wind & Hydrogen",
+      "target_year": 2030,
+      "target_value": 5,
+      "unit": "GW Pipeline",
+      "current_value": 1.2,
+      "progress_percent": 24,
+      "description": "Commercial scale deployment of floating offshore wind and green electrolytic hydrogen.",
+      "created_at": "2026-08-31 23:16:17"
+    }
+  ]
+}

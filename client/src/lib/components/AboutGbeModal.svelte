@@ -7,7 +7,8 @@
     <span class="badge">HEADQUARTERS & STRATEGIC PLAN</span>
     <h2>Great British Energy - Organisation, Mission & Targets</h2>
     <p class="about-sub">
-      A publicly owned clean energy company headquartered in Aberdeen, established to deliver clean power by 2030, secure UK energy independence, and create enduring regional prosperity.
+      A publicly owned clean energy company headquartered in Aberdeen, established to deliver clean
+      power by 2030, secure UK energy independence, and create enduring regional prosperity.
     </p>
   </div>
 
@@ -17,7 +18,10 @@
       <div class="card-tag">GBE HOME</div>
       <h3>Aberdeen: Europe's Clean Energy Transition Capital</h3>
       <p>
-        Headquartered in Aberdeen, Great British Energy builds upon more than five decades of world-leading offshore and subsea engineering prowess. GBE's presence cements the North East of Scotland as the nexus for floating wind innovation, offshore grid development, and high-skilled workforce transition.
+        Headquartered in Aberdeen, Great British Energy builds upon more than five decades of
+        world-leading offshore and subsea engineering prowess. GBE's presence cements the North East
+        of Scotland as the nexus for floating wind innovation, offshore grid development, and
+        high-skilled workforce transition.
       </p>
       <div class="hq-points">
         <div class="hq-pt">
@@ -31,14 +35,20 @@
           <span class="pt-icon">🎓</span>
           <div>
             <strong>Academic & Digital Collaboration</strong>
-            <span>Partnering with Robert Gordon University and regional universities on skills, digital displays, and energy analytics.</span>
+            <span
+              >Partnering with Robert Gordon University and regional universities on skills, digital
+              displays, and energy analytics.</span
+            >
           </div>
         </div>
         <div class="hq-pt">
           <span class="pt-icon">⚙️</span>
           <div>
             <strong>Workforce Skills Passports</strong>
-            <span>Supporting oil & gas professionals transitioning seamlessly into offshore wind and hydrogen engineering.</span>
+            <span
+              >Supporting oil & gas professionals transitioning seamlessly into offshore wind and
+              hydrogen engineering.</span
+            >
           </div>
         </div>
       </div>

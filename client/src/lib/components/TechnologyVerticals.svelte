@@ -11,7 +11,8 @@
     <span class="badge">STRATEGIC VERTICALS</span>
     <h2>Great British Energy Strategic Pillars & Technologies</h2>
     <p class="header-sub">
-      Targeted public investment in the critical clean technologies and regional supply chains required to deliver Clean Power by 2030.
+      Targeted public investment in the critical clean technologies and regional supply chains
+      required to deliver Clean Power by 2030.
     </p>
   </div>
 
@@ -22,7 +23,7 @@
         <button
           class="vert-tab-btn"
           class:active={idx === activeIndex}
-          onclick={() => activeIndex = idx}
+          onclick={() => (activeIndex = idx)}
         >
           <div class="btn-icon">
             {#if vert.icon === 'wind'}
@@ -248,7 +249,8 @@
     gap: 20px;
   }
 
-  .summary-section h4, .tech-stack-section h4 {
+  .summary-section h4,
+  .tech-stack-section h4 {
     font-size: 0.85rem;
     font-weight: 700;
     color: #94a3b8;

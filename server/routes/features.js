@@ -49,26 +49,30 @@ router.get('/:layerId', (req, res, next) => {
       return res.status(404).json({ error: 'Layer not found' });
     }
 
-    const rows = db.prepare('SELECT * FROM features WHERE layer_id = ? ORDER BY id ASC').all(req.params.layerId);
+    const rows = db
+      .prepare('SELECT * FROM features WHERE layer_id = ? ORDER BY id ASC')
+      .all(req.params.layerId);
 
     let features = rows.map((row) => ({
       type: 'Feature',
       id: row.id,
       properties: row.properties ? JSON.parse(row.properties) : {},
-      geometry: JSON.parse(row.geometry)
+      geometry: JSON.parse(row.geometry),
     }));
 
     if (req.query.bbox) {
       const parts = req.query.bbox.split(',').map(Number);
       if (parts.length === 4 && parts.every((n) => !Number.isNaN(n))) {
         const [minLng, minLat, maxLng, maxLat] = parts;
-        features = features.filter((f) => featureInBBox(f.geometry, minLng, minLat, maxLng, maxLat));
+        features = features.filter((f) =>
+          featureInBBox(f.geometry, minLng, minLat, maxLng, maxLat)
+        );
       }
     }
 
     res.json({
       type: 'FeatureCollection',
-      features
+      features,
     });
   } catch (error) {
     next(error);

@@ -2,6 +2,7 @@
   import { onMount, onDestroy } from 'svelte';
   import { browser } from '$app/environment';
   import { BASEMAPS } from '$lib/utils/basemaps';
+  import { gbeStore } from '$lib/stores/gbe.svelte';
   import 'leaflet/dist/leaflet.css';
 
   interface Props {
@@ -17,6 +18,17 @@
   let currentTileLayer: import('leaflet').TileLayer | null = null;
   let currentBasemapId: string | null = null;
   let resizeObserver: ResizeObserver | undefined;
+
+  // Reactively toggle attribution visibility when fullscreen mode changes
+  $effect(() => {
+    const isFs = gbeStore.isFullscreen;
+    if (mapInstance && (mapInstance as any).attributionControl) {
+      const container = (mapInstance as any).attributionControl.getContainer();
+      if (container) {
+        container.style.setProperty('display', isFs ? 'none' : '', 'important');
+      }
+    }
+  });
 
   function applyBasemap(selectedId: string) {
     if (!mapInstance || !leafletLib) return;
@@ -79,7 +91,7 @@
       maxZoom: 19,
       maxBounds: [
         [-85.05112878, -180], // South pole limit
-        [85.05112878, 180]    // North pole limit
+        [85.05112878, 180], // North pole limit
       ],
       maxBoundsViscosity: 1.0, // 100% solid boundary: blocks scrolling beyond top and bottom of map
       zoomControl: false, // Positioned bottom-right for clean UI
@@ -146,7 +158,9 @@
 
   /* Ensure Leaflet controls don't overlap with our UI */
   :global(.leaflet-control-zoom) {
-    border: none !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-sm) !important;
+    overflow: hidden !important;
     box-shadow: var(--shadow-md) !important;
   }
 
@@ -155,13 +169,26 @@
     height: 36px !important;
     line-height: 36px !important;
     font-size: 18px !important;
-    border-radius: var(--radius-sm) !important;
+    border: none !important;
+    border-radius: 0 !important;
     background: var(--color-surface) !important;
     color: var(--color-text) !important;
+    transition:
+      background var(--transition-fast),
+      color var(--transition-fast) !important;
+  }
+
+  :global(.leaflet-control-zoom-in) {
+    border-bottom: 1px solid var(--color-border) !important;
+  }
+
+  :global(.leaflet-control-zoom-out) {
+    border-bottom: none !important;
   }
 
   :global(.leaflet-control-zoom a:hover) {
     background: var(--color-surface-dim) !important;
+    color: var(--color-primary) !important;
   }
 
   /* Mouse cursor styling for intuitive drag panning */
@@ -172,5 +199,25 @@
   :global(.leaflet-dragging .leaflet-grab),
   :global(.leaflet-dragging) {
     cursor: grabbing !important;
+  }
+
+  /* Hide Leaflet map attribution when in fullscreen mode */
+  :global(:fullscreen .leaflet-control-attribution) {
+    display: none !important;
+  }
+  :global(:-webkit-full-screen .leaflet-control-attribution) {
+    display: none !important;
+  }
+  :global(.is-fullscreen .leaflet-control-attribution) {
+    display: none !important;
+  }
+  :global(body.is-fullscreen .leaflet-control-attribution) {
+    display: none !important;
+  }
+
+  @media (display-mode: fullscreen) {
+    :global(.leaflet-control-attribution) {
+      display: none !important;
+    }
   }
 </style>

@@ -7,11 +7,15 @@
     <div class="icon">☀️</div>
     <h2>Solar on Schools &amp; Hospitals Programme</h2>
     <p class="description">
-      This section is reserved for live telemetry from public estate rooftop solar PV and smart battery storage across NHS trusts and schools nationwide.
+      This section is reserved for live telemetry from public estate rooftop solar PV and smart
+      battery storage across NHS trusts and schools nationwide.
     </p>
     <div class="notice">
       <span class="notice-icon">ℹ️</span>
-      <span>No live solar data is currently available. Real-time telemetry will be displayed here once connected to verified monitoring systems.</span>
+      <span
+        >No live solar data is currently available. Real-time telemetry will be displayed here once
+        connected to verified monitoring systems.</span
+      >
     </div>
   </div>
 </div>

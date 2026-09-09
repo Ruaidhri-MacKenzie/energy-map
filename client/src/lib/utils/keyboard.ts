@@ -3,14 +3,13 @@ import type { Map as LeafletMap } from 'leaflet';
 export interface KeyboardConfig {
   map: LeafletMap;
   onToggleLayerPanel?: () => void;
-  onFocusSearch?: () => void;
   onCloseAll?: () => void;
 }
 
 let cleanup: (() => void) | null = null;
 
 export function initKeyboardShortcuts(config: KeyboardConfig): () => void {
-  const { map, onToggleLayerPanel, onFocusSearch, onCloseAll } = config;
+  const { map, onToggleLayerPanel, onCloseAll } = config;
   const PAN_DELTA = 100; // pixels
 
   const handler = (e: KeyboardEvent) => {
@@ -51,10 +50,6 @@ export function initKeyboardShortcuts(config: KeyboardConfig): () => void {
         break;
       case 'Escape':
         onCloseAll?.();
-        e.preventDefault();
-        break;
-      case '/':
-        onFocusSearch?.();
         e.preventDefault();
         break;
     }

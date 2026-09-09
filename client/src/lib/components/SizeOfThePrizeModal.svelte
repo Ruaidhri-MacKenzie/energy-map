@@ -5,20 +5,40 @@
   let leverageRatio = $state(3.2); // x
   let cleanPowerPct = $state(95); // %
 
-  let totalCapital = $derived(+(publicBudget + (publicBudget * leverageRatio)).toFixed(1));
-  let directJobs = $derived(Math.round(publicBudget * 6800 + (leverageRatio * 12500)));
+  let totalCapital = $derived(+(publicBudget + publicBudget * leverageRatio).toFixed(1));
+  let directJobs = $derived(Math.round(publicBudget * 6800 + leverageRatio * 12500));
   let indirectJobs = $derived(Math.round(directJobs * 1.65));
   let totalJobs = $derived(directJobs + indirectJobs);
-  let cleanGwAdded = $derived(+((totalCapital * 0.42) * (cleanPowerPct / 100)).toFixed(1));
-  let co2AvoidedMt = $derived(+((cleanGwAdded * 1.85)).toFixed(1));
+  let cleanGwAdded = $derived(+(totalCapital * 0.42 * (cleanPowerPct / 100)).toFixed(1));
+  let co2AvoidedMt = $derived(+(cleanGwAdded * 1.85).toFixed(1));
   let annualBillSavingsM = $derived(Math.round(totalCapital * 14.5));
 
   const regions = [
-    { name: 'Aberdeen & North East Scotland', share: '24%', focus: 'Offshore Subsea Engineering, Floating Wind Ports, GBE HQ R&D' },
-    { name: 'Highlands & Islands & Moray', share: '18%', focus: 'Pentland FLOW, ScotWind Hubs, Pumped Hydro Storage' },
-    { name: 'Yorkshire, Humber & Teesside', share: '22%', focus: 'Green Hydrogen Gigafactories, CCUS Clusters, Electrolyser Fleet' },
-    { name: 'Wales & Celtic Sea', share: '16%', focus: 'Port Talbot Deepwater FLOW, Tidal Stream Demonstrators' },
-    { name: 'Midlands, North West & South', share: '20%', focus: 'Schools & Hospitals Solar Rollout, Smart Grid, Virtu PVT' }
+    {
+      name: 'Aberdeen & North East Scotland',
+      share: '24%',
+      focus: 'Offshore Subsea Engineering, Floating Wind Ports, GBE HQ R&D',
+    },
+    {
+      name: 'Highlands & Islands & Moray',
+      share: '18%',
+      focus: 'Pentland FLOW, ScotWind Hubs, Pumped Hydro Storage',
+    },
+    {
+      name: 'Yorkshire, Humber & Teesside',
+      share: '22%',
+      focus: 'Green Hydrogen Gigafactories, CCUS Clusters, Electrolyser Fleet',
+    },
+    {
+      name: 'Wales & Celtic Sea',
+      share: '16%',
+      focus: 'Port Talbot Deepwater FLOW, Tidal Stream Demonstrators',
+    },
+    {
+      name: 'Midlands, North West & South',
+      share: '20%',
+      focus: 'Schools & Hospitals Solar Rollout, Smart Grid, Virtu PVT',
+    },
   ];
 </script>
 
@@ -28,7 +48,8 @@
       <span class="badge">MACROECONOMIC FORECASTER</span>
       <h2>National Economic Impact & Growth Forecaster</h2>
       <p class="desc">
-        Explore how public equity co-investment mobilises institutional capital, accelerates Clean Power 2030, and creates high-skilled jobs across UK industrial heartlands.
+        Explore how public equity co-investment mobilises institutional capital, accelerates Clean
+        Power 2030, and creates high-skilled jobs across UK industrial heartlands.
       </p>
     </div>
   </div>
@@ -37,9 +58,18 @@
     <!-- Interactive Sliders / Inputs -->
     <div class="controls-card">
       <h3 class="card-heading">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d26a" stroke-width="2">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#00d26a"
+          stroke-width="2"
+        >
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+          />
         </svg>
         <span>Policy & Investment Levers</span>
       </h3>
@@ -105,7 +135,14 @@
       </div>
 
       <div class="reset-wrap">
-        <button class="reset-btn" onclick={() => { publicBudget = 8.3; leverageRatio = 3.2; cleanPowerPct = 95; }}>
+        <button
+          class="reset-btn"
+          onclick={() => {
+            publicBudget = 8.3;
+            leverageRatio = 3.2;
+            cleanPowerPct = 95;
+          }}
+        >
           Reset to Strategic Plan Baseline
         </button>
       </div>
@@ -114,10 +151,17 @@
     <!-- Projected Impact Results -->
     <div class="results-card">
       <h3 class="card-heading">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
-          <line x1="18" y1="20" x2="18" y2="10"/>
-          <line x1="12" y1="20" x2="12" y2="4"/>
-          <line x1="6" y1="20" x2="6" y2="14"/>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#38bdf8"
+          stroke-width="2"
+        >
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
         </svg>
         <span>Forecasted National Outcomes</span>
       </h3>
@@ -132,7 +176,9 @@
         <div class="kpi-box blue">
           <div class="kpi-num">{totalJobs.toLocaleString()}</div>
           <div class="kpi-title">Clean Energy Jobs</div>
-          <div class="kpi-sub">{directJobs.toLocaleString()} direct, {indirectJobs.toLocaleString()} supply chain</div>
+          <div class="kpi-sub">
+            {directJobs.toLocaleString()} direct, {indirectJobs.toLocaleString()} supply chain
+          </div>
         </div>
 
         <div class="kpi-box gold">
@@ -212,7 +258,8 @@
     padding-bottom: 40px;
   }
 
-  .controls-card, .results-card {
+  .controls-card,
+  .results-card {
     background: rgba(15, 27, 48, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 18px;
@@ -306,10 +353,18 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .kpi-box.green { border-color: rgba(0, 210, 106, 0.4); }
-  .kpi-box.blue { border-color: rgba(56, 189, 248, 0.4); }
-  .kpi-box.gold { border-color: rgba(251, 191, 36, 0.4); }
-  .kpi-box.purple { border-color: rgba(167, 139, 250, 0.4); }
+  .kpi-box.green {
+    border-color: rgba(0, 210, 106, 0.4);
+  }
+  .kpi-box.blue {
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+  .kpi-box.gold {
+    border-color: rgba(251, 191, 36, 0.4);
+  }
+  .kpi-box.purple {
+    border-color: rgba(167, 139, 250, 0.4);
+  }
 
   .kpi-num {
     font-size: 1.7rem;
@@ -318,10 +373,18 @@
     margin-bottom: 4px;
   }
 
-  .green .kpi-num { color: #00d26a; }
-  .blue .kpi-num { color: #38bdf8; }
-  .gold .kpi-num { color: #fbbf24; }
-  .purple .kpi-num { color: #a78bfa; }
+  .green .kpi-num {
+    color: #00d26a;
+  }
+  .blue .kpi-num {
+    color: #38bdf8;
+  }
+  .gold .kpi-num {
+    color: #fbbf24;
+  }
+  .purple .kpi-num {
+    color: #a78bfa;
+  }
 
   .kpi-title {
     font-size: 0.82rem;

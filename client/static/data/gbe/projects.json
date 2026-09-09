@@ -1,0 +1,577 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 33,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.0943,
+          57.1497
+        ]
+      },
+      "properties": {
+        "id": 33,
+        "slug": "gbe-hq-aberdeen",
+        "name": "Great British Energy Headquarters",
+        "category": "Strategic Headquarters & Clean Energy Hub",
+        "technology": "Clean Energy Governance & Innovation Hub",
+        "location_name": "Aberdeen City Centre / Energy Transition Zone",
+        "region": "North East Scotland",
+        "investment_gbe": 120,
+        "capital_mobilised": 450,
+        "capacity_mw": 0,
+        "jobs_created": 1200,
+        "annual_bill_savings": 0,
+        "co2_abatement_tons": 0,
+        "status": "strategic-hub",
+        "summary": "The national operational headquarters of Great British Energy, anchoring Aberdeen as Europe’s clean energy transition capital.",
+        "details": "GBE HQ coordinates nationwide public-private investments, supply chain localisation, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.",
+        "partner_orgs": [
+          "Robert Gordon University",
+          "Aberdeen City Council",
+          "ETZ Ltd",
+          "Scottish Enterprise"
+        ],
+        "media_url": "https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80",
+        "is_featured": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 38,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.778,
+          51.588
+        ]
+      },
+      "properties": {
+        "id": 38,
+        "slug": "celtic-sea-flow-acceleration",
+        "name": "Celtic Sea Floating Wind Acceleration Hub",
+        "category": "Floating Offshore Wind (FLOW)",
+        "technology": "Deep-Water Floating Offshore Wind (4.5GW Leasing)",
+        "location_name": "Port Talbot & Celtic Sea Waters",
+        "region": "Wales & South West",
+        "investment_gbe": 500,
+        "capital_mobilised": 2800,
+        "capacity_mw": 4500,
+        "jobs_created": 5500,
+        "annual_bill_savings": 18000,
+        "co2_abatement_tons": 2200000,
+        "status": "development",
+        "summary": "Major joint initiative with The Crown Estate to unlock 4.5GW of commercial floating offshore wind in the Celtic Sea.",
+        "details": "Modernising deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.",
+        "partner_orgs": [
+          "The Crown Estate",
+          "Welsh Government",
+          "Associated British Ports"
+        ],
+        "media_url": "https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80",
+        "is_featured": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 37,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.188,
+          55.953
+        ]
+      },
+      "properties": {
+        "id": 37,
+        "slug": "solar-schools-hospitals-national",
+        "name": "Solar on Schools & Hospitals National Initiative",
+        "category": "Public Estate Solar & Storage",
+        "technology": "Rooftop Solar PV + Smart Battery Microgrids",
+        "location_name": "Scotland & UK-Wide Public Estate (1,000+ Sites)",
+        "region": "UK-Wide",
+        "investment_gbe": 450,
+        "capital_mobilised": 600,
+        "capacity_mw": 400,
+        "jobs_created": 3400,
+        "annual_bill_savings": 35000,
+        "co2_abatement_tons": 420000,
+        "status": "in-construction",
+        "summary": "Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centres.",
+        "details": "Saving taxpayer millions in public utility costs while providing clean on-site generation, smart EV charging, and grid flexibility across public facilities.",
+        "partner_orgs": [
+          "NHS England & NHS Scotland",
+          "Department for Education",
+          "Local Authorities"
+        ],
+        "media_url": "https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80",
+        "is_featured": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 39,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.233,
+          53.744
+        ]
+      },
+      "properties": {
+        "id": 39,
+        "slug": "humber-clean-hydrogen-cluster",
+        "name": "Humber Clean Hydrogen & Industrial Decarbonisation",
+        "category": "Green Hydrogen & CCUS",
+        "technology": "Gigawatt Electrolysis & Low-Carbon Hydrogen Grid",
+        "location_name": "Saltend & Immingham, Humber Estuary",
+        "region": "Yorkshire & Humber",
+        "investment_gbe": 420,
+        "capital_mobilised": 1800,
+        "capacity_mw": 1000,
+        "jobs_created": 3800,
+        "annual_bill_savings": 12000,
+        "co2_abatement_tons": 1400000,
+        "status": "development",
+        "summary": "Decarbonising the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.",
+        "details": "Providing clean fuel switching for heavy refineries, chemical processors, and regional logistics fleets across Humberside.",
+        "partner_orgs": [
+          "Equinor",
+          "Centrica",
+          "Humber Industrial Cluster Plan"
+        ],
+        "media_url": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+        "is_featured": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 40,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.783,
+          57.508
+        ]
+      },
+      "properties": {
+        "id": 40,
+        "slug": "scotwind-transmission-grid",
+        "name": "ScotWind East Coast High-Voltage Interconnector",
+        "category": "Grid & Transmission",
+        "technology": "2GW Eastern Green Link HVDC Subsea Link",
+        "location_name": "Peterhead to Drax / English East Coast",
+        "region": "North East Scotland",
+        "investment_gbe": 350,
+        "capital_mobilised": 2100,
+        "capacity_mw": 2000,
+        "jobs_created": 1800,
+        "annual_bill_savings": 22000,
+        "co2_abatement_tons": 1800000,
+        "status": "in-construction",
+        "summary": "Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centres.",
+        "details": "Essential strategic transmission corridor bypassing onshore bottlenecks and securing resilient, low-cost power distribution.",
+        "partner_orgs": [
+          "SSEN Transmission",
+          "National Grid Electricity Transmission",
+          "Ofgem"
+        ],
+        "media_url": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80",
+        "is_featured": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 35,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.415,
+          53.402
+        ]
+      },
+      "properties": {
+        "id": 35,
+        "slug": "itm-power-hydrogen",
+        "name": "ITM Power Hydrogen Gigafactory & Electrolyser Fleet",
+        "category": "Green Hydrogen",
+        "technology": "PEM (Proton Exchange Membrane) Electrolysers",
+        "location_name": "Bessemer Park, Sheffield & Teesside Corridor",
+        "region": "Yorkshire & Humber",
+        "investment_gbe": 310,
+        "capital_mobilised": 1100,
+        "capacity_mw": 500,
+        "jobs_created": 2100,
+        "annual_bill_savings": 6500,
+        "co2_abatement_tons": 340000,
+        "status": "in-construction",
+        "summary": "Expanding world-class British PEM electrolyser manufacturing to decarbonise heavy industry and power long-duration storage.",
+        "details": "Backing ITM Power to scale British-built electrolyser stacks for green hydrogen production, directly supporting heavy transport, steelmaking, and clean chemical manufacturing.",
+        "partner_orgs": [
+          "ITM Power",
+          "National Wealth Fund",
+          "University of Sheffield AMRC"
+        ],
+        "media_url": "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
+        "is_featured": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 34,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.765,
+          58.612
+        ]
+      },
+      "properties": {
+        "id": 34,
+        "slug": "pentland-floating-wind",
+        "name": "Pentland Floating Offshore Wind Farm",
+        "category": "Floating Offshore Wind (FLOW)",
+        "technology": "Deep-Water Floating Turbines (Stiesdal TetraSub)",
+        "location_name": "Off Dounreay Coast, Caithness",
+        "region": "Highlands & Islands",
+        "investment_gbe": 280,
+        "capital_mobilised": 950,
+        "capacity_mw": 100,
+        "jobs_created": 1450,
+        "annual_bill_savings": 4200,
+        "co2_abatement_tons": 195000,
+        "status": "development",
+        "summary": "Pioneering 100MW floating wind demonstrator testing next-generation floating substructures in deep Scottish waters.",
+        "details": "Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelised cost of energy for deepwater offshore wind.",
+        "partner_orgs": [
+          "Highland Council",
+          "Crown Estate Scotland",
+          "Copenhagen Offshore Partners"
+        ],
+        "media_url": "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80",
+        "is_featured": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 36,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.191,
+          51.118
+        ]
+      },
+      "properties": {
+        "id": 36,
+        "slug": "naked-energy-solar-heat",
+        "name": "Naked Energy Solar Heat & Commercial Decarbonisation",
+        "category": "Solar Thermal & PVT",
+        "technology": "Virtu Solar Thermal & Hybrid PVT Vacuum Collectors",
+        "location_name": "Crawley & National Public Estate Rollout",
+        "region": "South East / National",
+        "investment_gbe": 85,
+        "capital_mobilised": 240,
+        "capacity_mw": 150,
+        "jobs_created": 620,
+        "annual_bill_savings": 8200,
+        "co2_abatement_tons": 110000,
+        "status": "operational",
+        "summary": "High-density solar thermal and combined photovoltaic-thermal (PVT) systems for hospitals, universities, and commercial heat networks.",
+        "details": "Naked Energy’s revolutionary Virtu collectors generate both clean heat and electricity with up to 4x the energy density of traditional solar PV, slashing heating bills across public estate assets.",
+        "partner_orgs": [
+          "Naked Energy",
+          "NHS Decarbonisation Fund",
+          "Barclays Sustainable Impact"
+        ],
+        "media_url": "https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80",
+        "is_featured": 1
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": 33,
+      "slug": "gbe-hq-aberdeen",
+      "name": "Great British Energy Headquarters",
+      "category": "Strategic Headquarters & Clean Energy Hub",
+      "technology": "Clean Energy Governance & Innovation Hub",
+      "location_name": "Aberdeen City Centre / Energy Transition Zone",
+      "region": "North East Scotland",
+      "lat": 57.1497,
+      "lng": -2.0943,
+      "investment_gbe": 120,
+      "capital_mobilised": 450,
+      "capacity_mw": 0,
+      "jobs_created": 1200,
+      "annual_bill_savings": 0,
+      "co2_abatement_tons": 0,
+      "status": "strategic-hub",
+      "summary": "The national operational headquarters of Great British Energy, anchoring Aberdeen as Europe’s clean energy transition capital.",
+      "details": "GBE HQ coordinates nationwide public-private investments, supply chain localisation, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.",
+      "partner_orgs": [
+        "Robert Gordon University",
+        "Aberdeen City Council",
+        "ETZ Ltd",
+        "Scottish Enterprise"
+      ],
+      "media_url": "https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80",
+      "is_featured": 1,
+      "created_at": "2026-08-31 23:16:17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.0943,
+          57.1497
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "slug": "celtic-sea-flow-acceleration",
+      "name": "Celtic Sea Floating Wind Acceleration Hub",
+      "category": "Floating Offshore Wind (FLOW)",
+      "technology": "Deep-Water Floating Offshore Wind (4.5GW Leasing)",
+      "location_name": "Port Talbot & Celtic Sea Waters",
+      "region": "Wales & South West",
+      "lat": 51.588,
+      "lng": -3.778,
+      "investment_gbe": 500,
+      "capital_mobilised": 2800,
+      "capacity_mw": 4500,
+      "jobs_created": 5500,
+      "annual_bill_savings": 18000,
+      "co2_abatement_tons": 2200000,
+      "status": "development",
+      "summary": "Major joint initiative with The Crown Estate to unlock 4.5GW of commercial floating offshore wind in the Celtic Sea.",
+      "details": "Modernising deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.",
+      "partner_orgs": [
+        "The Crown Estate",
+        "Welsh Government",
+        "Associated British Ports"
+      ],
+      "media_url": "https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80",
+      "is_featured": 1,
+      "created_at": "2026-08-31 23:16:17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.778,
+          51.588
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "slug": "solar-schools-hospitals-national",
+      "name": "Solar on Schools & Hospitals National Initiative",
+      "category": "Public Estate Solar & Storage",
+      "technology": "Rooftop Solar PV + Smart Battery Microgrids",
+      "location_name": "Scotland & UK-Wide Public Estate (1,000+ Sites)",
+      "region": "UK-Wide",
+      "lat": 55.953,
+      "lng": -3.188,
+      "investment_gbe": 450,
+      "capital_mobilised": 600,
+      "capacity_mw": 400,
+      "jobs_created": 3400,
+      "annual_bill_savings": 35000,
+      "co2_abatement_tons": 420000,
+      "status": "in-construction",
+      "summary": "Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centres.",
+      "details": "Saving taxpayer millions in public utility costs while providing clean on-site generation, smart EV charging, and grid flexibility across public facilities.",
+      "partner_orgs": [
+        "NHS England & NHS Scotland",
+        "Department for Education",
+        "Local Authorities"
+      ],
+      "media_url": "https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80",
+      "is_featured": 1,
+      "created_at": "2026-08-31 23:16:17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.188,
+          55.953
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "slug": "humber-clean-hydrogen-cluster",
+      "name": "Humber Clean Hydrogen & Industrial Decarbonisation",
+      "category": "Green Hydrogen & CCUS",
+      "technology": "Gigawatt Electrolysis & Low-Carbon Hydrogen Grid",
+      "location_name": "Saltend & Immingham, Humber Estuary",
+      "region": "Yorkshire & Humber",
+      "lat": 53.744,
+      "lng": -0.233,
+      "investment_gbe": 420,
+      "capital_mobilised": 1800,
+      "capacity_mw": 1000,
+      "jobs_created": 3800,
+      "annual_bill_savings": 12000,
+      "co2_abatement_tons": 1400000,
+      "status": "development",
+      "summary": "Decarbonising the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.",
+      "details": "Providing clean fuel switching for heavy refineries, chemical processors, and regional logistics fleets across Humberside.",
+      "partner_orgs": [
+        "Equinor",
+        "Centrica",
+        "Humber Industrial Cluster Plan"
+      ],
+      "media_url": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+      "is_featured": 1,
+      "created_at": "2026-08-31 23:16:17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.233,
+          53.744
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "slug": "scotwind-transmission-grid",
+      "name": "ScotWind East Coast High-Voltage Interconnector",
+      "category": "Grid & Transmission",
+      "technology": "2GW Eastern Green Link HVDC Subsea Link",
+      "location_name": "Peterhead to Drax / English East Coast",
+      "region": "North East Scotland",
+      "lat": 57.508,
+      "lng": -1.783,
+      "investment_gbe": 350,
+      "capital_mobilised": 2100,
+      "capacity_mw": 2000,
+      "jobs_created": 1800,
+      "annual_bill_savings": 22000,
+      "co2_abatement_tons": 1800000,
+      "status": "in-construction",
+      "summary": "Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centres.",
+      "details": "Essential strategic transmission corridor bypassing onshore bottlenecks and securing resilient, low-cost power distribution.",
+      "partner_orgs": [
+        "SSEN Transmission",
+        "National Grid Electricity Transmission",
+        "Ofgem"
+      ],
+      "media_url": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80",
+      "is_featured": 1,
+      "created_at": "2026-08-31 23:16:17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.783,
+          57.508
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "slug": "itm-power-hydrogen",
+      "name": "ITM Power Hydrogen Gigafactory & Electrolyser Fleet",
+      "category": "Green Hydrogen",
+      "technology": "PEM (Proton Exchange Membrane) Electrolysers",
+      "location_name": "Bessemer Park, Sheffield & Teesside Corridor",
+      "region": "Yorkshire & Humber",
+      "lat": 53.402,
+      "lng": -1.415,
+      "investment_gbe": 310,
+      "capital_mobilised": 1100,
+      "capacity_mw": 500,
+      "jobs_created": 2100,
+      "annual_bill_savings": 6500,
+      "co2_abatement_tons": 340000,
+      "status": "in-construction",
+      "summary": "Expanding world-class British PEM electrolyser manufacturing to decarbonise heavy industry and power long-duration storage.",
+      "details": "Backing ITM Power to scale British-built electrolyser stacks for green hydrogen production, directly supporting heavy transport, steelmaking, and clean chemical manufacturing.",
+      "partner_orgs": [
+        "ITM Power",
+        "National Wealth Fund",
+        "University of Sheffield AMRC"
+      ],
+      "media_url": "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
+      "is_featured": 1,
+      "created_at": "2026-08-31 23:16:17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.415,
+          53.402
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "slug": "pentland-floating-wind",
+      "name": "Pentland Floating Offshore Wind Farm",
+      "category": "Floating Offshore Wind (FLOW)",
+      "technology": "Deep-Water Floating Turbines (Stiesdal TetraSub)",
+      "location_name": "Off Dounreay Coast, Caithness",
+      "region": "Highlands & Islands",
+      "lat": 58.612,
+      "lng": -3.765,
+      "investment_gbe": 280,
+      "capital_mobilised": 950,
+      "capacity_mw": 100,
+      "jobs_created": 1450,
+      "annual_bill_savings": 4200,
+      "co2_abatement_tons": 195000,
+      "status": "development",
+      "summary": "Pioneering 100MW floating wind demonstrator testing next-generation floating substructures in deep Scottish waters.",
+      "details": "Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelised cost of energy for deepwater offshore wind.",
+      "partner_orgs": [
+        "Highland Council",
+        "Crown Estate Scotland",
+        "Copenhagen Offshore Partners"
+      ],
+      "media_url": "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80",
+      "is_featured": 1,
+      "created_at": "2026-08-31 23:16:17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.765,
+          58.612
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "slug": "naked-energy-solar-heat",
+      "name": "Naked Energy Solar Heat & Commercial Decarbonisation",
+      "category": "Solar Thermal & PVT",
+      "technology": "Virtu Solar Thermal & Hybrid PVT Vacuum Collectors",
+      "location_name": "Crawley & National Public Estate Rollout",
+      "region": "South East / National",
+      "lat": 51.118,
+      "lng": -0.191,
+      "investment_gbe": 85,
+      "capital_mobilised": 240,
+      "capacity_mw": 150,
+      "jobs_created": 620,
+      "annual_bill_savings": 8200,
+      "co2_abatement_tons": 110000,
+      "status": "operational",
+      "summary": "High-density solar thermal and combined photovoltaic-thermal (PVT) systems for hospitals, universities, and commercial heat networks.",
+      "details": "Naked Energy’s revolutionary Virtu collectors generate both clean heat and electricity with up to 4x the energy density of traditional solar PV, slashing heating bills across public estate assets.",
+      "partner_orgs": [
+        "Naked Energy",
+        "NHS Decarbonisation Fund",
+        "Barclays Sustainable Impact"
+      ],
+      "media_url": "https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80",
+      "is_featured": 1,
+      "created_at": "2026-08-31 23:16:17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.191,
+          51.118
+        ]
+      }
+    }
+  ]
+}

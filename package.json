@@ -2,18 +2,24 @@
   "name": "energy-map",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Interactive data layer explorer on a 2D Leaflet map",
   "workspaces": [
     "server",
     "client"
   ],
   "scripts": {
-    "dev": "concurrently --names server,client --prefix-colors blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev": "npm run dev -w client",
+    "dev:all": "concurrently --names server,client --prefix-colors blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
+    "prebuild": "node scripts/export-data.js",
+    "preview": "npm run preview -w client",
+    "check": "npm run check -w client",
     "lint": "prettier --check .",
     "format": "prettier --write .",
+    "data:export": "node scripts/export-data.js",
     "db:migrate": "npm run db:migrate -w server",
-    "db:seed": "npm run db:seed -w server"
+    "db:seed": "npm run db:seed -w server && npm run data:export"
   },
   "devDependencies": {
     "concurrently": "^9.2.4",

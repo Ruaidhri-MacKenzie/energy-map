@@ -6,22 +6,26 @@ const router = express.Router();
 // 1. Get all GBE Projects
 router.get('/projects', (req, res, next) => {
   try {
-    const projects = db.prepare(`
+    const projects = db
+      .prepare(
+        `
       SELECT * FROM gbe_projects ORDER BY (slug = 'gbe-hq-aberdeen' OR status = 'strategic-hub') DESC, is_featured DESC, investment_gbe DESC
-    `).all();
+    `
+      )
+      .all();
 
-    const formatted = projects.map(p => ({
+    const formatted = projects.map((p) => ({
       ...p,
       partner_orgs: p.partner_orgs ? JSON.parse(p.partner_orgs) : [],
       geometry: {
         type: 'Point',
-        coordinates: [p.lng, p.lat]
-      }
+        coordinates: [p.lng, p.lat],
+      },
     }));
 
     res.json({
       type: 'FeatureCollection',
-      features: formatted.map(p => ({
+      features: formatted.map((p) => ({
         type: 'Feature',
         id: p.id,
         geometry: p.geometry,
@@ -44,10 +48,10 @@ router.get('/projects', (req, res, next) => {
           details: p.details,
           partner_orgs: p.partner_orgs,
           media_url: p.media_url,
-          is_featured: p.is_featured
-        }
+          is_featured: p.is_featured,
+        },
       })),
-      projects: formatted
+      projects: formatted,
     });
   } catch (error) {
     next(error);
@@ -81,7 +85,9 @@ router.get('/targets', (req, res, next) => {
 // 5. Get Aggregate Statistics
 router.get('/stats', (req, res, next) => {
   try {
-    const stats = db.prepare(`
+    const stats = db
+      .prepare(
+        `
       SELECT 
         COUNT(*) as total_projects,
         SUM(investment_gbe) as total_gbe_investment,
@@ -91,7 +97,9 @@ router.get('/stats', (req, res, next) => {
         SUM(annual_bill_savings) as total_annual_bill_savings,
         SUM(co2_abatement_tons) as total_co2_abatement_tons
       FROM gbe_projects
-    `).get();
+    `
+      )
+      .get();
 
     const targets = db.prepare('SELECT * FROM gbe_targets').all();
 
@@ -102,9 +110,9 @@ router.get('/stats', (req, res, next) => {
         name: 'Great British Energy Aberdeen Headquarters',
         city: 'Aberdeen',
         region: 'North East Scotland',
-        status: 'Operational Launch'
+        status: 'Operational Launch',
       },
-      targets
+      targets,
     });
   } catch (error) {
     next(error);
@@ -115,9 +123,9 @@ router.get('/stats', (req, res, next) => {
 router.get('/verticals', (req, res, next) => {
   try {
     const verticals = db.prepare('SELECT * FROM gbe_verticals ORDER BY id ASC').all();
-    const formatted = verticals.map(v => ({
+    const formatted = verticals.map((v) => ({
       ...v,
-      key_technologies: v.key_technologies ? JSON.parse(v.key_technologies) : []
+      key_technologies: v.key_technologies ? JSON.parse(v.key_technologies) : [],
     }));
     res.json(formatted);
   } catch (error) {

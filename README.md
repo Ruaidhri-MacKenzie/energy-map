@@ -13,12 +13,12 @@ Interactive digital display developed for **Great British Energy's new headquart
 
 ## Tech Stack
 
-| Layer | Technology |
-|:---|:---|
-| Frontend | SvelteKit (Svelte 5) + Leaflet + Vite |
-| Backend | Node.js + Express |
-| Database | SQLite (node:sqlite DatabaseSync) |
-| Offline | Standalone client bundling & static fallback dataset |
+| Layer           | Technology                                                   |
+| :-------------- | :----------------------------------------------------------- |
+| Frontend        | SvelteKit (Svelte 5) + Leaflet + Vite                        |
+| Architecture    | Standalone Single Page Application (SPA) / Serverless        |
+| Adapter         | `@sveltejs/adapter-static` (Pure static build)               |
+| Offline / Kiosk | 100% Client-side JSON datasets & offline fallback resilience |
 
 ## Prerequisites
 
@@ -27,25 +27,36 @@ Interactive digital display developed for **Great British Energy's new headquart
 
 ## Getting Started
 
+The application is a pure client-side SPA and **does not require any backend server to run**.
+
 ```bash
-# 1. Install all dependencies (root, server, client)
+# 1. Install dependencies
 npm install
 
-# 2. Set up and seed database with real GIS and GBE data
-npm run db:seed
-
-# 3. Start development servers (API + SvelteKit)
+# 2. Start development server
 npm run dev
 ```
 
 - SvelteKit Frontend: `http://localhost:5173`
-- Express REST API: `http://localhost:3001` (mounted at `/api/gbe` and `/api/layers`)
+
+To build the static application for production, static web hosting (GitHub Pages, Netlify, Vercel, S3), or offline touch-screen kiosks:
+
+```bash
+# Build the production static SPA (outputs to client/build)
+npm run build
+
+# Preview the production static SPA locally
+npm run preview
+```
 
 ## Scripts
 
-| Command | Description |
-|:---|:---|
-| `npm run dev` | Start both servers in development mode |
-| `npm run build` | Build the client for production / offline kiosks |
-| `npm run db:seed` | Seed database with real UK GIS & GBE datasets |
-| `npm run check` | Run SvelteKit & TypeScript type checking |
+| Command               | Description                                                               |
+| :-------------------- | :------------------------------------------------------------------------ |
+| `npm run dev`         | Start the client SPA development server                                   |
+| `npm run build`       | Build the standalone SPA for production / offline kiosks                  |
+| `npm run preview`     | Preview the built static SPA locally                                      |
+| `npm run check`       | Run SvelteKit & TypeScript type checking                                  |
+| `npm run data:export` | Export SQLite database to static JSON files in `client/static/data`       |
+| `npm run db:seed`     | Seed SQLite database with UK GIS & GBE datasets and export to static data |
+| `npm run dev:all`     | (Optional) Start both Express API server and client concurrently          |

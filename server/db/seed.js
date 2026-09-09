@@ -42,31 +42,34 @@ function parseCSVLine(line) {
 
 export async function seedRealGIS() {
   console.log('--- Starting Real Open GIS Data Ingestion for the UK ---');
-  
+
   // 1. Ensure database schema is migrated
   migrate();
 
   // 2. Fetch WRI Global Power Plant Database (Open Data)
   console.log('Fetching WRI Global Power Plant Database (UK Open Energy GIS data)...');
-  const wriUrl = 'https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv';
+  const wriUrl =
+    'https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv';
   const res = await fetch(wriUrl);
   if (!res.ok) throw new Error(`Failed to fetch WRI database: ${res.statusText}`);
   const csvText = await res.text();
-  
+
   const allRows = parseCSV(csvText);
-  const ukPlants = allRows.filter(r => r.country === 'GBR');
+  const ukPlants = allRows.filter((r) => r.country === 'GBR');
   console.log(`Successfully parsed ${ukPlants.length} real UK power plants from WRI.`);
 
   // Group real plants by category & primary fuel source
-  const solarPlants = ukPlants.filter(r => r.primary_fuel === 'Solar');
-  const windPlants = ukPlants.filter(r => r.primary_fuel === 'Wind');
-  const nuclearPlants = ukPlants.filter(r => r.primary_fuel === 'Nuclear');
-  const gasPlants = ukPlants.filter(r => r.primary_fuel === 'Gas');
-  const biomassPlants = ukPlants.filter(r => r.primary_fuel === 'Biomass');
-  const wastePlants = ukPlants.filter(r => r.primary_fuel === 'Waste');
-  const storageAndOtherPlants = ukPlants.filter(r => ['Storage', 'Oil', 'Coal', 'Cogeneration'].includes(r.primary_fuel));
-  const hydroPlants = ukPlants.filter(r => r.primary_fuel === 'Hydro');
-  const tidalPlants = ukPlants.filter(r => r.primary_fuel === 'Wave and Tidal');
+  const solarPlants = ukPlants.filter((r) => r.primary_fuel === 'Solar');
+  const windPlants = ukPlants.filter((r) => r.primary_fuel === 'Wind');
+  const nuclearPlants = ukPlants.filter((r) => r.primary_fuel === 'Nuclear');
+  const gasPlants = ukPlants.filter((r) => r.primary_fuel === 'Gas');
+  const biomassPlants = ukPlants.filter((r) => r.primary_fuel === 'Biomass');
+  const wastePlants = ukPlants.filter((r) => r.primary_fuel === 'Waste');
+  const storageAndOtherPlants = ukPlants.filter((r) =>
+    ['Storage', 'Oil', 'Coal', 'Cogeneration'].includes(r.primary_fuel)
+  );
+  const hydroPlants = ukPlants.filter((r) => r.primary_fuel === 'Hydro');
+  const tidalPlants = ukPlants.filter((r) => r.primary_fuel === 'Wave and Tidal');
 
   // 3. Real UK Transmission Interconnectors (National Grid ESO & subsea HVDC corridors)
   const realTransmissionLines = [
@@ -79,14 +82,15 @@ export async function seedRealGIS() {
       technology: 'HVDC Subsea Cable',
       status: 'operational',
       commissioned_year: 2021,
-      description: "World's longest subsea electricity interconnector, connecting UK to Norwegian hydropower.",
+      description:
+        "World's longest subsea electricity interconnector, connecting UK to Norwegian hydropower.",
       coordinates: [
         [-1.498, 55.127], // Blyth, Northumberland
-        [-0.850, 55.450],
-        [1.200, 56.500],
-        [3.800, 58.000],
-        [6.210, 59.280]  // Kvilldal, Norway corridor
-      ]
+        [-0.85, 55.45],
+        [1.2, 56.5],
+        [3.8, 58.0],
+        [6.21, 59.28], // Kvilldal, Norway corridor
+      ],
     },
     {
       name: 'Viking Link HVDC Interconnector',
@@ -97,13 +101,14 @@ export async function seedRealGIS() {
       technology: 'HVDC Subsea / Underground Cable',
       status: 'operational',
       commissioned_year: 2023,
-      description: 'High-voltage direct current interconnector connecting the UK and Danish electricity grids.',
+      description:
+        'High-voltage direct current interconnector connecting the UK and Danish electricity grids.',
       coordinates: [
         [-0.205, 52.921], // Bicker Fen, Lincolnshire
-        [0.850, 53.350],
-        [4.200, 54.800],
-        [8.350, 55.520]  // Revsing, Denmark
-      ]
+        [0.85, 53.35],
+        [4.2, 54.8],
+        [8.35, 55.52], // Revsing, Denmark
+      ],
     },
     {
       name: 'Western HVDC Link',
@@ -114,15 +119,16 @@ export async function seedRealGIS() {
       technology: 'Subsea / Underground HVDC Cable',
       status: 'operational',
       commissioned_year: 2018,
-      description: 'Major undersea electricity highway transporting Scottish renewable energy to North Wales & England.',
+      description:
+        'Major undersea electricity highway transporting Scottish renewable energy to North Wales & England.',
       coordinates: [
         [-4.896, 55.723], // Hunterston, North Ayrshire
-        [-5.150, 55.200],
-        [-5.050, 54.400],
-        [-4.500, 53.800],
-        [-3.400, 53.400],
-        [-3.034, 53.242]  // Deeside / Flintshire
-      ]
+        [-5.15, 55.2],
+        [-5.05, 54.4],
+        [-4.5, 53.8],
+        [-3.4, 53.4],
+        [-3.034, 53.242], // Deeside / Flintshire
+      ],
     },
     {
       name: 'Nemo Link HVDC Interconnector',
@@ -136,10 +142,10 @@ export async function seedRealGIS() {
       description: 'Electricity link connecting the transmission systems of the UK and Belgium.',
       coordinates: [
         [1.341, 51.312], // Richborough, Kent
-        [1.850, 51.280],
-        [2.500, 51.300],
-        [3.190, 51.345]  // Zeebrugge, Belgium
-      ]
+        [1.85, 51.28],
+        [2.5, 51.3],
+        [3.19, 51.345], // Zeebrugge, Belgium
+      ],
     },
     {
       name: 'BritNed HVDC Interconnector',
@@ -150,13 +156,14 @@ export async function seedRealGIS() {
       technology: 'HVDC Subsea Cable',
       status: 'operational',
       commissioned_year: 2011,
-      description: 'Subsea electricity link between the Isle of Grain in Kent and Maasvlakte in Rotterdam.',
+      description:
+        'Subsea electricity link between the Isle of Grain in Kent and Maasvlakte in Rotterdam.',
       coordinates: [
-        [0.710, 51.442], // Isle of Grain, Kent
-        [1.500, 51.650],
-        [3.000, 51.900],
-        [4.020, 51.950]  // Maasvlakte, Netherlands
-      ]
+        [0.71, 51.442], // Isle of Grain, Kent
+        [1.5, 51.65],
+        [3.0, 51.9],
+        [4.02, 51.95], // Maasvlakte, Netherlands
+      ],
     },
     {
       name: 'IFA (Interconnexion France-Angleterre)',
@@ -167,12 +174,13 @@ export async function seedRealGIS() {
       technology: 'HVDC Subsea Cable',
       status: 'operational',
       commissioned_year: 1986,
-      description: 'Cross-Channel high voltage electricity interconnector between England and France.',
+      description:
+        'Cross-Channel high voltage electricity interconnector between England and France.',
       coordinates: [
         [1.002, 51.104], // Sellindge, Kent
-        [1.350, 50.950],
-        [1.780, 50.880]  // Les Mandarins, Bonningues-les-Calais, France
-      ]
+        [1.35, 50.95],
+        [1.78, 50.88], // Les Mandarins, Bonningues-les-Calais, France
+      ],
     },
     {
       name: 'IFA2 (Interconnexion France-Angleterre 2)',
@@ -186,10 +194,10 @@ export async function seedRealGIS() {
       description: 'Second high-voltage subsea link between Hampshire and Normandy.',
       coordinates: [
         [-1.238, 50.825], // Chilling, Hampshire
-        [-1.000, 50.400],
-        [-0.500, 49.800],
-        [-0.350, 49.300]  // Tourbe, Normandy, France
-      ]
+        [-1.0, 50.4],
+        [-0.5, 49.8],
+        [-0.35, 49.3], // Tourbe, Normandy, France
+      ],
     },
     {
       name: 'Caithness-Moray HVDC Transmission Link',
@@ -200,13 +208,14 @@ export async function seedRealGIS() {
       technology: 'HVDC Subsea / Underground Cable',
       status: 'operational',
       commissioned_year: 2019,
-      description: 'Reinforces Northern Scotland transmission network to transmit vast renewable capacity.',
+      description:
+        'Reinforces Northern Scotland transmission network to transmit vast renewable capacity.',
       coordinates: [
         [-3.447, 58.483], // Spittal Substation, Caithness
-        [-3.050, 58.200],
-        [-3.250, 57.850],
-        [-3.167, 57.567]  // Blackhillock Substation, Keith, Moray
-      ]
+        [-3.05, 58.2],
+        [-3.25, 57.85],
+        [-3.167, 57.567], // Blackhillock Substation, Keith, Moray
+      ],
     },
     {
       name: 'Beauly-Denny 400kV Transmission Spine',
@@ -217,14 +226,15 @@ export async function seedRealGIS() {
       technology: '400kV Double-Circuit Overhead Line',
       status: 'operational',
       commissioned_year: 2015,
-      description: 'Core backbone transmission line bringing renewable electricity from the Highlands to Central Scotland.',
+      description:
+        'Core backbone transmission line bringing renewable electricity from the Highlands to Central Scotland.',
       coordinates: [
         [-4.489, 57.481], // Beauly Substation
-        [-4.200, 57.250],
-        [-4.100, 56.900], // Dalwhinnie
-        [-3.750, 56.450], // Tummel Bridge
-        [-3.850, 56.030]  // Denny Substation, Stirlingshire
-      ]
+        [-4.2, 57.25],
+        [-4.1, 56.9], // Dalwhinnie
+        [-3.75, 56.45], // Tummel Bridge
+        [-3.85, 56.03], // Denny Substation, Stirlingshire
+      ],
     },
     {
       name: 'Moyle HVDC Interconnector',
@@ -235,13 +245,14 @@ export async function seedRealGIS() {
       technology: 'HVDC Subsea Cable',
       status: 'operational',
       commissioned_year: 2001,
-      description: 'Electricity interconnector linking Northern Ireland to the Scottish transmission network.',
+      description:
+        'Electricity interconnector linking Northern Ireland to the Scottish transmission network.',
       coordinates: [
         [-5.717, 54.847], // Islandmagee, County Antrim
-        [-5.400, 54.950],
-        [-5.050, 55.050]  // Auchencrosh, South Ayrshire
-      ]
-    }
+        [-5.4, 54.95],
+        [-5.05, 55.05], // Auchencrosh, South Ayrshire
+      ],
+    },
   ];
 
   // 4. Real UK National Landscapes & Environmental Constraint Areas (Protected Areas)
@@ -254,13 +265,13 @@ export async function seedRealGIS() {
       authority: 'Cairngorms National Park Authority',
       restriction_level: 'High Conservation Constraint',
       coordinates: [
-        [-3.95, 56.80],
-        [-3.20, 56.80],
-        [-3.00, 57.25],
-        [-3.60, 57.45],
-        [-4.10, 57.15],
-        [-3.95, 56.80]
-      ]
+        [-3.95, 56.8],
+        [-3.2, 56.8],
+        [-3.0, 57.25],
+        [-3.6, 57.45],
+        [-4.1, 57.15],
+        [-3.95, 56.8],
+      ],
     },
     {
       name: 'Loch Lomond and The Trossachs Protected Area',
@@ -270,12 +281,12 @@ export async function seedRealGIS() {
       authority: 'Loch Lomond & Trossachs Authority',
       restriction_level: 'High Conservation Constraint',
       coordinates: [
-        [-4.85, 56.00],
-        [-4.30, 56.00],
-        [-4.20, 56.45],
+        [-4.85, 56.0],
+        [-4.3, 56.0],
+        [-4.2, 56.45],
         [-4.75, 56.45],
-        [-4.85, 56.00]
-      ]
+        [-4.85, 56.0],
+      ],
     },
     {
       name: 'Lake District Protected Landscape',
@@ -285,12 +296,12 @@ export async function seedRealGIS() {
       authority: 'Lake District National Park Authority',
       restriction_level: 'Very High Landscape Sensitivity',
       coordinates: [
-        [-3.35, 54.30],
-        [-2.75, 54.30],
-        [-2.80, 54.75],
-        [-3.40, 54.75],
-        [-3.35, 54.30]
-      ]
+        [-3.35, 54.3],
+        [-2.75, 54.3],
+        [-2.8, 54.75],
+        [-3.4, 54.75],
+        [-3.35, 54.3],
+      ],
     },
     {
       name: 'Cotswolds National Landscape',
@@ -302,10 +313,10 @@ export async function seedRealGIS() {
       coordinates: [
         [-2.35, 51.45],
         [-1.65, 51.55],
-        [-1.60, 52.05],
-        [-2.15, 52.10],
-        [-2.35, 51.45]
-      ]
+        [-1.6, 52.05],
+        [-2.15, 52.1],
+        [-2.35, 51.45],
+      ],
     },
     {
       name: 'South Downs National Park',
@@ -317,10 +328,10 @@ export async function seedRealGIS() {
       coordinates: [
         [-1.25, 50.95],
         [0.25, 50.75],
-        [0.15, 50.90],
-        [-1.15, 51.10],
-        [-1.25, 50.95]
-      ]
+        [0.15, 50.9],
+        [-1.15, 51.1],
+        [-1.25, 50.95],
+      ],
     },
     {
       name: 'North York Moors Protected Area',
@@ -330,12 +341,12 @@ export async function seedRealGIS() {
       authority: 'North York Moors Authority',
       restriction_level: 'High Conservation Constraint',
       coordinates: [
-        [-1.20, 54.20],
+        [-1.2, 54.2],
         [-0.45, 54.25],
-        [-0.50, 54.55],
+        [-0.5, 54.55],
         [-1.15, 54.55],
-        [-1.20, 54.20]
-      ]
+        [-1.2, 54.2],
+      ],
     },
     {
       name: 'Eryri (Snowdonia) Protected Area',
@@ -345,13 +356,13 @@ export async function seedRealGIS() {
       authority: 'Eryri National Park Authority',
       restriction_level: 'High Conservation Constraint',
       coordinates: [
-        [-4.20, 52.65],
-        [-3.70, 52.70],
+        [-4.2, 52.65],
+        [-3.7, 52.7],
         [-3.75, 53.25],
-        [-4.15, 53.20],
-        [-4.20, 52.65]
-      ]
-    }
+        [-4.15, 53.2],
+        [-4.2, 52.65],
+      ],
+    },
   ];
 
   // 5. Database transaction to insert all real GIS layers and features
@@ -381,7 +392,7 @@ export async function seedRealGIS() {
         fillColor: '#fbbf24',
         fillOpacity: 0.85,
         radius: 7,
-        weight: 1.5
+        weight: 1.5,
       }),
       0
     ).lastInsertRowid;
@@ -396,7 +407,7 @@ export async function seedRealGIS() {
         fillColor: '#38bdf8',
         fillOpacity: 0.85,
         radius: 7,
-        weight: 1.5
+        weight: 1.5,
       }),
       0
     ).lastInsertRowid;
@@ -411,7 +422,7 @@ export async function seedRealGIS() {
         fillColor: '#f43f5e',
         fillOpacity: 0.95,
         radius: 8.5,
-        weight: 2
+        weight: 2,
       }),
       0
     ).lastInsertRowid;
@@ -426,7 +437,7 @@ export async function seedRealGIS() {
         fillColor: '#fb923c',
         fillOpacity: 0.85,
         radius: 7.5,
-        weight: 1.5
+        weight: 1.5,
       }),
       0
     ).lastInsertRowid;
@@ -441,7 +452,7 @@ export async function seedRealGIS() {
         fillColor: '#4ade80',
         fillOpacity: 0.85,
         radius: 7,
-        weight: 1.5
+        weight: 1.5,
       }),
       0
     ).lastInsertRowid;
@@ -456,7 +467,7 @@ export async function seedRealGIS() {
         fillColor: '#c084fc',
         fillOpacity: 0.85,
         radius: 6.5,
-        weight: 1.5
+        weight: 1.5,
       }),
       0
     ).lastInsertRowid;
@@ -471,7 +482,7 @@ export async function seedRealGIS() {
         fillColor: '#2dd4bf',
         fillOpacity: 0.85,
         radius: 7,
-        weight: 1.5
+        weight: 1.5,
       }),
       0
     ).lastInsertRowid;
@@ -486,7 +497,7 @@ export async function seedRealGIS() {
         fillColor: '#818cf8',
         fillOpacity: 0.85,
         radius: 7,
-        weight: 1.5
+        weight: 1.5,
       }),
       0
     ).lastInsertRowid;
@@ -501,7 +512,7 @@ export async function seedRealGIS() {
         fillColor: '#38bdf8',
         fillOpacity: 0.95,
         radius: 8.5,
-        weight: 2
+        weight: 2,
       }),
       0
     ).lastInsertRowid;
@@ -515,7 +526,7 @@ export async function seedRealGIS() {
         color: '#ea580c',
         weight: 3.5,
         opacity: 0.9,
-        dashArray: '8, 4'
+        dashArray: '8, 4',
       }),
       0
     ).lastInsertRowid;
@@ -529,7 +540,7 @@ export async function seedRealGIS() {
         color: '#059669',
         fillColor: '#34d399',
         fillOpacity: 0.25,
-        weight: 2
+        weight: 2,
       }),
       0
     ).lastInsertRowid;
@@ -548,14 +559,16 @@ export async function seedRealGIS() {
         primary_fuel: plant.primary_fuel || 'Unknown',
         operator: plant.owner || plant.source || 'Registered Generator',
         gppd_idnr: plant.gppd_idnr || undefined,
-        commissioned_year: plant.commissioning_year ? parseInt(plant.commissioning_year) : undefined,
+        commissioned_year: plant.commissioning_year
+          ? parseInt(plant.commissioning_year)
+          : undefined,
         country: 'United Kingdom',
-        data_source: 'WRI Global Power Plant Database (Open Data)'
+        data_source: 'WRI Global Power Plant Database (Open Data)',
       };
 
       const geometry = {
         type: 'Point',
-        coordinates: [lng, lat]
+        coordinates: [lng, lat],
       };
 
       insertFeature.run(layerId, JSON.stringify(props), JSON.stringify(geometry));
@@ -619,12 +632,12 @@ export async function seedRealGIS() {
         status: line.status,
         commissioned_year: line.commissioned_year,
         description: line.description,
-        data_source: 'National Grid ESO / Interconnector Registry (Open Data)'
+        data_source: 'National Grid ESO / Interconnector Registry (Open Data)',
       };
 
       const geometry = {
         type: 'LineString',
-        coordinates: line.coordinates
+        coordinates: line.coordinates,
       };
 
       insertFeature.run(transmissionLayerId, JSON.stringify(props), JSON.stringify(geometry));
@@ -640,12 +653,12 @@ export async function seedRealGIS() {
         area_sq_km: zone.area_sq_km,
         authority: zone.authority,
         restriction_level: zone.restriction_level,
-        data_source: 'Open Geography / UK National Landscapes Registry'
+        data_source: 'Open Geography / UK National Landscapes Registry',
       };
 
       const geometry = {
         type: 'Polygon',
-        coordinates: [zone.coordinates]
+        coordinates: [zone.coordinates],
       };
 
       insertFeature.run(constraintLayerId, JSON.stringify(props), JSON.stringify(geometry));
@@ -686,11 +699,19 @@ export async function seedRealGIS() {
         annual_bill_savings: 0,
         co2_abatement_tons: 0,
         status: 'strategic-hub',
-        summary: 'The national operational headquarters of Great British Energy, anchoring Aberdeen as Europe’s clean energy transition capital.',
-        details: 'GBE HQ coordinates nationwide public-private investments, supply chain localisation, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.',
-        partner_orgs: JSON.stringify(['Robert Gordon University', 'Aberdeen City Council', 'ETZ Ltd', 'Scottish Enterprise']),
-        media_url: 'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
-        is_featured: 1
+        summary:
+          'The national operational headquarters of Great British Energy, anchoring Aberdeen as Europe’s clean energy transition capital.',
+        details:
+          'GBE HQ coordinates nationwide public-private investments, supply chain localisation, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.',
+        partner_orgs: JSON.stringify([
+          'Robert Gordon University',
+          'Aberdeen City Council',
+          'ETZ Ltd',
+          'Scottish Enterprise',
+        ]),
+        media_url:
+          'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
+        is_featured: 1,
       },
       {
         slug: 'pentland-floating-wind',
@@ -708,11 +729,18 @@ export async function seedRealGIS() {
         annual_bill_savings: 4200,
         co2_abatement_tons: 195000,
         status: 'development',
-        summary: 'Pioneering 100MW floating wind demonstrator testing next-generation floating substructures in deep Scottish waters.',
-        details: 'Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelised cost of energy for deepwater offshore wind.',
-        partner_orgs: JSON.stringify(['Highland Council', 'Crown Estate Scotland', 'Copenhagen Offshore Partners']),
-        media_url: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
-        is_featured: 1
+        summary:
+          'Pioneering 100MW floating wind demonstrator testing next-generation floating substructures in deep Scottish waters.',
+        details:
+          'Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelised cost of energy for deepwater offshore wind.',
+        partner_orgs: JSON.stringify([
+          'Highland Council',
+          'Crown Estate Scotland',
+          'Copenhagen Offshore Partners',
+        ]),
+        media_url:
+          'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
+        is_featured: 1,
       },
       {
         slug: 'itm-power-hydrogen',
@@ -730,11 +758,18 @@ export async function seedRealGIS() {
         annual_bill_savings: 6500,
         co2_abatement_tons: 340000,
         status: 'in-construction',
-        summary: 'Expanding world-class British PEM electrolyser manufacturing to decarbonise heavy industry and power long-duration storage.',
-        details: 'Backing ITM Power to scale British-built electrolyser stacks for green hydrogen production, directly supporting heavy transport, steelmaking, and clean chemical manufacturing.',
-        partner_orgs: JSON.stringify(['ITM Power', 'National Wealth Fund', 'University of Sheffield AMRC']),
-        media_url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
-        is_featured: 1
+        summary:
+          'Expanding world-class British PEM electrolyser manufacturing to decarbonise heavy industry and power long-duration storage.',
+        details:
+          'Backing ITM Power to scale British-built electrolyser stacks for green hydrogen production, directly supporting heavy transport, steelmaking, and clean chemical manufacturing.',
+        partner_orgs: JSON.stringify([
+          'ITM Power',
+          'National Wealth Fund',
+          'University of Sheffield AMRC',
+        ]),
+        media_url:
+          'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+        is_featured: 1,
       },
       {
         slug: 'naked-energy-solar-heat',
@@ -752,11 +787,18 @@ export async function seedRealGIS() {
         annual_bill_savings: 8200,
         co2_abatement_tons: 110000,
         status: 'operational',
-        summary: 'High-density solar thermal and combined photovoltaic-thermal (PVT) systems for hospitals, universities, and commercial heat networks.',
-        details: 'Naked Energy’s revolutionary Virtu collectors generate both clean heat and electricity with up to 4x the energy density of traditional solar PV, slashing heating bills across public estate assets.',
-        partner_orgs: JSON.stringify(['Naked Energy', 'NHS Decarbonisation Fund', 'Barclays Sustainable Impact']),
-        media_url: 'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80',
-        is_featured: 1
+        summary:
+          'High-density solar thermal and combined photovoltaic-thermal (PVT) systems for hospitals, universities, and commercial heat networks.',
+        details:
+          'Naked Energy’s revolutionary Virtu collectors generate both clean heat and electricity with up to 4x the energy density of traditional solar PV, slashing heating bills across public estate assets.',
+        partner_orgs: JSON.stringify([
+          'Naked Energy',
+          'NHS Decarbonisation Fund',
+          'Barclays Sustainable Impact',
+        ]),
+        media_url:
+          'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80',
+        is_featured: 1,
       },
       {
         slug: 'solar-schools-hospitals-national',
@@ -774,11 +816,18 @@ export async function seedRealGIS() {
         annual_bill_savings: 35000,
         co2_abatement_tons: 420000,
         status: 'in-construction',
-        summary: 'Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centres.',
-        details: 'Saving taxpayer millions in public utility costs while providing clean on-site generation, smart EV charging, and grid flexibility across public facilities.',
-        partner_orgs: JSON.stringify(['NHS England & NHS Scotland', 'Department for Education', 'Local Authorities']),
-        media_url: 'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80',
-        is_featured: 1
+        summary:
+          'Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centres.',
+        details:
+          'Saving taxpayer millions in public utility costs while providing clean on-site generation, smart EV charging, and grid flexibility across public facilities.',
+        partner_orgs: JSON.stringify([
+          'NHS England & NHS Scotland',
+          'Department for Education',
+          'Local Authorities',
+        ]),
+        media_url:
+          'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80',
+        is_featured: 1,
       },
       {
         slug: 'celtic-sea-flow-acceleration',
@@ -796,11 +845,18 @@ export async function seedRealGIS() {
         annual_bill_savings: 18000,
         co2_abatement_tons: 2200000,
         status: 'development',
-        summary: 'Major joint initiative with The Crown Estate to unlock 4.5GW of commercial floating offshore wind in the Celtic Sea.',
-        details: 'Modernising deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.',
-        partner_orgs: JSON.stringify(['The Crown Estate', 'Welsh Government', 'Associated British Ports']),
-        media_url: 'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80',
-        is_featured: 1
+        summary:
+          'Major joint initiative with The Crown Estate to unlock 4.5GW of commercial floating offshore wind in the Celtic Sea.',
+        details:
+          'Modernising deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.',
+        partner_orgs: JSON.stringify([
+          'The Crown Estate',
+          'Welsh Government',
+          'Associated British Ports',
+        ]),
+        media_url:
+          'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80',
+        is_featured: 1,
       },
       {
         slug: 'humber-clean-hydrogen-cluster',
@@ -818,11 +874,14 @@ export async function seedRealGIS() {
         annual_bill_savings: 12000,
         co2_abatement_tons: 1400000,
         status: 'development',
-        summary: 'Decarbonising the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.',
-        details: 'Providing clean fuel switching for heavy refineries, chemical processors, and regional logistics fleets across Humberside.',
+        summary:
+          'Decarbonising the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.',
+        details:
+          'Providing clean fuel switching for heavy refineries, chemical processors, and regional logistics fleets across Humberside.',
         partner_orgs: JSON.stringify(['Equinor', 'Centrica', 'Humber Industrial Cluster Plan']),
-        media_url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
-        is_featured: 1
+        media_url:
+          'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+        is_featured: 1,
       },
       {
         slug: 'scotwind-transmission-grid',
@@ -840,20 +899,43 @@ export async function seedRealGIS() {
         annual_bill_savings: 22000,
         co2_abatement_tons: 1800000,
         status: 'in-construction',
-        summary: 'Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centres.',
-        details: 'Essential strategic transmission corridor bypassing onshore bottlenecks and securing resilient, low-cost power distribution.',
-        partner_orgs: JSON.stringify(['SSEN Transmission', 'National Grid Electricity Transmission', 'Ofgem']),
-        media_url: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80',
-        is_featured: 1
-      }
+        summary:
+          'Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centres.',
+        details:
+          'Essential strategic transmission corridor bypassing onshore bottlenecks and securing resilient, low-cost power distribution.',
+        partner_orgs: JSON.stringify([
+          'SSEN Transmission',
+          'National Grid Electricity Transmission',
+          'Ofgem',
+        ]),
+        media_url:
+          'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80',
+        is_featured: 1,
+      },
     ];
 
     for (const proj of gbeProjects) {
       insertGbeProject.run(
-        proj.slug, proj.name, proj.category, proj.technology, proj.location_name,
-        proj.region, proj.lat, proj.lng, proj.investment_gbe, proj.capital_mobilised,
-        proj.capacity_mw, proj.jobs_created, proj.annual_bill_savings, proj.co2_abatement_tons,
-        proj.status, proj.summary, proj.details, proj.partner_orgs, proj.media_url, proj.is_featured
+        proj.slug,
+        proj.name,
+        proj.category,
+        proj.technology,
+        proj.location_name,
+        proj.region,
+        proj.lat,
+        proj.lng,
+        proj.investment_gbe,
+        proj.capital_mobilised,
+        proj.capacity_mw,
+        proj.jobs_created,
+        proj.annual_bill_savings,
+        proj.co2_abatement_tons,
+        proj.status,
+        proj.summary,
+        proj.details,
+        proj.partner_orgs,
+        proj.media_url,
+        proj.is_featured
       );
     }
 
@@ -872,7 +954,8 @@ export async function seedRealGIS() {
         unit: '£ Billion',
         current_value: 2.1,
         progress_percent: 25,
-        description: 'Statutory capital allocation to direct equity co-investments and clean energy infrastructure.'
+        description:
+          'Statutory capital allocation to direct equity co-investments and clean energy infrastructure.',
       },
       {
         pillar: 'Capital & Investment',
@@ -882,7 +965,8 @@ export async function seedRealGIS() {
         unit: '£ Billion',
         current_value: 7.8,
         progress_percent: 31,
-        description: 'Crowding in private institutional and sovereign investment at a 3:1 co-investment ratio.'
+        description:
+          'Crowding in private institutional and sovereign investment at a 3:1 co-investment ratio.',
       },
       {
         pillar: 'Jobs & Economy',
@@ -892,7 +976,8 @@ export async function seedRealGIS() {
         unit: 'Jobs',
         current_value: 28500,
         progress_percent: 29,
-        description: 'Direct, supply-chain, and regional transition employment across Scotland, Wales, and England.'
+        description:
+          'Direct, supply-chain, and regional transition employment across Scotland, Wales, and England.',
       },
       {
         pillar: 'Clean Power 2030',
@@ -902,7 +987,7 @@ export async function seedRealGIS() {
         unit: '% Clean Power',
         current_value: 58.4,
         progress_percent: 58,
-        description: 'Zero-carbon electricity generation target across Great Britain by 2030.'
+        description: 'Zero-carbon electricity generation target across Great Britain by 2030.',
       },
       {
         pillar: 'Public Buildings',
@@ -912,7 +997,8 @@ export async function seedRealGIS() {
         unit: 'Sites',
         current_value: 245,
         progress_percent: 25,
-        description: 'Rooftop solar and battery installations across schools, NHS hospitals, and public facilities.'
+        description:
+          'Rooftop solar and battery installations across schools, NHS hospitals, and public facilities.',
       },
       {
         pillar: 'Frontier Tech',
@@ -922,14 +1008,21 @@ export async function seedRealGIS() {
         unit: 'GW Pipeline',
         current_value: 1.2,
         progress_percent: 24,
-        description: 'Commercial scale deployment of floating offshore wind and green electrolytic hydrogen.'
-      }
+        description:
+          'Commercial scale deployment of floating offshore wind and green electrolytic hydrogen.',
+      },
     ];
 
     for (const tgt of gbeTargets) {
       insertGbeTarget.run(
-        tgt.pillar, tgt.title, tgt.target_year, tgt.target_value, tgt.unit,
-        tgt.current_value, tgt.progress_percent, tgt.description
+        tgt.pillar,
+        tgt.title,
+        tgt.target_year,
+        tgt.target_value,
+        tgt.unit,
+        tgt.current_value,
+        tgt.progress_percent,
+        tgt.description
       );
     }
 
@@ -943,25 +1036,163 @@ export async function seedRealGIS() {
     `);
 
     const solarSites = [
-      { name: 'Aberdeen Grammar School', type: 'school', region: 'Aberdeen City', lat: 57.146, lng: -2.115, capacity_kw: 120, gen_kw: 98.4, daily_kwh: 580, savings: 24500 },
-      { name: 'Aberdeen Royal Infirmary (Foresterhill)', type: 'hospital', region: 'Aberdeen City', lat: 57.155, lng: -2.138, capacity_kw: 450, gen_kw: 382.1, daily_kwh: 2240, savings: 89000 },
-      { name: 'Robert Gordon University (Garthdee Campus)', type: 'school', region: 'Aberdeen City', lat: 57.118, lng: -2.146, capacity_kw: 280, gen_kw: 236.5, daily_kwh: 1410, savings: 56000 },
-      { name: 'Inverness Royal Academy', type: 'school', region: 'Highland', lat: 57.458, lng: -4.225, capacity_kw: 150, gen_kw: 124.0, daily_kwh: 740, savings: 31000 },
-      { name: 'Queen Elizabeth University Hospital (Glasgow)', type: 'hospital', region: 'Glasgow City', lat: 55.861, lng: -4.339, capacity_kw: 600, gen_kw: 495.8, daily_kwh: 2980, savings: 124000 },
-      { name: 'Royal Infirmary of Edinburgh', type: 'hospital', region: 'Edinburgh City', lat: 55.922, lng: -3.136, capacity_kw: 520, gen_kw: 438.0, daily_kwh: 2610, savings: 108000 },
-      { name: 'Newcastle Royal Victoria Infirmary', type: 'hospital', region: 'North East England', lat: 54.978, lng: -1.624, capacity_kw: 380, gen_kw: 312.4, daily_kwh: 1890, savings: 78000 },
-      { name: 'Leeds General Infirmary', type: 'hospital', region: 'Yorkshire', lat: 53.803, lng: -1.553, capacity_kw: 320, gen_kw: 268.0, daily_kwh: 1610, savings: 67000 },
-      { name: 'Manchester Royal Infirmary', type: 'hospital', region: 'North West', lat: 53.461, lng: -2.227, capacity_kw: 410, gen_kw: 345.2, daily_kwh: 2060, savings: 84000 },
-      { name: 'Birmingham Queen Elizabeth Hospital', type: 'hospital', region: 'West Midlands', lat: 52.451, lng: -1.940, capacity_kw: 500, gen_kw: 422.0, daily_kwh: 2510, savings: 102000 },
-      { name: 'St Thomas’ Hospital (London)', type: 'hospital', region: 'Greater London', lat: 51.499, lng: -0.119, capacity_kw: 480, gen_kw: 405.5, daily_kwh: 2420, savings: 99000 },
-      { name: 'University Hospital of Wales (Cardiff)', type: 'hospital', region: 'Wales', lat: 51.507, lng: -3.189, capacity_kw: 350, gen_kw: 294.0, daily_kwh: 1760, savings: 72000 },
-      { name: 'Belfast City Hospital', type: 'hospital', region: 'Northern Ireland', lat: 54.588, lng: -5.945, capacity_kw: 290, gen_kw: 241.0, daily_kwh: 1450, savings: 59000 }
+      {
+        name: 'Aberdeen Grammar School',
+        type: 'school',
+        region: 'Aberdeen City',
+        lat: 57.146,
+        lng: -2.115,
+        capacity_kw: 120,
+        gen_kw: 98.4,
+        daily_kwh: 580,
+        savings: 24500,
+      },
+      {
+        name: 'Aberdeen Royal Infirmary (Foresterhill)',
+        type: 'hospital',
+        region: 'Aberdeen City',
+        lat: 57.155,
+        lng: -2.138,
+        capacity_kw: 450,
+        gen_kw: 382.1,
+        daily_kwh: 2240,
+        savings: 89000,
+      },
+      {
+        name: 'Robert Gordon University (Garthdee Campus)',
+        type: 'school',
+        region: 'Aberdeen City',
+        lat: 57.118,
+        lng: -2.146,
+        capacity_kw: 280,
+        gen_kw: 236.5,
+        daily_kwh: 1410,
+        savings: 56000,
+      },
+      {
+        name: 'Inverness Royal Academy',
+        type: 'school',
+        region: 'Highland',
+        lat: 57.458,
+        lng: -4.225,
+        capacity_kw: 150,
+        gen_kw: 124.0,
+        daily_kwh: 740,
+        savings: 31000,
+      },
+      {
+        name: 'Queen Elizabeth University Hospital (Glasgow)',
+        type: 'hospital',
+        region: 'Glasgow City',
+        lat: 55.861,
+        lng: -4.339,
+        capacity_kw: 600,
+        gen_kw: 495.8,
+        daily_kwh: 2980,
+        savings: 124000,
+      },
+      {
+        name: 'Royal Infirmary of Edinburgh',
+        type: 'hospital',
+        region: 'Edinburgh City',
+        lat: 55.922,
+        lng: -3.136,
+        capacity_kw: 520,
+        gen_kw: 438.0,
+        daily_kwh: 2610,
+        savings: 108000,
+      },
+      {
+        name: 'Newcastle Royal Victoria Infirmary',
+        type: 'hospital',
+        region: 'North East England',
+        lat: 54.978,
+        lng: -1.624,
+        capacity_kw: 380,
+        gen_kw: 312.4,
+        daily_kwh: 1890,
+        savings: 78000,
+      },
+      {
+        name: 'Leeds General Infirmary',
+        type: 'hospital',
+        region: 'Yorkshire',
+        lat: 53.803,
+        lng: -1.553,
+        capacity_kw: 320,
+        gen_kw: 268.0,
+        daily_kwh: 1610,
+        savings: 67000,
+      },
+      {
+        name: 'Manchester Royal Infirmary',
+        type: 'hospital',
+        region: 'North West',
+        lat: 53.461,
+        lng: -2.227,
+        capacity_kw: 410,
+        gen_kw: 345.2,
+        daily_kwh: 2060,
+        savings: 84000,
+      },
+      {
+        name: 'Birmingham Queen Elizabeth Hospital',
+        type: 'hospital',
+        region: 'West Midlands',
+        lat: 52.451,
+        lng: -1.94,
+        capacity_kw: 500,
+        gen_kw: 422.0,
+        daily_kwh: 2510,
+        savings: 102000,
+      },
+      {
+        name: 'St Thomas’ Hospital (London)',
+        type: 'hospital',
+        region: 'Greater London',
+        lat: 51.499,
+        lng: -0.119,
+        capacity_kw: 480,
+        gen_kw: 405.5,
+        daily_kwh: 2420,
+        savings: 99000,
+      },
+      {
+        name: 'University Hospital of Wales (Cardiff)',
+        type: 'hospital',
+        region: 'Wales',
+        lat: 51.507,
+        lng: -3.189,
+        capacity_kw: 350,
+        gen_kw: 294.0,
+        daily_kwh: 1760,
+        savings: 72000,
+      },
+      {
+        name: 'Belfast City Hospital',
+        type: 'hospital',
+        region: 'Northern Ireland',
+        lat: 54.588,
+        lng: -5.945,
+        capacity_kw: 290,
+        gen_kw: 241.0,
+        daily_kwh: 1450,
+        savings: 59000,
+      },
     ];
 
     for (const site of solarSites) {
       insertLiveSolar.run(
-        site.name, site.type, site.region, site.lat, site.lng,
-        site.capacity_kw, site.gen_kw, site.daily_kwh, site.savings, 'active'
+        site.name,
+        site.type,
+        site.region,
+        site.lat,
+        site.lng,
+        site.capacity_kw,
+        site.gen_kw,
+        site.daily_kwh,
+        site.savings,
+        'active'
       );
     }
 
@@ -977,47 +1208,82 @@ export async function seedRealGIS() {
         title: 'Floating Offshore Wind (FLOW)',
         subtitle: 'Unlocking deep-water clean energy across Scottish and Celtic seas',
         icon: 'wind',
-        summary: 'Great British Energy is co-investing in deep-water floating substructures, commercial port infrastructure, and industrial fabrication pipelines to position the UK as a global exporter of floating wind engineering.',
-        key_technologies: JSON.stringify(['Semi-submersible platforms', 'Tension-leg buoys', 'Dynamic subsea cables', 'Heavy-lift port assembly']),
+        summary:
+          'Great British Energy is co-investing in deep-water floating substructures, commercial port infrastructure, and industrial fabrication pipelines to position the UK as a global exporter of floating wind engineering.',
+        key_technologies: JSON.stringify([
+          'Semi-submersible platforms',
+          'Tension-leg buoys',
+          'Dynamic subsea cables',
+          'Heavy-lift port assembly',
+        ]),
         target_impact: '5GW+ pipeline by 2030, reducing levelised energy cost by 45%.',
-        image_url: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80'
+        image_url:
+          'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
       },
       {
         slug: 'green-hydrogen',
         title: 'Green Hydrogen & Industrial Fuel Switching',
         subtitle: 'Decarbonising heavy industry, freight transport, and long-duration storage',
         icon: 'zap',
-        summary: 'Backing domestic electrolyser manufacturing and industrial hydrogen clusters in Yorkshire, Humberside, Teesside, and South Wales to replace fossil fuels in high-temperature manufacturing.',
-        key_technologies: JSON.stringify(['Proton Exchange Membrane (PEM)', 'Alkaline Electrolysers', 'Salt Cavern Hydrogen Storage', 'Fuel-Switching Burners']),
+        summary:
+          'Backing domestic electrolyser manufacturing and industrial hydrogen clusters in Yorkshire, Humberside, Teesside, and South Wales to replace fossil fuels in high-temperature manufacturing.',
+        key_technologies: JSON.stringify([
+          'Proton Exchange Membrane (PEM)',
+          'Alkaline Electrolysers',
+          'Salt Cavern Hydrogen Storage',
+          'Fuel-Switching Burners',
+        ]),
         target_impact: '500MW+ manufacturing capacity and 340,000 tonnes annual CO2 abatement.',
-        image_url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80'
+        image_url:
+          'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
       },
       {
         slug: 'public-estate-solar',
         title: 'Solar on Schools, Hospitals & Community Hubs',
         subtitle: 'Direct taxpayer bill savings and local clean power resilience',
         icon: 'sun',
-        summary: 'Equipping public buildings with modern solar photovoltaic arrays, hybrid solar thermal collectors, and battery microgrids to protect public institutions from volatile global gas price shocks.',
-        key_technologies: JSON.stringify(['Rooftop Solar PV', 'Virtu PVT Hybrid Solar Thermal', 'BTM Battery Storage', 'Smart Energy Management']),
-        target_impact: '1,000+ public buildings by 2028 with £35M+ annual bill savings for public services.',
-        image_url: 'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80'
+        summary:
+          'Equipping public buildings with modern solar photovoltaic arrays, hybrid solar thermal collectors, and battery microgrids to protect public institutions from volatile global gas price shocks.',
+        key_technologies: JSON.stringify([
+          'Rooftop Solar PV',
+          'Virtu PVT Hybrid Solar Thermal',
+          'BTM Battery Storage',
+          'Smart Energy Management',
+        ]),
+        target_impact:
+          '1,000+ public buildings by 2028 with £35M+ annual bill savings for public services.',
+        image_url:
+          'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80',
       },
       {
         slug: 'aberdeen-energy-transition',
         title: 'Aberdeen & Regional Energy Transition Hub',
         subtitle: 'Leveraging world-class subsea engineering skills for clean energy leadership',
         icon: 'anchor',
-        summary: 'Anchored at GBE Headquarters in Aberdeen, transferring tens of thousands of skilled North Sea oil & gas workers and engineering companies into offshore wind, hydrogen, and carbon storage projects.',
-        key_technologies: JSON.stringify(['Subsea robotics & inspection', 'Harbour electrification', 'High-voltage grid links', 'Skills transition passports']),
+        summary:
+          'Anchored at GBE Headquarters in Aberdeen, transferring tens of thousands of skilled North Sea oil & gas workers and engineering companies into offshore wind, hydrogen, and carbon storage projects.',
+        key_technologies: JSON.stringify([
+          'Subsea robotics & inspection',
+          'Harbour electrification',
+          'High-voltage grid links',
+          'Skills transition passports',
+        ]),
         target_impact: '100,000 high-quality British jobs supported across regional supply chains.',
-        image_url: 'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80'
-      }
+        image_url:
+          'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
+      },
     ];
 
     for (const vert of verticals) {
       insertVertical.run(
-        vert.slug, vert.title, vert.subtitle, vert.icon, vert.summary,
-        vert.key_technologies, vert.target_impact, vert.image_url
+        vert.slug,
+        vert.title,
+        vert.subtitle,
+        vert.icon,
+        vert.summary,
+        vert.key_technologies,
+        vert.target_impact,
+        vert.image_url
       );
     }
 
@@ -1032,37 +1298,46 @@ export async function seedRealGIS() {
         name: 'The Crown Estate & Crown Estate Scotland',
         type: 'government',
         role: 'Seabed Leasing & Offshore Co-investment Partner',
-        description: 'Collaborating on seabed rights, accelerated offshore wind leasing rounds, and supply chain investment frameworks.',
-        logo_url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/The_Crown_Estate_logo.svg'
+        description:
+          'Collaborating on seabed rights, accelerated offshore wind leasing rounds, and supply chain investment frameworks.',
+        logo_url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/The_Crown_Estate_logo.svg',
       },
       {
         name: 'Robert Gordon University (RGU)',
         type: 'academic',
         role: 'Digital Innovation & Energy Transition Academic Partner',
-        description: 'Leading digital interactive showcases, data analysis, skills mapping, and technical innovation at GBE Aberdeen HQ.',
-        logo_url: 'https://upload.wikimedia.org/wikipedia/en/3/3d/Robert_Gordon_University_logo.svg'
+        description:
+          'Leading digital interactive showcases, data analysis, skills mapping, and technical innovation at GBE Aberdeen HQ.',
+        logo_url:
+          'https://upload.wikimedia.org/wikipedia/en/3/3d/Robert_Gordon_University_logo.svg',
       },
       {
         name: 'Great British Nuclear',
         type: 'government',
         role: 'Small Modular Reactor (SMR) & Clean Baseload Partner',
-        description: 'Coordinating low-carbon baseload electricity strategies and nuclear supply chain development.',
-        logo_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png'
+        description:
+          'Coordinating low-carbon baseload electricity strategies and nuclear supply chain development.',
+        logo_url:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
       },
       {
         name: 'National Wealth Fund (NWF)',
         type: 'government',
         role: 'Institutional Co-investment Partner',
-        description: 'Unlocking private pension and institutional capital to multiply public investment impact by 3:1.',
-        logo_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png'
+        description:
+          'Unlocking private pension and institutional capital to multiply public investment impact by 3:1.',
+        logo_url:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
       },
       {
         name: 'Scottish Enterprise & Highlands & Islands Enterprise',
         type: 'regional',
         role: 'Regional Economic & Port Infrastructure Partner',
-        description: 'Upgrading Scottish deepwater ports, supply chain factories, and regional workforce retraining hubs.',
-        logo_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png'
-      }
+        description:
+          'Upgrading Scottish deepwater ports, supply chain factories, and regional workforce retraining hubs.',
+        logo_url:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
+      },
     ];
 
     for (const p of partnerships) {
@@ -1088,8 +1363,8 @@ export async function seedRealGIS() {
         hydro: hydroPlants.length,
         tidal: tidalPlants.length,
         transmissionLines: realTransmissionLines.length,
-        constraintZones: realConstraintZones.length
-      }
+        constraintZones: realConstraintZones.length,
+      },
     };
 
     db.exec('COMMIT');
@@ -1097,7 +1372,9 @@ export async function seedRealGIS() {
     console.log(`\n=== Seeding Complete ===`);
     console.log(`Created ${result.layers} real UK GIS energy layers.`);
     console.log(`Total real GIS features inserted: ${result.totalFeatures}`);
-    console.log(`GBE Projects: ${result.gbeProjects}, Targets: ${result.gbeTargets}, Live Solar Sites: ${result.solarSites}`);
+    console.log(
+      `GBE Projects: ${result.gbeProjects}, Targets: ${result.gbeTargets}, Live Solar Sites: ${result.solarSites}`
+    );
     console.log('Breakdown:', result.breakdown);
     return result;
   } catch (error) {
@@ -1108,9 +1385,8 @@ export async function seedRealGIS() {
 
 // Auto-run if executed directly
 if (process.argv[1]?.endsWith('seed-real-gis.js') || process.argv[1]?.endsWith('seed.js')) {
-  seedRealGIS().catch(err => {
+  seedRealGIS().catch((err) => {
     console.error('Seeding failed:', err);
     process.exit(1);
   });
 }
-

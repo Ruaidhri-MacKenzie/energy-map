@@ -18,10 +18,10 @@ export function migrate() {
   }
 }
 
-const isDirectRun = process.argv[1] && (
-  fileURLToPath(import.meta.url) === path.resolve(process.argv[1]) ||
-  process.argv[1].endsWith('migrate.js')
-);
+const isDirectRun =
+  process.argv[1] &&
+  (fileURLToPath(import.meta.url) === path.resolve(process.argv[1]) ||
+    process.argv[1].endsWith('migrate.js'));
 
 if (isDirectRun) {
   migrate();

@@ -12,6 +12,7 @@
   import LayerPanel from '$lib/components/LayerPanel.svelte';
   import FeaturePopup from '$lib/components/FeaturePopup.svelte';
   import BasemapSelector from '$lib/components/BasemapSelector.svelte';
+  import VideoPlayerModal from '$lib/components/VideoPlayerModal.svelte';
   import type { Layer } from '$lib/utils/api';
   import {
     loadLayers,
@@ -20,6 +21,9 @@
     hideLayer,
     getLayerState,
     GBE_LAYER_ID,
+    GBE_SCHOOLS_LAYER_ID,
+    GBE_HOSPITALS_LAYER_ID,
+    GBE_COMMUNITY_LAYER_ID,
     preloadAllLayers,
   } from '$lib/stores/layers.svelte';
   import { gbeStore } from '$lib/stores/gbe.svelte';
@@ -29,12 +33,12 @@
   let layers = $state<Layer[]>([]);
   let activeLayers = $state(new Set<number>([GBE_LAYER_ID]));
   let selectedBasemap = $state<string>('dark');
-  let sidebarOpen = $state(false); // Collapsed by default for clean touch presentation
   let mapInstance = $state<any>(null);
   let leafletLib = $state<any>(null);
 
   let selectedFeature = $state<GeoJSON.Feature | null>(null);
   let selectedLatLng = $state<any>(null);
+  let layerPanelComponent = $state<any>(null);
 
   function onFeatureSelect(feature: GeoJSON.Feature, latlng: any) {
     selectedFeature = feature;
@@ -44,6 +48,29 @@
 
   onMount(() => {
     if (!browser) return;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const tabParam = urlParams.get('tab') as any;
+    if (
+      tabParam &&
+      ['map', 'projects', 'impact', 'solar', 'verticals', 'about'].includes(tabParam)
+    ) {
+      gbeStore.setTab(tabParam);
+    }
+    const popupParam = urlParams.get('popup');
+    if (popupParam) {
+      const proj =
+        gbeStore.projects.find((p) => p.slug === popupParam || String(p.id) === popupParam) ||
+        gbeStore.projects[0];
+      if (proj) {
+        selectedFeature = {
+          type: 'Feature',
+          id: proj.id,
+          geometry: { type: 'Point', coordinates: [proj.lng, proj.lat] },
+          properties: { ...proj },
+        };
+      }
+    }
 
     loadLayers().then(() => {
       layers = getLayerState().layers;
@@ -72,16 +99,12 @@
 
     initKeyboardShortcuts({
       map: mapInstance,
-      onToggleLayerPanel: () => {
-        sidebarOpen = !sidebarOpen;
-      },
       onCloseAll: handleCloseAll,
     });
   }
 
   function handleCloseAll() {
     handleClosePopup();
-    sidebarOpen = false;
   }
 
   function handleClosePopup() {
@@ -95,16 +118,41 @@
     activeLayers = new Set(getLayerState().activeLayers);
   }
 
-  async function handleToggleAll(showAll: boolean) {
+  async function handleResetMap() {
+    // 0. Scroll layer panel to top
+    layerPanelComponent?.scrollToTop?.();
+
     if (!mapInstance || !leafletLib) return;
+
+    // 1. Stop any in-progress animations
+    mapInstance.stop();
+
+    // 2. Close any active popup or project selection
+    handleClosePopup();
+    gbeStore.selectProject(null);
+
+    // 2. Reset basemap to Dark
+    selectedBasemap = 'dark';
+
+    // 3. Hide all non-GBE data layers
     for (const layer of layers) {
-      if (showAll) {
-        await showLayer(layer.id, mapInstance, leafletLib, onFeatureSelect);
-      } else {
+      if (layer.id !== GBE_LAYER_ID) {
         hideLayer(layer.id, mapInstance);
       }
     }
+
+    // 4. Ensure GBE confirmed projects layer is active and visible
+    if (!activeLayers.has(GBE_LAYER_ID)) {
+      await showLayer(GBE_LAYER_ID, mapInstance, leafletLib, onFeatureSelect);
+    }
     activeLayers = new Set(getLayerState().activeLayers);
+
+    // 5. Center map so UK is in view (returning to initial state)
+    mapInstance.invalidateSize();
+    mapInstance.flyTo([54.5, -2.5], 6, {
+      duration: 1.2,
+      easeLinearity: 0.25,
+    });
   }
 
   $effect(() => {
@@ -176,6 +224,45 @@
     await performFlyInToLocation(project.lat, project.lng, 13, featureObj, project);
   }
 
+  async function flyToDeliveredScheme(scheme: any) {
+    const featureObj: GeoJSON.Feature = {
+      type: 'Feature',
+      id: scheme.id,
+      geometry: { type: 'Point', coordinates: [scheme.lng, scheme.lat] },
+      properties: { ...scheme },
+    };
+
+    gbeStore.setTab('map');
+    if (!mapInstance || !leafletLib) return;
+
+    const targetLayerId =
+      scheme.layer_id ||
+      (scheme.scheme === 'Solar on schools'
+        ? GBE_SCHOOLS_LAYER_ID
+        : scheme.scheme === 'Solar on hospitals'
+          ? GBE_HOSPITALS_LAYER_ID
+          : GBE_COMMUNITY_LAYER_ID);
+
+    // Ensure target Delivered Schemes layer is active so the point is visible on map
+    if (!activeLayers.has(targetLayerId)) {
+      await showLayer(targetLayerId, mapInstance, leafletLib, onFeatureSelect);
+      activeLayers = new Set(getLayerState().activeLayers);
+    }
+
+    selectedFeature = featureObj;
+    selectedLatLng = leafletLib.latLng(scheme.lat, scheme.lng);
+
+    mapInstance.invalidateSize();
+    mapInstance.setView([54.5, -2.5], 6, { animate: false });
+    setTimeout(() => {
+      if (!mapInstance) return;
+      mapInstance.flyTo([scheme.lat, scheme.lng], 13, {
+        duration: 2.5,
+        easeLinearity: 0.25,
+      });
+    }, 80);
+  }
+
   function handleSelectBasemap(basemapId: string) {
     selectedBasemap = basemapId;
   }
@@ -189,44 +276,16 @@
   <main class="main-content">
     <!-- 1. Interactive Map Explorer View -->
     <div class="map-view-wrapper" class:hidden={gbeStore.activeTab !== 'map'}>
-      <!-- Sidebar for Layer Controls -->
-      <div class="sidebar" class:collapsed={!sidebarOpen}>
+      <!-- Sidebar for Layer Controls (permanently open) -->
+      <aside class="sidebar">
         <LayerPanel
+          bind:this={layerPanelComponent}
           {layers}
           {activeLayers}
-          {selectedBasemap}
           onToggleLayer={handleToggleLayer}
-          onToggleAll={handleToggleAll}
-          onSelectBasemap={handleSelectBasemap}
-          onClose={() => {
-            sidebarOpen = false;
-          }}
+          onResetMap={handleResetMap}
         />
-      </div>
-
-      {#if !sidebarOpen}
-        <button
-          class="sidebar-toggle-btn"
-          onclick={() => {
-            sidebarOpen = true;
-          }}
-          aria-label="Open energy layers"
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <polygon points="12 2 2 7 12 12 22 7 12 2" />
-            <polyline points="2 17 12 22 22 17" />
-            <polyline points="2 12 12 17 22 12" />
-          </svg>
-          <span class="btn-label">GIS Layers</span>
-        </button>
-      {/if}
+      </aside>
 
       <!-- Map Surface -->
       <div class="map-area">
@@ -258,7 +317,7 @@
 
     <!-- 4. Live Solar on Schools & Hospitals Telemetry Feed -->
     {#if gbeStore.activeTab === 'solar'}
-      <LiveSolarFeed />
+      <LiveSolarFeed onFlyToSite={flyToDeliveredScheme} />
     {/if}
 
     <!-- 5. Strategic Technology Verticals -->
@@ -276,15 +335,31 @@
   {#if gbeStore.isAttractMode}
     <AttractLoop />
   {/if}
+
+  <!-- Global Video & High-Res Media Viewer Modal -->
+  {#if gbeStore.activeMediaModal}
+    <VideoPlayerModal
+      isOpen={!!gbeStore.activeMediaModal}
+      mediaUrl={gbeStore.activeMediaModal.mediaUrl}
+      mediaType={gbeStore.activeMediaModal.mediaType}
+      title={gbeStore.activeMediaModal.title}
+      location={gbeStore.activeMediaModal.location}
+      category={gbeStore.activeMediaModal.category}
+      description={gbeStore.activeMediaModal.description}
+      speaker={gbeStore.activeMediaModal.speaker}
+      linkedinUrl={gbeStore.activeMediaModal.linkedinUrl}
+      onClose={() => gbeStore.closeMediaModal()}
+    />
+  {/if}
 </div>
 
 <style>
   .app-layout {
     display: flex;
     flex-direction: column;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
-    background: #091322;
+    background: #041026;
     overflow: hidden;
     position: relative;
   }
@@ -318,47 +393,17 @@
   .sidebar {
     width: var(--sidebar-width, 340px);
     height: 100%;
-    background: #0f1b30;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    background: #081d3d;
+    border-right: 1px solid rgba(80, 176, 191, 0.2);
     flex-shrink: 0;
-    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 100;
-  }
-
-  .sidebar.collapsed {
-    margin-left: calc(-1 * var(--sidebar-width, 340px));
-  }
-
-  .sidebar-toggle-btn {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 500;
-    background: rgba(15, 27, 48, 0.9);
-    border: 1px solid rgba(0, 210, 106, 0.4);
-    color: #34d399;
-    padding: 10px 16px;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    transition: all 0.2s ease;
-  }
-
-  .sidebar-toggle-btn:hover {
-    background: rgba(0, 210, 106, 0.2);
-    color: #ffffff;
-    border-color: #00d26a;
   }
 
   .map-area {
     flex: 1;
     min-width: 0;
     position: relative;
+    height: 100%;
   }
 
   .feature-detail-overlay {
@@ -366,11 +411,7 @@
     top: 16px;
     right: 16px;
     z-index: 500;
-    max-width: 380px;
-    max-height: calc(100vh - 110px);
-    overflow-y: auto;
-    border-radius: 14px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    max-width: 400px;
   }
 
   .basemap-control-container {

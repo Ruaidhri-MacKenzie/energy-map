@@ -1,15 +1,83 @@
-﻿<script lang="ts">
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { browser } from '$app/environment';
+  import { base } from '$app/paths';
   import { gbeStore } from '$lib/stores/gbe.svelte';
+  import { toDataURL } from 'qrcode';
+
+  const GBE_WEBSITE_URL = 'https://www.gbe.gov.uk';
+  let qrCodeDataUrl = $state<string>('');
+
+  onMount(async () => {
+    if (browser) {
+      try {
+        qrCodeDataUrl = await toDataURL(GBE_WEBSITE_URL, {
+          width: 180,
+          margin: 1,
+          color: {
+            dark: '#002855',
+            light: '#ffffff',
+          },
+        });
+      } catch (err) {
+        console.error('Failed to generate website QR code:', err);
+      }
+    }
+  });
 </script>
 
 <div class="about-container" class:touch-scale={gbeStore.touchTableMode}>
   <div class="about-header">
-    <span class="badge">HEADQUARTERS & STRATEGIC PLAN</span>
-    <h2>Great British Energy - Organisation, Mission & Targets</h2>
-    <p class="about-sub">
-      A publicly owned clean energy company headquartered in Aberdeen, established to deliver clean
-      power by 2030, secure UK energy independence, and create enduring regional prosperity.
-    </p>
+    <div class="header-content">
+      <div class="header-logo-row">
+        <div class="logo-pill">
+          <img
+            src="{base}/brand/gbe-logo-colour.png"
+            alt="Great British Energy"
+            class="official-gbe-logo"
+          />
+        </div>
+        <span class="badge">HEADQUARTERS & STRATEGIC PLAN</span>
+      </div>
+      <h2>Great British Energy - Organisation, Mission & Targets</h2>
+      <p class="about-sub">
+        A publicly owned clean energy company headquartered in Aberdeen, established to deliver clean
+        power by 2030, secure UK energy independence, and create enduring regional prosperity.
+      </p>
+    </div>
+
+    {#if qrCodeDataUrl}
+      <div class="website-qr-card">
+        <img
+          src={qrCodeDataUrl}
+          alt="QR Code leading to www.gbe.gov.uk"
+          class="qr-image"
+          width="80"
+          height="80"
+        />
+        <div class="qr-info">
+          <span class="qr-tag">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            Official Website
+          </span>
+          <strong class="qr-url">www.gbe.gov.uk</strong>
+          <span class="qr-sub">Scan on mobile to visit official site</span>
+        </div>
+      </div>
+    {/if}
   </div>
 
   <div class="about-grid">
@@ -100,22 +168,110 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: #091322;
+    background: #041026;
     color: #ffffff;
     overflow-y: auto;
     padding: 28px 40px;
   }
 
+  .about-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .header-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .website-qr-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #081d3d;
+    border: 1px solid rgba(80, 176, 191, 0.3);
+    border-radius: 14px;
+    padding: 10px 16px 10px 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+  }
+
+  .qr-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 3px;
+    box-sizing: border-box;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .qr-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .qr-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #4ca45d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .qr-url {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .qr-sub {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    max-width: 140px;
+    line-height: 1.3;
+  }
+
+  .header-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .logo-pill {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .official-gbe-logo {
+    height: 32px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
   .badge {
-    background: rgba(0, 210, 106, 0.15);
-    border: 1px solid #00d26a;
-    color: #34d399;
+    background: rgba(76, 164, 93, 0.15);
+    border: 1px solid #4ca45d;
+    color: #4ca45d;
     font-size: 0.78rem;
     font-weight: 800;
     padding: 4px 12px;
     border-radius: 20px;
     display: inline-block;
-    margin-bottom: 8px;
     letter-spacing: 0.5px;
   }
 
@@ -129,7 +285,7 @@
     color: #94a3b8;
     font-size: 0.95rem;
     max-width: 820px;
-    margin: 0 0 24px 0;
+    margin: 0;
     line-height: 1.5;
   }
 
@@ -141,8 +297,8 @@
   }
 
   .about-card {
-    background: rgba(15, 27, 48, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #081d3d;
+    border: 1px solid rgba(80, 176, 191, 0.2);
     border-radius: 18px;
     padding: 24px 28px;
     display: flex;
@@ -150,14 +306,14 @@
   }
 
   .hero-hq {
-    border-color: rgba(0, 210, 106, 0.4);
-    background: linear-gradient(180deg, rgba(0, 210, 106, 0.08) 0%, rgba(15, 27, 48, 0.85) 100%);
+    border-color: rgba(76, 164, 93, 0.4);
+    background: linear-gradient(180deg, rgba(76, 164, 93, 0.08) 0%, #081d3d 100%);
   }
 
   .card-tag {
     font-size: 0.72rem;
     font-weight: 800;
-    color: #00d26a;
+    color: #4ca45d;
     letter-spacing: 0.5px;
     margin-bottom: 6px;
   }
@@ -215,10 +371,10 @@
   }
 
   .target-item {
-    background: rgba(9, 19, 34, 0.8);
+    background: rgba(4, 16, 38, 0.8);
     padding: 12px 14px;
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(80, 176, 191, 0.15);
   }
 
   .tgt-head {
@@ -230,7 +386,7 @@
 
   .tgt-pillar {
     font-size: 0.7rem;
-    color: #38bdf8;
+    color: #50b0bf;
     font-weight: 700;
     text-transform: uppercase;
   }
@@ -238,7 +394,7 @@
   .tgt-val {
     font-size: 0.92rem;
     font-weight: 800;
-    color: #00d26a;
+    color: #4ca45d;
   }
 
   .tgt-title {
@@ -258,7 +414,7 @@
 
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #00d26a 0%, #38bdf8 100%);
+    background: linear-gradient(90deg, #50b0bf 0%, #4ca45d 100%);
     border-radius: 3px;
   }
 
@@ -292,8 +448,8 @@
   }
 
   .partner-card {
-    background: rgba(15, 27, 48, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #081d3d;
+    border: 1px solid rgba(80, 176, 191, 0.15);
     border-radius: 14px;
     padding: 18px;
     display: flex;
@@ -303,7 +459,7 @@
   .p-type {
     font-size: 0.68rem;
     font-weight: 800;
-    color: #38bdf8;
+    color: #50b0bf;
     letter-spacing: 0.5px;
     margin-bottom: 4px;
   }
@@ -318,7 +474,7 @@
   .p-role {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #34d399;
+    color: #4ca45d;
     margin-bottom: 8px;
   }
 
@@ -330,6 +486,9 @@
   }
 
   @media (max-width: 900px) {
+    .about-header {
+      flex-direction: column;
+    }
     .about-grid {
       grid-template-columns: 1fr;
     }

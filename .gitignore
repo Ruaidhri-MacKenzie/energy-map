@@ -33,3 +33,10 @@ npm-debug.log*
 
 # Coverage
 coverage/
+
+gbe-data/
+scratch/
+
+# Large media files (hosted externally or stored locally for kiosk)
+client/static/media/
+

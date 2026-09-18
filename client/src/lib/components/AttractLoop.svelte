@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
+  import { base } from '$app/paths';
   import { gbeStore } from '$lib/stores/gbe.svelte';
+  import { resolveVideoUrl } from '$lib/utils/gbeData';
 
   let currentSlide = $state(0);
   let slideInterval: any = null;
@@ -13,7 +15,7 @@
         'Great British Energy is the publicly owned clean energy company driving the UK’s transition to energy security and lower bills.',
       highlightVal: '100%',
       highlightLabel: 'Clean Power by 2030',
-      accentColor: '#00d26a',
+      accentColor: '#4ca45d',
     },
     {
       badge: 'PUBLIC-PRIVATE CAPITAL MOBILISATION',
@@ -22,7 +24,7 @@
         'Crowding in institutional and private investment to co-fund floating offshore wind, gigawatt hydrogen, and grid modernisation.',
       highlightVal: '3 : 1',
       highlightLabel: 'Private Co-Investment Multiplier',
-      accentColor: '#38bdf8',
+      accentColor: '#50b0bf',
     },
     {
       badge: 'REGIONAL WORKFORCE & SKILLS',
@@ -31,7 +33,7 @@
         'Harnessing North Sea offshore engineering expertise to anchor enduring industrial supply chains across the UK.',
       highlightVal: '100,000',
       highlightLabel: 'Transition Jobs Supported',
-      accentColor: '#fbbf24',
+      accentColor: '#f9c643',
     },
     {
       badge: 'PUBLIC ESTATE IMPACT',
@@ -40,7 +42,7 @@
         'Protecting public services from volatile energy bills with on-site solar PV and battery storage across NHS trusts and schools.',
       highlightVal: '£35M+',
       highlightLabel: 'Annual Public Bill Savings',
-      accentColor: '#a78bfa',
+      accentColor: '#33ddec',
     },
   ];
 
@@ -66,20 +68,26 @@
   tabindex="0"
   onkeydown={handleTouch}
 >
+  <video
+    src={resolveVideoUrl('/media/videos/gbe-1year-anniversary.mp4')}
+    autoplay
+    loop
+    muted
+    playsinline
+    class="attract-bg-video"
+  ></video>
+  <div class="video-overlay-tint"></div>
   <!-- Ambient background glow -->
   <div class="ambient-fx"></div>
 
   <div class="attract-card">
     <div class="card-header">
-      <div class="gbe-emblem">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="10" stroke="#00d26a" stroke-width="2" />
-          <path d="M12 2L15 9H9L12 2Z" fill="#00d26a" />
-          <path d="M22 12L15 15V9L22 12Z" fill="#38bdf8" />
-          <path d="M12 22L9 15H15L12 22Z" fill="#00d26a" />
-          <path d="M2 12L9 9V15L2 12Z" fill="#38bdf8" />
-          <circle cx="12" cy="12" r="3.5" fill="#ffffff" />
-        </svg>
+      <div class="gbe-emblem-pill">
+        <img
+          src="{base}/brand/gbe-logo-colour.png"
+          alt="Great British Energy"
+          class="attract-logo-img"
+        />
       </div>
       <div class="badge">{slides[currentSlide].badge}</div>
     </div>
@@ -109,7 +117,7 @@
           height="32"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#00d26a"
+          stroke="#4ca45d"
           stroke-width="2"
         >
           <path
@@ -137,6 +145,27 @@
     animation: fadeIn 0.3s ease-out;
   }
 
+  .attract-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .video-overlay-tint {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at center,
+      rgba(4, 16, 38, 0.6) 0%,
+      rgba(4, 16, 38, 0.94) 100%
+    );
+    pointer-events: none;
+  }
+
   @keyframes fadeIn {
     from {
       opacity: 0;
@@ -151,9 +180,9 @@
     inset: 0;
     pointer-events: none;
     background:
-      radial-gradient(circle at 20% 25%, rgba(0, 210, 106, 0.22) 0%, transparent 45%),
-      radial-gradient(circle at 80% 75%, rgba(2, 132, 199, 0.22) 0%, transparent 50%),
-      radial-gradient(circle at 50% 50%, rgba(0, 210, 106, 0.08) 0%, transparent 60%);
+      radial-gradient(circle at 20% 25%, rgba(76, 164, 93, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(0, 52, 121, 0.35) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(80, 176, 191, 0.12) 0%, transparent 60%);
   }
 
   .attract-card {
@@ -163,12 +192,12 @@
     min-height: 600px;
     margin: 24px;
     padding: 44px 48px;
-    background: rgba(13, 27, 49, 0.85);
-    border: 1px solid rgba(0, 210, 106, 0.4);
+    background: rgba(8, 29, 61, 0.9);
+    border: 1px solid rgba(76, 164, 93, 0.4);
     border-radius: 24px;
     box-shadow:
       0 25px 60px rgba(0, 0, 0, 0.6),
-      0 0 40px rgba(0, 210, 106, 0.15);
+      0 0 40px rgba(76, 164, 93, 0.15);
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -183,10 +212,26 @@
     margin-bottom: 12px;
   }
 
+  .gbe-emblem-pill {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .attract-logo-img {
+    height: 32px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
   .badge {
-    background: rgba(0, 210, 106, 0.15);
-    border: 1px solid #00d26a;
-    color: #34d399;
+    background: rgba(76, 164, 93, 0.15);
+    border: 1px solid #4ca45d;
+    color: #4ca45d;
     font-size: 0.82rem;
     font-weight: 800;
     padding: 6px 14px;
@@ -220,8 +265,8 @@
   }
 
   .kpi-banner {
-    background: rgba(15, 23, 42, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(8, 29, 61, 0.85);
+    border: 1px solid rgba(80, 176, 191, 0.3);
     padding: 14px 36px;
     border-radius: 16px;
     margin-bottom: 24px;
@@ -264,21 +309,21 @@
   }
 
   .dot.active {
-    background: #00d26a;
+    background: #4ca45d;
     width: 28px;
     border-radius: 6px;
-    box-shadow: 0 0 10px #00d26a;
+    box-shadow: 0 0 10px #4ca45d;
   }
 
   .cta-touch {
     display: flex;
     align-items: center;
     gap: 14px;
-    background: linear-gradient(135deg, rgba(0, 210, 106, 0.2) 0%, rgba(2, 132, 199, 0.2) 100%);
-    border: 1px solid rgba(0, 210, 106, 0.6);
+    background: linear-gradient(135deg, rgba(0, 52, 121, 0.4) 0%, rgba(76, 164, 93, 0.2) 100%);
+    border: 1px solid rgba(76, 164, 93, 0.6);
     padding: 14px 28px;
     border-radius: 40px;
-    box-shadow: 0 0 20px rgba(0, 210, 106, 0.3);
+    box-shadow: 0 0 20px rgba(76, 164, 93, 0.35);
   }
 
   .cta-text {

@@ -9,6 +9,7 @@ import {
   type GbeTarget,
   type GbeVertical,
   type GbePartnership,
+  type GbeCommsItem,
 } from '$lib/utils/gbeData';
 
 export type DisplayTab = 'map' | 'projects' | 'impact' | 'solar' | 'verticals' | 'about';
@@ -23,7 +24,11 @@ class GbeStore {
 
   verticals = $state<GbeVertical[]>(FALLBACK_GBE_VERTICALS);
   partnerships = $state<GbePartnership[]>(FALLBACK_GBE_PARTNERSHIPS);
+  comms = $state<GbeCommsItem[]>([]);
   stats = $state<any>(null);
+
+  // Active media viewer modal (video player / high-res photo)
+  activeMediaModal = $state<GbeCommsItem | null>(null);
 
   // Touch-table & kiosk state
   isAttractMode = $state<boolean>(false);
@@ -36,7 +41,7 @@ class GbeStore {
   private idleTimeoutId: any = null;
   private readonly IDLE_DELAY_MS = 90000; // 90 seconds
 
-  private static readonly CACHE_KEY = 'gbe_data_cache';
+  private static readonly CACHE_KEY = 'gbe_data_cache_v2';
 
   constructor() {
     if (browser) {
@@ -49,13 +54,33 @@ class GbeStore {
 
   private loadCachedData() {
     try {
+      // Clean up legacy cache key that may hold obsolete Unsplash URLs
+      localStorage.removeItem('gbe_data_cache');
+
       const raw = localStorage.getItem(GbeStore.CACHE_KEY);
       if (!raw) return;
       const cached = JSON.parse(raw);
-      if (cached.projects?.length) this.projects = cached.projects;
+      if (cached.projects?.length) {
+        this.projects = cached.projects.map((p: GbeProject) => ({
+          ...p,
+          media_url:
+            p.media_url && p.media_url.includes('unsplash.com')
+              ? '/media/images/gbe-hq-marischal-square.jpg'
+              : p.media_url,
+        }));
+      }
       if (cached.targets?.length) this.targets = cached.targets;
-      if (cached.verticals?.length) this.verticals = cached.verticals;
+      if (cached.verticals?.length) {
+        this.verticals = cached.verticals.map((v: GbeVertical) => ({
+          ...v,
+          image_url:
+            v.image_url && v.image_url.includes('unsplash.com')
+              ? '/media/images/gbe-hq-marischal-square.jpg'
+              : v.image_url,
+        }));
+      }
       if (cached.partnerships?.length) this.partnerships = cached.partnerships;
+      if (cached.comms?.length) this.comms = cached.comms;
       if (cached.stats) this.stats = cached.stats;
     } catch {
       // Cache corrupt or unavailable — hardcoded fallbacks remain
@@ -69,6 +94,7 @@ class GbeStore {
         targets: this.targets,
         verticals: this.verticals,
         partnerships: this.partnerships,
+        comms: this.comms,
         stats: this.stats,
         cachedAt: new Date().toISOString(),
       };
@@ -80,19 +106,25 @@ class GbeStore {
 
   async initData() {
     try {
-      const [projRes, tgtRes, vertRes, partRes, statsRes] = await Promise.allSettled([
+      const [projRes, tgtRes, vertRes, partRes, statsRes, commsRes] = await Promise.allSettled([
         fetch(`${base}/data/gbe/projects.json`).then((r) => (r.ok ? r.json() : null)),
         fetch(`${base}/data/gbe/targets.json`).then((r) => (r.ok ? r.json() : null)),
         fetch(`${base}/data/gbe/verticals.json`).then((r) => (r.ok ? r.json() : null)),
         fetch(`${base}/data/gbe/partnerships.json`).then((r) => (r.ok ? r.json() : null)),
         fetch(`${base}/data/gbe/stats.json`).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/data/gbe/comms.json`).then((r) => (r.ok ? r.json() : null)),
       ]);
 
       let anyUpdated = false;
 
-      if (projRes.status === 'fulfilled' && projRes.value?.projects) {
-        this.projects = projRes.value.projects;
-        anyUpdated = true;
+      if (projRes.status === 'fulfilled' && projRes.value) {
+        if (projRes.value.features?.length) {
+          this.projects = projRes.value.features.map((f: any) => f.properties);
+          anyUpdated = true;
+        } else if (projRes.value.projects?.length) {
+          this.projects = projRes.value.projects;
+          anyUpdated = true;
+        }
       }
       if (tgtRes.status === 'fulfilled' && tgtRes.value) {
         this.targets = tgtRes.value;
@@ -110,6 +142,10 @@ class GbeStore {
         this.stats = statsRes.value;
         anyUpdated = true;
       }
+      if (commsRes.status === 'fulfilled' && Array.isArray(commsRes.value)) {
+        this.comms = commsRes.value;
+        anyUpdated = true;
+      }
 
       if (anyUpdated) {
         this.saveToCache();
@@ -117,6 +153,38 @@ class GbeStore {
     } catch {
       // Cached or fallback data already in place
     }
+  }
+
+  openMediaModal(
+    item:
+      | GbeCommsItem
+      | {
+          mediaUrl: string;
+          title?: string;
+          description?: string;
+          location?: string;
+          category?: string;
+          speaker?: string;
+          linkedinUrl?: string;
+          mediaType?: 'video' | 'image';
+        }
+  ) {
+    this.activeMediaModal = {
+      id: (item as any).id || 'custom-media',
+      title: item.title || '',
+      description: item.description || '',
+      location: item.location || '',
+      category: item.category || '',
+      speaker: (item as any).speaker || '',
+      linkedinUrl: (item as any).linkedinUrl || '',
+      itemType: (item as any).itemType || '',
+      mediaType: item.mediaType || (item.mediaUrl.endsWith('.mp4') ? 'video' : 'image'),
+      mediaUrl: item.mediaUrl,
+    };
+  }
+
+  closeMediaModal() {
+    this.activeMediaModal = null;
   }
 
   initIdleTimer() {

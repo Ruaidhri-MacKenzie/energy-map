@@ -4,6 +4,15 @@ import { FALLBACK_GBE_PROJECTS } from '$lib/utils/gbeData';
 import type { GeoJSON, Map as LeafletMap, LayerGroup } from 'leaflet';
 
 export const GBE_LAYER_ID = 999;
+export const GBE_SCHOOLS_LAYER_ID = 12;
+export const GBE_HOSPITALS_LAYER_ID = 13;
+export const GBE_COMMUNITY_LAYER_ID = 14;
+export const GBE_DELIVERED_LAYER_IDS = [
+  GBE_SCHOOLS_LAYER_ID,
+  GBE_HOSPITALS_LAYER_ID,
+  GBE_COMMUNITY_LAYER_ID,
+];
+export const GBE_DELIVERED_LAYER_ID = 12; // Backwards-compatible alias
 
 export const GBE_PROJECTS_LAYER: Layer = {
   id: GBE_LAYER_ID,
@@ -12,8 +21,8 @@ export const GBE_PROJECTS_LAYER: Layer = {
     'Strategic anchor investments, pioneer demonstrator projects, and National Headquarters in Aberdeen.',
   type: 'point',
   style_config: {
-    color: '#00d26a',
-    fillColor: '#00d26a',
+    color: '#04fc52',
+    fillColor: '#04fc52',
     radius: 9,
     weight: 2,
   },
@@ -47,7 +56,14 @@ export async function loadLayers() {
   try {
     const fetched = await fetchLayers();
     const cleaned = fetched.filter((l) => l.id !== GBE_LAYER_ID);
-    state.layers = [GBE_PROJECTS_LAYER, ...cleaned];
+    const deliveredLayers = cleaned.filter((l) => GBE_DELIVERED_LAYER_IDS.includes(l.id));
+    const others = cleaned.filter((l) => !GBE_DELIVERED_LAYER_IDS.includes(l.id));
+    // GBE Solar Projects (Schools, Hospitals, Community) appear directly below GBE Confirmed Projects & HQ
+    state.layers = [
+      GBE_PROJECTS_LAYER,
+      ...deliveredLayers,
+      ...others,
+    ];
     state.activeLayers.add(GBE_LAYER_ID);
   } catch (e) {
     state.error = e instanceof Error ? e.message : 'Failed to load layers';
@@ -73,36 +89,12 @@ export async function preloadAllLayers() {
 // Atomic set tracking in-flight layer fetches to prevent duplicate layer instantiation
 const inFlightRequests = new Set<number>();
 
-// Shared SVG renderer with patched update logic to eliminate pan ghosting
+// Shared SVG renderer for vector layers
 let sharedSvgRenderer: import('leaflet').SVG | null = null;
 
 function getSharedSvgRenderer(map: LeafletMap, L: typeof import('leaflet')) {
-  if (!sharedSvgRenderer) {
-    sharedSvgRenderer = L.svg({ padding: 2.0 });
-
-    const rendererAny = sharedSvgRenderer as any;
-    const originalUpdate = rendererAny._update;
-    rendererAny._update = function () {
-      if (this._map && this._bounds && this._zoom === this._map.getZoom()) {
-        const mapSize = this._map.getSize();
-        const mapMin = this._map.containerPointToLayerPoint([0, 0]);
-        const mapMax = mapMin.add(mapSize);
-        const mapBounds = (L as any).bounds(mapMin, mapMax);
-
-        const safeMargin = mapSize.multiplyBy(0.5);
-        const safeBounds = (L as any).bounds(
-          this._bounds.min.add(safeMargin),
-          this._bounds.max.subtract(safeMargin)
-        );
-
-        if (safeBounds.contains(mapBounds)) {
-          return;
-        }
-      }
-
-      originalUpdate.call(this);
-    };
-
+  if (!sharedSvgRenderer || (sharedSvgRenderer as any)._map !== map) {
+    sharedSvgRenderer = L.svg({ padding: 0.5 });
     sharedSvgRenderer.addTo(map);
   }
   return sharedSvgRenderer;
@@ -184,12 +176,9 @@ export async function showLayer(
   // 2. Prevent duplicate execution
   if (state.activeLayers.has(layerId) || inFlightRequests.has(layerId)) return;
 
-  // 3. If layer already built in memory, simply re-add to map (0ms instant)
+  // 3. If layer already on map, simply ensure active
   const existingLayer = state.layerObjects.get(layerId);
-  if (existingLayer) {
-    if (!map.hasLayer(existingLayer)) {
-      existingLayer.addTo(map);
-    }
+  if (existingLayer && map.hasLayer(existingLayer)) {
     state.activeLayers.add(layerId);
     return;
   }
@@ -295,8 +284,11 @@ export function hideLayer(layerId: number, map: LeafletMap) {
   }
 
   const layerObj = state.layerObjects.get(layerId);
-  if (layerObj && map.hasLayer(layerObj)) {
-    map.removeLayer(layerObj);
+  if (layerObj) {
+    if (map.hasLayer(layerObj)) {
+      map.removeLayer(layerObj);
+    }
+    state.layerObjects.delete(layerId);
   }
   state.activeLayers.delete(layerId);
 }

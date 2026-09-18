@@ -1,3 +1,12 @@
+import { browser } from '$app/environment';
+import { base } from '$app/paths';
+
+export interface GbeMediaItem {
+  url: string;
+  type: 'video' | 'image';
+  title: string;
+}
+
 export interface GbeProject {
   id: number;
   slug: string;
@@ -19,6 +28,8 @@ export interface GbeProject {
   details: string;
   partner_orgs: string[];
   media_url: string;
+  video_url?: string;
+  media_gallery?: GbeMediaItem[];
   is_featured: number;
   geometry?: {
     type: 'Point';
@@ -48,6 +59,7 @@ export interface GbeVertical {
   key_technologies: string[];
   target_impact: string;
   image_url: string;
+  created_at?: string;
 }
 
 export interface GbePartnership {
@@ -59,6 +71,21 @@ export interface GbePartnership {
   logo_url: string;
 }
 
+export interface GbeCommsItem {
+  id: string;
+  location: string;
+  category: string;
+  itemType: string;
+  title: string;
+  description: string;
+  speaker: string;
+  mediaType: 'video' | 'image';
+  mediaUrl: string;
+  linkedinUrl: string;
+  projectSlug?: string;
+  featured?: boolean;
+}
+
 export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
   {
     id: 1,
@@ -66,12 +93,12 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     name: 'Great British Energy Headquarters',
     category: 'Strategic Headquarters & Clean Energy Hub',
     technology: 'Clean Energy Governance & Innovation Hub',
-    location_name: 'Aberdeen City Centre / Energy Transition Zone',
+    location_name: 'Aberdeen City Centre / Marischal Square',
     region: 'North East Scotland',
     lat: 57.1497,
     lng: -2.0943,
-    investment_gbe: 120.0,
-    capital_mobilised: 450.0,
+    investment_gbe: 120,
+    capital_mobilised: 450,
     capacity_mw: 0,
     jobs_created: 1200,
     annual_bill_savings: 0,
@@ -80,17 +107,36 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     summary:
       'The national operational headquarters of Great British Energy, anchoring Aberdeen as Europe’s clean energy transition capital.',
     details:
-      'GBE HQ coordinates nationwide public-private investments, supply chain localisation, offshore wind leasing with The Crown Estate, and collaborative R&D with institutions including Robert Gordon University and the University of Aberdeen.',
-    partner_orgs: [
-      'Robert Gordon University',
-      'Aberdeen City Council',
-      'ETZ Ltd',
-      'Scottish Enterprise',
+      'Located at 1 Marischal Square in Aberdeen city centre. GBE HQ coordinates nationwide public-private investments, supply chain localisation, offshore wind leasing with The Crown Estate, and collaborative R&D with Scottish universities and colleges.',
+    partner_orgs: [],
+    media_url: '/media/images/gbe-hq-marischal-square.jpg',
+    media_gallery: [
+      {
+        url: '/media/images/gbe-hq-marischal-square.jpg',
+        type: 'image',
+        title: 'Marischal Square National Headquarters, Aberdeen',
+      },
+      {
+        url: '/media/videos/gbe-1year-anniversary.mp4',
+        type: 'video',
+        title: 'Great British Energy: Year One Milestones',
+      },
+      {
+        url: '/media/images/gbe-recruitment-event.jpg',
+        type: 'image',
+        title: 'Inaugural Aberdeen Clean Energy Recruitment Day',
+      },
+      {
+        url: '/media/videos/gbe-aberdeen-half-marathon.mp4',
+        type: 'video',
+        title: 'GBE Aberdeen Half Marathon Partnership',
+      },
     ],
-    media_url:
-      'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-2.0943, 57.1497] },
+    geometry: {
+      type: 'Point',
+      coordinates: [-2.0943, 57.1497],
+    },
   },
   {
     id: 2,
@@ -102,184 +148,462 @@ export const FALLBACK_GBE_PROJECTS: GbeProject[] = [
     region: 'Highlands & Islands',
     lat: 58.612,
     lng: -3.765,
-    investment_gbe: 280.0,
-    capital_mobilised: 950.0,
-    capacity_mw: 100.0,
-    jobs_created: 1450,
+    investment_gbe: 27.9,
+    capital_mobilised: 0,
+    capacity_mw: 100,
+    jobs_created: 1100,
     annual_bill_savings: 4200,
     co2_abatement_tons: 195000,
     status: 'development',
     summary:
       'Pioneering 100MW floating wind demonstrator testing next-generation floating substructures in deep Scottish waters.',
     details:
-      'Pentland will power up to 70,000 homes while developing the Scottish supply chain for major ScotWind floating wind deployments, dramatically cutting levelised cost of energy for deepwater offshore wind.',
-    partner_orgs: ['Highland Council', 'Crown Estate Scotland', 'Copenhagen Offshore Partners'],
-    media_url:
-      'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
+      'Highland Wind Ltd tests the Stiesdal TetraSub industrialized floating foundation off Caithness. Backed by £27.9M GBE co-investment, it will power up to 70,000 homes while developing the Scottish fabrication supply chain for major ScotWind floating wind deployments.',
+    partner_orgs: [
+      'Highland Wind Ltd',
+      'Highland Council',
+      'Crown Estate Scotland',
+      'Copenhagen Offshore Partners',
+      'Stiesdal Offshore',
+    ],
+    media_url: '/media/images/stiesdal-tetra-sub-pentland.jpg',
+    media_gallery: [
+      {
+        url: '/media/images/stiesdal-tetra-sub-pentland.jpg',
+        type: 'image',
+        title: 'Stiesdal TetraSub Modular Deep-Water Turbine',
+      },
+    ],
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-3.765, 58.612] },
+    geometry: {
+      type: 'Point',
+      coordinates: [-3.765, 58.612],
+    },
   },
   {
     id: 3,
     slug: 'itm-power-hydrogen',
-    name: 'ITM Power Hydrogen Gigafactory & Electrolyser Fleet',
+    name: 'ITM Power Hydrogen Gigafactory',
     category: 'Green Hydrogen',
     technology: 'PEM (Proton Exchange Membrane) Electrolysers',
-    location_name: 'Bessemer Park, Sheffield & Teesside Corridor',
+    location_name: '3 Bessemer Pk, Shepcote Ln, Sheffield S9 1DZ',
     region: 'Yorkshire & Humber',
     lat: 53.402,
     lng: -1.415,
-    investment_gbe: 310.0,
-    capital_mobilised: 1100.0,
-    capacity_mw: 500.0,
-    jobs_created: 2100,
+    investment_gbe: 40,
+    capital_mobilised: 32,
+    capacity_mw: 0,
+    jobs_created: 400,
     annual_bill_savings: 6500,
     co2_abatement_tons: 340000,
     status: 'in-construction',
     summary:
       'Expanding world-class British PEM electrolyser manufacturing to decarbonise heavy industry and power long-duration storage.',
     details:
-      'Backing ITM Power to scale British-built electrolyser stacks for green hydrogen production, directly supporting heavy transport, steelmaking, and clean chemical manufacturing.',
-    partner_orgs: ['ITM Power', 'National Wealth Fund', 'University of Sheffield AMRC'],
-    media_url:
-      'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+      'Based at 3 Bessemer Park in Sheffield, ITM Power manufactures high-efficiency PEM electrolysers. GBE provides £40M investment alongside £32M 3rd-party capital mobilised, supporting 400 direct high-value engineering jobs.',
+    partner_orgs: [
+      'ITM Power plc',
+      'University of Sheffield AMRC',
+      'South Yorkshire Mayoral Authority',
+    ],
+    media_url: '/media/videos/itm-power-dan-sheffield.mp4',
+    video_url: '/media/videos/itm-power-dan-sheffield.mp4',
+    media_gallery: [
+      {
+        url: '/media/videos/itm-power-dan-sheffield.mp4',
+        type: 'video',
+        title: 'Dan McGrail Inside ITM Power Sheffield Gigafactory',
+      },
+    ],
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-1.415, 53.402] },
+    geometry: {
+      type: 'Point',
+      coordinates: [-1.415, 53.402],
+    },
   },
   {
     id: 4,
     slug: 'naked-energy-solar-heat',
-    name: 'Naked Energy Solar Heat & Commercial Decarbonisation',
-    category: 'Solar Thermal & PVT',
-    technology: 'Virtu Solar Thermal & Hybrid PVT Vacuum Collectors',
-    location_name: 'Crawley & National Public Estate Rollout',
-    region: 'South East / National',
-    lat: 51.118,
-    lng: -0.191,
-    investment_gbe: 85.0,
-    capital_mobilised: 240.0,
-    capacity_mw: 150.0,
-    jobs_created: 620,
-    annual_bill_savings: 8200,
-    co2_abatement_tons: 110000,
+    name: 'Naked Energy Solar Thermal & Decarbonisation',
+    category: 'Public Estate Solar & Heat',
+    technology: 'Virtu Hybrid Solar PV & Thermal (PVT)',
+    location_name: 'Innovation Centre, Fleming Way, Crawley RH10 9QL',
+    region: 'South East',
+    lat: 51.113,
+    lng: -0.187,
+    investment_gbe: 7.5,
+    capital_mobilised: 2.5,
+    capacity_mw: 0,
+    jobs_created: 40,
+    annual_bill_savings: 2100,
+    co2_abatement_tons: 68000,
     status: 'operational',
     summary:
-      'High-density solar thermal and combined photovoltaic-thermal (PVT) systems for hospitals, universities, and commercial heat networks.',
+      'British engineered high-density hybrid solar collectors generating simultaneous zero-carbon electricity and hot water for commercial and public buildings.',
     details:
-      'Naked Energy’s revolutionary Virtu collectors generate both clean heat and electricity with up to 4x the energy density of traditional solar PV, slashing heating bills across public estate assets.',
-    partner_orgs: ['Naked Energy', 'NHS Decarbonisation Fund', 'Barclays Sustainable Impact'],
-    media_url:
-      'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80',
+      'Naked Energy designs Virtu solar vacuum tubes that generate up to 3x more energy per square metre than conventional solar PV, dramatically accelerating decarbonisation of NHS hospitals and schools.',
+    partner_orgs: ['Naked Energy Ltd', 'Barclays Sustainable Impact Capital', 'Innovate UK'],
+    media_url: '/media/videos/naked-energy-rob-gilbert.mp4',
+    video_url: '/media/videos/naked-energy-rob-gilbert.mp4',
+    media_gallery: [
+      {
+        url: '/media/videos/naked-energy-rob-gilbert.mp4',
+        type: 'video',
+        title: 'Rob Gilbert Inspects Naked Energy Manufacturing Facility',
+      },
+    ],
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-0.191, 51.118] },
+    geometry: {
+      type: 'Point',
+      coordinates: [-0.187, 51.113],
+    },
   },
   {
     id: 5,
     slug: 'solar-schools-hospitals-national',
-    name: 'Solar on Schools & Hospitals National Initiative',
-    category: 'Public Estate Solar & Storage',
-    technology: 'Rooftop Solar PV + Smart Battery Microgrids',
-    location_name: 'Scotland & UK-Wide Public Estate (1,000+ Sites)',
-    region: 'UK-Wide',
-    lat: 55.953,
-    lng: -3.188,
-    investment_gbe: 450.0,
-    capital_mobilised: 600.0,
-    capacity_mw: 400.0,
-    jobs_created: 3400,
+    name: 'Solar on Schools & Hospitals National Rollout',
+    category: 'Local Solar & Public Buildings',
+    technology: 'Rooftop Solar PV Arrays & Smart Energy Storage',
+    location_name: 'Bradford, Manchester, Plymouth & Nationwide',
+    region: 'UK Wide',
+    lat: 53.5,
+    lng: -1.9,
+    investment_gbe: 450,
+    capital_mobilised: 850,
+    capacity_mw: 350,
+    jobs_created: 3200,
     annual_bill_savings: 35000,
-    co2_abatement_tons: 420000,
+    co2_abatement_tons: 220000,
     status: 'in-construction',
     summary:
-      'Direct grants and capital deployment to install solar PV on roofs of NHS hospitals, schools, and community centres.',
+      'Flagship community initiative equipping over 1,000 state schools, colleges, and NHS hospitals with on-site solar arrays to permanently reduce operating bills.',
     details:
-      'Saving taxpayer millions in public utility costs while providing clean on-site generation, smart EV charging, and grid flexibility across public facilities.',
-    partner_orgs: ['NHS England & NHS Scotland', 'Department for Education', 'Local Authorities'],
-    media_url:
-      'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80',
+      'Active pilot installations include Feversham Primary Academy in Bradford, Ladybarn Primary School and Christ the King RC Primary in Manchester, and St Boniface’s Catholic College in Plymouth. Direct energy savings are reinvested into classroom teaching and NHS clinical care.',
+    partner_orgs: [
+      'Department for Energy Security & Net Zero',
+      'Bradford Metropolitan District Council',
+      'Manchester City Council',
+      'NHS England',
+    ],
+    media_url: '/media/images/solar-schools-benchill-primary.jpg',
+    video_url: '/media/videos/solar-schools-bradford-feversham.mp4',
+    media_gallery: [
+      {
+        url: '/media/videos/solar-schools-bradford-feversham.mp4',
+        type: 'video',
+        title: 'Helen Seagrave at Feversham Primary Academy, Bradford',
+      },
+      {
+        url: '/media/videos/solar-schools-manchester-ladybarn.mp4',
+        type: 'video',
+        title: 'Dan McGrail at Ladybarn Primary School, Manchester',
+      },
+      {
+        url: '/media/images/solar-schools-benchill-primary.jpg',
+        type: 'image',
+        title: 'Benchill Primary School Rooftop Solar, Manchester',
+      },
+      {
+        url: '/media/images/solar-schools-st-boniface-plymouth.png',
+        type: 'image',
+        title: 'St Boniface’s Catholic College Solar Array, Plymouth',
+      },
+      {
+        url: '/media/images/solar-schools-christ-the-king.jpg',
+        type: 'image',
+        title: 'Christ the King RC Primary School, Manchester',
+      },
+    ],
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-3.188, 55.953] },
+    geometry: {
+      type: 'Point',
+      coordinates: [-1.9, 53.5],
+    },
   },
   {
     id: 6,
     slug: 'celtic-sea-flow-acceleration',
-    name: 'Celtic Sea Floating Wind Acceleration Hub',
+    name: 'Celtic Sea Floating Offshore Wind Hub',
     category: 'Floating Offshore Wind (FLOW)',
-    technology: 'Deep-Water Floating Offshore Wind (4.5GW Leasing)',
-    location_name: 'Port Talbot & Celtic Sea Waters',
-    region: 'Wales & South West',
-    lat: 51.588,
-    lng: -3.778,
-    investment_gbe: 500.0,
-    capital_mobilised: 2800.0,
-    capacity_mw: 4500.0,
-    jobs_created: 5500,
-    annual_bill_savings: 18000,
-    co2_abatement_tons: 2200000,
+    technology: 'Deepwater Port Infrastructure & FLOW Assembly',
+    location_name: 'Port Talbot & Pembroke Dock',
+    region: 'South Wales',
+    lat: 51.58,
+    lng: -3.78,
+    investment_gbe: 260,
+    capital_mobilised: 920,
+    capacity_mw: 4500,
+    jobs_created: 2800,
+    annual_bill_savings: 7800,
+    co2_abatement_tons: 420000,
     status: 'development',
     summary:
-      'Major joint initiative with The Crown Estate to unlock 4.5GW of commercial floating offshore wind in the Celtic Sea.',
+      'Backing South Wales deepwater ports to become Britain’s premier assembly and deployment hub for 4.5GW of floating wind across the Celtic Sea.',
     details:
-      'Modernising deepwater ports in Port Talbot and Pembroke Dock for floating platform fabrication, assembly, and grid connection.',
-    partner_orgs: ['The Crown Estate', 'Welsh Government', 'Associated British Ports'],
-    media_url:
-      'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80',
+      'Port Talbot will be transformed into a heavy-lift manufacturing and integration port capable of marshaling 15MW+ floating wind turbines for Crown Estate Celtic Sea leasing rounds, establishing enduring industrial supply chains across Wales.',
+    partner_orgs: [
+      'Associated British Ports (ABP)',
+      'Welsh Government',
+      'The Crown Estate',
+      'Celtic Offshore Wind Alliance',
+    ],
+    media_url: '/media/images/port-talbot-celtic-sea-flow.jpg',
+    media_gallery: [
+      {
+        url: '/media/images/port-talbot-celtic-sea-flow.jpg',
+        type: 'image',
+        title: 'Port Talbot Industrial Deepwater FLOW Harbour',
+      },
+    ],
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-3.778, 51.588] },
+    geometry: {
+      type: 'Point',
+      coordinates: [-3.78, 51.58],
+    },
   },
   {
     id: 7,
-    slug: 'humber-clean-hydrogen-cluster',
-    name: 'Humber Clean Hydrogen & Industrial Decarbonisation',
-    category: 'Green Hydrogen & CCUS',
-    technology: 'Gigawatt Electrolysis & Low-Carbon Hydrogen Grid',
-    location_name: 'Saltend & Immingham, Humber Estuary',
-    region: 'Yorkshire & Humber',
-    lat: 53.744,
-    lng: -0.233,
-    investment_gbe: 420.0,
-    capital_mobilised: 1800.0,
-    capacity_mw: 1000.0,
-    jobs_created: 3800,
-    annual_bill_savings: 12000,
-    co2_abatement_tons: 1400000,
-    status: 'development',
+    slug: 'orkney-marine-wind-hub',
+    name: 'Orkney Clean Energy & Marine Hub',
+    category: 'Marine Energy & Community Power',
+    technology: 'Tidal Stream, Wave Energy (EMEC) & Island Microgrids',
+    location_name: 'Stromness & Scapa Flow, Orkney',
+    region: 'Highlands & Islands',
+    lat: 58.96,
+    lng: -3.29,
+    investment_gbe: 160,
+    capital_mobilised: 520,
+    capacity_mw: 120,
+    jobs_created: 650,
+    annual_bill_savings: 3400,
+    co2_abatement_tons: 140000,
+    status: 'operational',
     summary:
-      'Decarbonising the UK’s most carbon-intensive industrial cluster through gigawatt-scale hydrogen infrastructure.',
+      'Partnering with the European Marine Energy Centre (EMEC) and island community trusts to commercialise tidal and wave energy arrays backed by subsea transmission links.',
     details:
-      'Providing clean fuel switching for heavy refineries, chemical processors, and regional logistics fleets across Humberside.',
-    partner_orgs: ['Equinor', 'Centrica', 'Humber Industrial Cluster Plan'],
-    media_url:
-      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+      'CEO Dan McGrail visited Orkney to review tidal stream development with Neil Kermode at EMEC, meet community trusts generating surplus clean power, and inspect the SSEN Transmission subsea cable project unlocking island electricity exports to the national grid.',
+    partner_orgs: [
+      'European Marine Energy Centre (EMEC)',
+      'Orkney Islands Council',
+      'SSEN Transmission',
+      'Community Energy Scotland',
+    ],
+    media_url: '/media/videos/orkney-emec-neil-kermode.mp4',
+    video_url: '/media/videos/orkney-emec-neil-kermode.mp4',
+    media_gallery: [
+      {
+        url: '/media/videos/orkney-emec-neil-kermode.mp4',
+        type: 'video',
+        title: 'Dan McGrail & Neil Kermode at EMEC, Orkney',
+      },
+      {
+        url: '/media/videos/orkney-ssen-interconnector.mp4',
+        type: 'video',
+        title: 'SSEN Transmission Orkney Subsea Interconnector',
+      },
+      {
+        url: '/media/videos/orkney-dan-beach-ptc.mp4',
+        type: 'video',
+        title: 'Dan McGrail on Island Energy Transition',
+      },
+      {
+        url: '/media/videos/orkney-stakeholder-contributions.mp4',
+        type: 'video',
+        title: 'Orkney Community Leaders & Energy Stakeholders',
+      },
+    ],
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-0.233, 53.744] },
+    geometry: {
+      type: 'Point',
+      coordinates: [-3.29, 58.96],
+    },
   },
   {
     id: 8,
-    slug: 'scotwind-transmission-grid',
-    name: 'ScotWind East Coast High-Voltage Interconnector',
-    category: 'Grid & Transmission',
-    technology: '2GW Eastern Green Link HVDC Subsea Link',
-    location_name: 'Peterhead to Drax / English East Coast',
-    region: 'North East Scotland',
-    lat: 57.508,
-    lng: -1.783,
-    investment_gbe: 350.0,
-    capital_mobilised: 2100.0,
-    capacity_mw: 2000.0,
+    slug: 'cromarty-firth-supply-chain',
+    name: 'Cromarty Firth Offshore Wind Hub & Green Freeport',
+    category: 'Supply Chain & Manufacturing',
+    technology: 'Port of Nigg, Kishorn Drydock & Subsea HVDC Cables',
+    location_name: 'Invergordon & Port of Nigg, Cromarty Firth',
+    region: 'Scottish Highlands',
+    lat: 57.69,
+    lng: -4.01,
+    investment_gbe: 220,
+    capital_mobilised: 850,
+    capacity_mw: 0,
     jobs_created: 1800,
-    annual_bill_savings: 22000,
-    co2_abatement_tons: 1800000,
+    annual_bill_savings: 4500,
+    co2_abatement_tons: 280000,
     status: 'in-construction',
     summary:
-      'Subsea electricity superhighway transmitting vast Scottish offshore wind generation directly to UK demand centres.',
+      'Backing major Scottish Highland industrial ports, Kishorn drydock, and Sumitomo subsea cable manufacturing to anchor domestic offshore wind fabrication.',
     details:
-      'Essential strategic transmission corridor bypassing onshore bottlenecks and securing resilient, low-cost power distribution.',
-    partner_orgs: ['SSEN Transmission', 'National Grid Electricity Transmission', 'Ofgem'],
-    media_url:
-      'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80',
+      'Great British Energy is backing the Inverness and Cromarty Firth Green Freeport, facilitating heavy-lift quayside marshalling at the Port of Nigg and high-voltage transmission cable production at Sumitomo’s state-of-the-art Highland factory.',
+    partner_orgs: [
+      'Port of Cromarty Firth',
+      'Global Energy Group (Nigg)',
+      'Sumitomo Electric Industries',
+      'Highlands and Islands Enterprise',
+    ],
+    media_url: '/media/videos/gbe-cromarty-firth-visit.mp4',
+    video_url: '/media/videos/gbe-cromarty-firth-visit.mp4',
+    media_gallery: [
+      {
+        url: '/media/videos/gbe-cromarty-firth-visit.mp4',
+        type: 'video',
+        title: 'Great British Energy Leadership Cromarty Firth Port Tour',
+      },
+    ],
     is_featured: 1,
-    geometry: { type: 'Point', coordinates: [-1.783, 57.508] },
+    geometry: {
+      type: 'Point',
+      coordinates: [-4.01, 57.69],
+    },
+  },
+  {
+    id: 9,
+    slug: 'morlais-tidal-array',
+    name: 'Morlais Tidal Demonstration Array',
+    category: 'Marine, Wave & Tidal',
+    technology: '240MW Tidal Stream Turbine Array (Menter Môn)',
+    location_name: 'Holy Island, Anglesey',
+    region: 'North Wales',
+    lat: 53.3,
+    lng: -4.63,
+    investment_gbe: 110,
+    capital_mobilised: 380,
+    capacity_mw: 240,
+    jobs_created: 520,
+    annual_bill_savings: 2800,
+    co2_abatement_tons: 130000,
+    status: 'in-construction',
+    summary:
+      'Community-driven tidal stream development off Anglesey providing grid connection and infrastructure for multiple commercial tidal turbine developers.',
+    details:
+      'GB Energy Chair Juergen Maier met with the Menter Môn Morlais team on Holy Island to inspect the onshore substation and subsea tidal seabed array that will generate clean, predictable power for over 180,000 homes.',
+    partner_orgs: [
+      'Menter Môn Morlais Ltd',
+      'Isle of Anglesey County Council',
+      'Welsh Government',
+      'Marine Energy Wales',
+    ],
+    media_url: '/media/images/morlais-tidal-juergen-maier.jpg',
+    media_gallery: [
+      {
+        url: '/media/images/morlais-tidal-juergen-maier.jpg',
+        type: 'image',
+        title: 'Juergen Maier with Morlais Tidal Energy Team, Holy Island',
+      },
+      {
+        url: '/media/images/marine-energy-council-taskforce.png',
+        type: 'image',
+        title: 'Marine Energy Taskforce Meeting, Edinburgh',
+      },
+    ],
+    is_featured: 1,
+    geometry: {
+      type: 'Point',
+      coordinates: [-4.63, 53.3],
+    },
+  },
+  {
+    id: 10,
+    slug: 'aberdeenshire-community-wind',
+    name: 'Aberdeenshire Community Eco-Wind Hubs',
+    category: 'Local Power Plan',
+    technology: 'Community-Owned Wind Turbines (Udny & Huntly Trusts)',
+    location_name: 'Tillymaud & Huntly, Aberdeenshire',
+    region: 'North East Scotland',
+    lat: 57.38,
+    lng: -2.45,
+    investment_gbe: 45,
+    capital_mobilised: 110,
+    capacity_mw: 25,
+    jobs_created: 140,
+    annual_bill_savings: 1600,
+    co2_abatement_tons: 55000,
+    status: 'operational',
+    summary:
+      'Pioneering community-owned wind power generating local clean electricity and returning 100% of net profits back into local community facilities.',
+    details:
+      'Visits by CEO Dan McGrail to the Udny Community Trust’s Tillymaud wind turbine and Chair Juergen Maier to the Huntly Development Trust highlight how GBE’s Local Power Plan scales local ownership of energy generation.',
+    partner_orgs: [
+      'Udny Community Trust',
+      'Huntly Development Trust',
+      'Aberdeenshire Council',
+      'Community Energy Scotland',
+    ],
+    media_url: '/media/videos/aberdeen-udny-community-wind.mp4',
+    video_url: '/media/videos/aberdeen-udny-community-wind.mp4',
+    media_gallery: [
+      {
+        url: '/media/videos/aberdeen-udny-community-wind.mp4',
+        type: 'video',
+        title: 'Dan McGrail at Udny Community Trust Wind Turbine',
+      },
+      {
+        url: '/media/videos/huntly-community-wind-juergen.mp4',
+        type: 'video',
+        title: 'Juergen Maier at Huntly Community Trust Eco-Wind',
+      },
+    ],
+    is_featured: 1,
+    geometry: {
+      type: 'Point',
+      coordinates: [-2.45, 57.38],
+    },
+  },
+  {
+    id: 11,
+    slug: 'verlume-flowic-aberdeen',
+    name: 'Aberdeen Clean Tech & Subsea Innovation',
+    category: 'Battery Storage & Offshore Wind Tech',
+    technology: 'Subsea Halo Battery Systems & Dynamic Cable Testing',
+    location_name: 'Dyce & Altens, Aberdeen',
+    region: 'North East Scotland',
+    lat: 57.2,
+    lng: -2.18,
+    investment_gbe: 75,
+    capital_mobilised: 210,
+    capacity_mw: 35,
+    jobs_created: 380,
+    annual_bill_savings: 1900,
+    co2_abatement_tons: 42000,
+    status: 'operational',
+    summary:
+      'Supporting cutting-edge Aberdeen engineering innovators: Verlume underwater battery storage and the National Floating Wind Innovation Centre (FLOWIC).',
+    details:
+      'Dan McGrail inspected Verlume’s Halo subsea battery storage technology while Juergen Maier toured FLOWIC at Altens, validating dynamic mooring systems and subsea electrical architectures that unlock reliable deepwater wind farms.',
+    partner_orgs: [
+      'Verlume Ltd',
+      'ORE Catapult (FLOWIC)',
+      'Energy Transition Zone (ETZ Ltd)',
+      'Scottish Enterprise',
+    ],
+    media_url: '/media/videos/verlume-subsea-battery.mp4',
+    video_url: '/media/videos/verlume-subsea-battery.mp4',
+    media_gallery: [
+      {
+        url: '/media/videos/verlume-subsea-battery.mp4',
+        type: 'video',
+        title: 'Dan McGrail at Verlume Subsea Battery Testing Facility',
+      },
+      {
+        url: '/media/images/flowic-national-floating-wind.jpg',
+        type: 'image',
+        title: 'Juergen Maier at National Floating Wind Innovation Centre (FLOWIC)',
+      },
+      {
+        url: '/media/videos/nescol-skills-transition-juergen.mp4',
+        type: 'video',
+        title: 'Juergen Maier at NESCol Energy Transition Skills Hub',
+      },
+    ],
+    is_featured: 1,
+    geometry: {
+      type: 'Point',
+      coordinates: [-2.18, 57.2],
+    },
   },
 ];
 
@@ -359,7 +683,7 @@ export const FALLBACK_GBE_TARGETS: GbeTarget[] = [
 
 export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [
   {
-    id: 1,
+    id: 17,
     slug: 'floating-offshore-wind',
     title: 'Floating Offshore Wind (FLOW)',
     subtitle: 'Unlocking deep-water clean energy across Scottish and Celtic seas',
@@ -373,11 +697,11 @@ export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [
       'Heavy-lift port assembly',
     ],
     target_impact: '5GW+ pipeline by 2030, reducing levelised energy cost by 45%.',
-    image_url:
-      'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
+    image_url: '/media/images/stiesdal-tetra-sub-pentland.jpg',
+    created_at: '2026-08-31 23:16:17',
   },
   {
-    id: 2,
+    id: 18,
     slug: 'green-hydrogen',
     title: 'Green Hydrogen & Industrial Fuel Switching',
     subtitle: 'Decarbonising heavy industry, freight transport, and long-duration storage',
@@ -391,11 +715,11 @@ export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [
       'Fuel-Switching Burners',
     ],
     target_impact: '500MW+ manufacturing capacity and 340,000 tonnes annual CO2 abatement.',
-    image_url:
-      'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+    image_url: '/media/images/flowic-national-floating-wind.jpg',
+    created_at: '2026-08-31 23:16:17',
   },
   {
-    id: 3,
+    id: 19,
     slug: 'public-estate-solar',
     title: 'Solar on Schools, Hospitals & Community Hubs',
     subtitle: 'Direct taxpayer bill savings and local clean power resilience',
@@ -410,11 +734,11 @@ export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [
     ],
     target_impact:
       '1,000+ public buildings by 2028 with £35M+ annual bill savings for public services.',
-    image_url:
-      'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80',
+    image_url: '/media/images/solar-schools-benchill-primary.jpg',
+    created_at: '2026-08-31 23:16:17',
   },
   {
-    id: 4,
+    id: 20,
     slug: 'aberdeen-energy-transition',
     title: 'Aberdeen & Regional Energy Transition Hub',
     subtitle: 'Leveraging world-class subsea engineering skills for clean energy leadership',
@@ -428,8 +752,8 @@ export const FALLBACK_GBE_VERTICALS: GbeVertical[] = [
       'Skills transition passports',
     ],
     target_impact: '100,000 high-quality British jobs supported across regional supply chains.',
-    image_url:
-      'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
+    image_url: '/media/images/gbe-hq-marischal-square.jpg',
+    created_at: '2026-08-31 23:16:17',
   },
 ];
 
@@ -449,7 +773,7 @@ export const FALLBACK_GBE_PARTNERSHIPS: GbePartnership[] = [
     type: 'academic',
     role: 'Digital Innovation & Energy Transition Academic Partner',
     description:
-      'Leading digital interactive showcases, data analysis, skills mapping, and technical innovation at GBE Aberdeen HQ.',
+      'Leading digital interactive showcases, data analysis, and technical innovation at GBE Aberdeen HQ.',
     logo_url: 'https://upload.wikimedia.org/wikipedia/en/3/3d/Robert_Gordon_University_logo.svg',
   },
   {
@@ -482,4 +806,84 @@ export const FALLBACK_GBE_PARTNERSHIPS: GbePartnership[] = [
     logo_url:
       'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
   },
+  {
+    id: 6,
+    name: 'Scottish National Investment Bank (SNIB)',
+    type: 'investment',
+    role: 'Regional Co-investment & Development Bank Partner',
+    description:
+      'Deploying patient public capital alongside GBE and the National Wealth Fund into commercial-scale clean energy projects, including the Pentland Floating Offshore Wind Farm.',
+    logo_url:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
+  },
+  {
+    id: 7,
+    name: 'National Energy System Operator (NESO)',
+    type: 'system',
+    role: 'Strategic Grid & Clean Power 2030 System Planner',
+    description:
+      'The publicly owned independent system planner mapping the Strategic Spatial Energy Plan (SSEP) and accelerating grid connections to achieve Clean Power by 2030.',
+    logo_url:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
+  },
 ];
+
+/**
+ * Helper to resolve media thumbnails.
+ * If mediaUrl is an MP4/WebM video, returns its pre-generated thumbnail image.
+ */
+export function getVideoThumbnail(mediaUrl?: string): string {
+  if (!mediaUrl) return '';
+  if (mediaUrl.includes('unsplash.com')) {
+    return `${base}/media/images/gbe-hq-marischal-square.jpg`;
+  }
+  if (!mediaUrl.endsWith('.mp4') && !mediaUrl.endsWith('.webm')) {
+    if (mediaUrl.startsWith('/') && !mediaUrl.startsWith(`${base}/`)) {
+      return `${base}${mediaUrl}`;
+    }
+    return mediaUrl;
+  }
+  const filename =
+    mediaUrl
+      .split('/')
+      .pop()
+      ?.replace(/\.(mp4|webm)$/, '') || '';
+  return `${base}/media/thumbnails/${filename}.jpg`;
+}
+
+/**
+ * Resolves video URLs based on deployment environment:
+ * - On localhost / local network (e.g. Android 43" touchscreen display): serves the original master video.
+ * - On a hosted website: automatically serves the web-compressed version from /media/videos/web/.
+ */
+export function resolveVideoUrl(mediaUrl?: string): string {
+  if (!mediaUrl) return '';
+  if (
+    mediaUrl.startsWith('http://') ||
+    mediaUrl.startsWith('https://') ||
+    mediaUrl.startsWith('data:') ||
+    mediaUrl.startsWith('blob:')
+  ) {
+    return mediaUrl;
+  }
+
+  const clean = mediaUrl.startsWith('/') ? mediaUrl : `/${mediaUrl}`;
+
+  if (browser && typeof window !== 'undefined') {
+    const hostname = window.location.hostname;
+    const isLocal =
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      hostname === '' ||
+      hostname.endsWith('.local') ||
+      hostname.startsWith('192.168.') ||
+      hostname.startsWith('10.') ||
+      hostname.startsWith('172.');
+
+    if (!isLocal && clean.startsWith('/media/videos/') && !clean.startsWith('/media/videos/web/')) {
+      return `${base}${clean.replace('/media/videos/', '/media/videos/web/')}`;
+    }
+  }
+
+  return `${base}${clean}`;
+}

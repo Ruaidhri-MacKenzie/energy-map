@@ -4,4 +4,7 @@ dist/
 .svelte-kit/
 package-lock.json
 client/static/data/
+client/static/media/
 client/build/
+gbe-data/
+scratch/

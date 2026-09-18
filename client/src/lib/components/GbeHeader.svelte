@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import { gbeStore, type DisplayTab } from '$lib/stores/gbe.svelte';
 
   interface Props {
@@ -11,7 +12,7 @@
     { id: 'map', label: 'Map Explorer', icon: '🗺️' },
     { id: 'projects', label: 'GBE Projects', icon: '⚡' },
     { id: 'impact', label: 'Economic Impact', icon: '📈' },
-    { id: 'solar', label: 'Live Solar Feed', icon: '☀️' },
+    { id: 'solar', label: 'Solar Programme', icon: '☀️' },
     { id: 'verticals', label: 'Clean Technologies', icon: '🌊' },
     { id: 'about', label: 'About GBE HQ', icon: '🏛️' },
   ];
@@ -25,29 +26,14 @@
       onclick={() => gbeStore.setTab('about')}
       aria-label="About GBE Aberdeen HQ"
     >
-      <div class="logo-mark">
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle cx="12" cy="12" r="10" stroke="#00d26a" stroke-width="2.5" />
-          <path d="M12 2L15 9H9L12 2Z" fill="#00d26a" />
-          <path d="M22 12L15 15V9L22 12Z" fill="#38bdf8" />
-          <path d="M12 22L9 15H15L12 22Z" fill="#00d26a" />
-          <path d="M2 12L9 9V15L2 12Z" fill="#38bdf8" />
-          <circle cx="12" cy="12" r="3.5" fill="#ffffff" />
-        </svg>
+      <div class="logo-pill">
+        <img
+          src="{base}/brand/gbe-logo-colour.png"
+          alt="Great British Energy"
+          class="official-gbe-logo"
+        />
       </div>
-      <div class="brand-text">
-        <div class="brand-title">GREAT BRITISH <span>ENERGY</span></div>
-        <div class="brand-subtitle">
-          <span class="hq-badge">HQ ABERDEEN</span>
-          <span class="sub-text">National Clean Energy Showcase</span>
-        </div>
-      </div>
+      <span class="hq-badge">HQ ABERDEEN</span>
     </button>
   </div>
 
@@ -58,6 +44,8 @@
         class="tab-btn"
         class:active={gbeStore.activeTab === tab.id}
         onclick={() => gbeStore.setTab(tab.id)}
+        title={tab.label}
+        aria-label={tab.label}
       >
         <span class="tab-icon">{tab.icon}</span>
         <span class="tab-label">{tab.label}</span>
@@ -74,158 +62,191 @@
       </button>
     {/if}
 
-    <div class="kiosk-controls">
-      <button
-        class="icon-btn"
-        class:active={gbeStore.isFullscreen}
-        onclick={() => gbeStore.toggleFullscreen()}
-        title={gbeStore.isFullscreen
-          ? 'Exit Fullscreen Kiosk Mode'
-          : 'Toggle Fullscreen Kiosk Mode'}
-        aria-label={gbeStore.isFullscreen ? 'Exit fullscreen' : 'Toggle fullscreen'}
-      >
-        {#if gbeStore.isFullscreen}
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path
-              d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"
-            />
-          </svg>
-        {:else}
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path
-              d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
-            />
-          </svg>
-        {/if}
-      </button>
-    </div>
+    <button
+      class="fullscreen-btn"
+      class:active={gbeStore.isFullscreen}
+      onclick={() => gbeStore.toggleFullscreen()}
+      title={gbeStore.isFullscreen
+        ? 'Exit Fullscreen Kiosk Mode (F11)'
+        : 'Enter Fullscreen Kiosk Mode (F11)'}
+      aria-label={gbeStore.isFullscreen ? 'Exit fullscreen' : 'Toggle fullscreen'}
+    >
+      {#if gbeStore.isFullscreen}
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"
+          />
+        </svg>
+      {:else}
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
+          />
+        </svg>
+      {/if}
+    </button>
   </div>
 </header>
 
 <style>
   .gbe-header {
-    height: 68px;
-    background: linear-gradient(90deg, #091322 0%, #0d1e38 50%, #091322 100%);
-    border-bottom: 1px solid rgba(0, 210, 106, 0.25);
+    height: 74px;
+    background: linear-gradient(90deg, #001738 0%, #002e6c 50%, #001738 100%);
+    border-bottom: 1px solid rgba(80, 176, 191, 0.3);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
     padding: 0 20px;
     color: #ffffff;
     z-index: 1000;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
     user-select: none;
     flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .gbe-header.touch-scale {
-    height: 76px;
+    height: 84px;
+    padding: 0 24px;
+    gap: 20px;
   }
 
   .header-left {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
   }
 
   .brand-group {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     cursor: pointer;
-    padding: 6px 10px;
+    padding: 4px 8px;
     border-radius: 8px;
     transition: background 0.2s ease;
   }
 
-  .brand-group:hover {
-    background: rgba(255, 255, 255, 0.05);
+  .touch-scale .brand-group {
+    gap: 12px;
+    padding: 6px 10px;
   }
 
-  .logo-mark {
+  .brand-group:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .logo-pill {
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 0 8px rgba(0, 210, 106, 0.5));
+    background: #ffffff;
+    padding: 5px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    flex-shrink: 0;
   }
 
-  .brand-title {
-    font-size: 1.05rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #ffffff;
-    line-height: 1.1;
+  .touch-scale .logo-pill {
+    padding: 6px 14px;
   }
 
-  .brand-title span {
-    color: #00d26a;
+  .official-gbe-logo {
+    height: 32px;
+    width: auto;
+    display: block;
+    object-fit: contain;
   }
 
-  .brand-subtitle {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 2px;
+  .touch-scale .official-gbe-logo {
+    height: 36px;
   }
 
   .hq-badge {
-    background: linear-gradient(135deg, #00d26a 0%, #059669 100%);
-    color: #061912;
-    font-size: 0.65rem;
+    background: #4ca45d;
+    color: #ffffff;
+    font-size: 0.72rem;
     font-weight: 800;
-    padding: 1px 6px;
+    padding: 4px 8px;
     border-radius: 4px;
     letter-spacing: 0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
-  .sub-text {
-    font-size: 0.72rem;
-    color: #94a3b8;
-    font-weight: 500;
+  .touch-scale .hq-badge {
+    font-size: 0.78rem;
+    padding: 5px 10px;
   }
 
   .nav-tabs {
     display: flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(15, 23, 42, 0.6);
-    padding: 4px;
-    border-radius: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 4px;
+    background: rgba(0, 20, 50, 0.7);
+    padding: 3px 4px;
+    border-radius: 26px;
+    border: 1px solid rgba(80, 176, 191, 0.25);
+    flex: 1 1 auto;
+    max-width: 940px;
+    min-width: 0;
+  }
+
+  .touch-scale .nav-tabs {
+    padding: 4px 6px;
+    gap: 5px;
+    border-radius: 28px;
+    max-width: 1040px;
   }
 
   .tab-btn {
-    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 5px;
     background: transparent;
     border: none;
-    color: #94a3b8;
-    font-size: 0.88rem;
+    color: #cbd5e1;
+    font-size: 0.72rem;
     font-weight: 600;
-    padding: 8px 16px;
-    border-radius: 20px;
+    padding: 5px 4px;
+    height: 32px;
+    border-radius: 16px;
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     white-space: nowrap;
+    text-align: center;
+    letter-spacing: 0.1px;
   }
 
   .touch-scale .tab-btn {
-    padding: 10px 18px;
-    font-size: 0.95rem;
+    padding: 6px 6px;
+    height: 36px;
+    font-size: 0.76rem;
+    border-radius: 18px;
+    gap: 5px;
   }
 
   .tab-btn:hover {
@@ -234,108 +255,151 @@
   }
 
   .tab-btn.active {
-    background: linear-gradient(135deg, #00d26a 0%, #0284c7 100%);
+    background: #4ca45d;
     color: #ffffff;
-    box-shadow: 0 2px 10px rgba(0, 210, 106, 0.35);
+    font-weight: 700;
+    box-shadow: 0 2px 10px rgba(76, 164, 93, 0.4);
   }
 
   .tab-icon {
-    font-size: 1rem;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .touch-scale .tab-icon {
+    font-size: 0.94rem;
+  }
+
+  .tab-label {
+    display: inline;
+    white-space: nowrap;
   }
 
   .header-right {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .touch-scale .header-right {
+    gap: 12px;
   }
 
   .aberdeen-fly-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(0, 210, 106, 0.12);
-    border: 1px solid rgba(0, 210, 106, 0.4);
-    color: #34d399;
-    font-size: 0.82rem;
+    background: rgba(76, 164, 93, 0.15);
+    border: 1.5px solid rgba(76, 164, 93, 0.5);
+    color: #4ca45d;
+    font-size: 0.84rem;
     font-weight: 700;
-    padding: 7px 14px;
+    padding: 0 16px;
+    height: 40px;
     border-radius: 20px;
     cursor: pointer;
     transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .touch-scale .aberdeen-fly-btn {
+    height: 44px;
+    padding: 0 16px;
+    font-size: 0.9rem;
+    border-radius: 22px;
   }
 
   .aberdeen-fly-btn:hover {
-    background: rgba(0, 210, 106, 0.25);
+    background: rgba(76, 164, 93, 0.25);
     color: #ffffff;
-    border-color: #00d26a;
-    box-shadow: 0 0 12px rgba(0, 210, 106, 0.4);
+    border-color: #4ca45d;
+    box-shadow: 0 0 12px rgba(76, 164, 93, 0.4);
   }
 
   .pulse-dot {
     width: 8px;
     height: 8px;
-    background: #00d26a;
+    background: #4ca45d;
     border-radius: 50%;
-    box-shadow: 0 0 8px rgba(0, 210, 106, 0.9);
+    box-shadow: 0 0 8px rgba(76, 164, 93, 0.9);
     flex-shrink: 0;
   }
 
-  .kiosk-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .touch-scale .pulse-dot {
+    width: 9px;
+    height: 9px;
   }
 
-  .icon-btn {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #cbd5e1;
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    display: flex;
+  .fullscreen-btn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #cbd5e1;
+    border-radius: 10px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   }
 
-  .touch-scale .icon-btn {
+  .touch-scale .fullscreen-btn {
     width: 44px;
     height: 44px;
+    border-radius: 12px;
   }
 
-  .icon-btn:hover {
-    background: rgba(255, 255, 255, 0.15);
+  .fullscreen-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(80, 176, 191, 0.5);
     color: #ffffff;
+    box-shadow: 0 0 10px rgba(80, 176, 191, 0.3);
   }
 
-  .icon-btn.active {
-    background: rgba(0, 210, 106, 0.2);
-    border-color: #00d26a;
-    color: #00d26a;
-    box-shadow: 0 0 10px rgba(0, 210, 106, 0.3);
+  .fullscreen-btn.active {
+    background: rgba(76, 164, 93, 0.25);
+    border-color: #4ca45d;
+    color: #4ca45d;
+    box-shadow: 0 0 10px rgba(76, 164, 93, 0.3);
   }
 
-  @media (max-width: 1100px) {
-    .brand-subtitle .sub-text {
-      display: none;
-    }
-    .tab-label {
-      display: none;
-    }
-    .tab-btn {
-      padding: 8px 12px;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .gbe-header {
-      padding: 0 12px;
-      height: 60px;
-    }
+  @media (max-width: 800px) {
     .aberdeen-fly-btn .btn-text {
       display: none;
+    }
+    .aberdeen-fly-btn {
+      padding: 0;
+      width: 40px;
+      justify-content: center;
+    }
+    .touch-scale .aberdeen-fly-btn {
+      width: 44px;
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gbe-header {
+      padding: 0 10px;
+      height: 64px;
+      gap: 8px;
+    }
+    .gbe-header.touch-scale {
+      height: 70px;
+      padding: 0 12px;
+      gap: 10px;
+    }
+    .tab-btn {
+      padding: 6px 10px;
+      font-size: 0.82rem;
     }
   }
 </style>

@@ -709,8 +709,7 @@ export async function seedRealGIS() {
           'ETZ Ltd',
           'Scottish Enterprise',
         ]),
-        media_url:
-          'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
+        media_url: '/media/images/gbe-hq-marischal-square.jpg',
         is_featured: 1,
       },
       {
@@ -738,8 +737,7 @@ export async function seedRealGIS() {
           'Crown Estate Scotland',
           'Copenhagen Offshore Partners',
         ]),
-        media_url:
-          'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
+        media_url: '/media/images/stiesdal-tetra-sub-pentland.jpg',
         is_featured: 1,
       },
       {
@@ -767,8 +765,7 @@ export async function seedRealGIS() {
           'National Wealth Fund',
           'University of Sheffield AMRC',
         ]),
-        media_url:
-          'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+        media_url: '/media/videos/itm-power-dan-sheffield.mp4',
         is_featured: 1,
       },
       {
@@ -796,8 +793,7 @@ export async function seedRealGIS() {
           'NHS Decarbonisation Fund',
           'Barclays Sustainable Impact',
         ]),
-        media_url:
-          'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80',
+        media_url: '/media/videos/naked-energy-rob-gilbert.mp4',
         is_featured: 1,
       },
       {
@@ -825,8 +821,7 @@ export async function seedRealGIS() {
           'Department for Education',
           'Local Authorities',
         ]),
-        media_url:
-          'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80',
+        media_url: '/media/images/solar-schools-benchill-primary.jpg',
         is_featured: 1,
       },
       {
@@ -854,8 +849,7 @@ export async function seedRealGIS() {
           'Welsh Government',
           'Associated British Ports',
         ]),
-        media_url:
-          'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80',
+        media_url: '/media/images/port-talbot-celtic-sea-flow.jpg',
         is_featured: 1,
       },
       {
@@ -879,8 +873,7 @@ export async function seedRealGIS() {
         details:
           'Providing clean fuel switching for heavy refineries, chemical processors, and regional logistics fleets across Humberside.',
         partner_orgs: JSON.stringify(['Equinor', 'Centrica', 'Humber Industrial Cluster Plan']),
-        media_url:
-          'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+        media_url: '/media/videos/gbe-cromarty-firth-visit.mp4',
         is_featured: 1,
       },
       {
@@ -908,8 +901,7 @@ export async function seedRealGIS() {
           'National Grid Electricity Transmission',
           'Ofgem',
         ]),
-        media_url:
-          'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80',
+        media_url: '/media/images/morlais-tidal-juergen-maier.jpg',
         is_featured: 1,
       },
     ];
@@ -1217,8 +1209,7 @@ export async function seedRealGIS() {
           'Heavy-lift port assembly',
         ]),
         target_impact: '5GW+ pipeline by 2030, reducing levelised energy cost by 45%.',
-        image_url:
-          'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
+        image_url: '/media/images/stiesdal-tetra-sub-pentland.jpg',
       },
       {
         slug: 'green-hydrogen',
@@ -1234,8 +1225,7 @@ export async function seedRealGIS() {
           'Fuel-Switching Burners',
         ]),
         target_impact: '500MW+ manufacturing capacity and 340,000 tonnes annual CO2 abatement.',
-        image_url:
-          'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+        image_url: '/media/images/flowic-national-floating-wind.jpg',
       },
       {
         slug: 'public-estate-solar',
@@ -1252,8 +1242,7 @@ export async function seedRealGIS() {
         ]),
         target_impact:
           '1,000+ public buildings by 2028 with £35M+ annual bill savings for public services.',
-        image_url:
-          'https://images.unsplash.com/photo-1508873696983-2df5293cb32b?auto=format&fit=crop&w=1200&q=80',
+        image_url: '/media/images/solar-schools-christ-the-king.jpg',
       },
       {
         slug: 'aberdeen-energy-transition',
@@ -1269,8 +1258,7 @@ export async function seedRealGIS() {
           'Skills transition passports',
         ]),
         target_impact: '100,000 high-quality British jobs supported across regional supply chains.',
-        image_url:
-          'https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=80',
+        image_url: '/media/images/gbe-hq-marischal-square.jpg',
       },
     ];
 
@@ -1307,7 +1295,7 @@ export async function seedRealGIS() {
         type: 'academic',
         role: 'Digital Innovation & Energy Transition Academic Partner',
         description:
-          'Leading digital interactive showcases, data analysis, skills mapping, and technical innovation at GBE Aberdeen HQ.',
+          'Leading digital interactive showcases, data analysis, and technical innovation at GBE Aberdeen HQ.',
         logo_url:
           'https://upload.wikimedia.org/wikipedia/en/3/3d/Robert_Gordon_University_logo.svg',
       },
@@ -1335,6 +1323,24 @@ export async function seedRealGIS() {
         role: 'Regional Economic & Port Infrastructure Partner',
         description:
           'Upgrading Scottish deepwater ports, supply chain factories, and regional workforce retraining hubs.',
+        logo_url:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
+      },
+      {
+        name: 'Scottish National Investment Bank (SNIB)',
+        type: 'investment',
+        role: 'Regional Co-investment & Development Bank Partner',
+        description:
+          'Deploying patient public capital alongside GBE and the National Wealth Fund into commercial-scale clean energy projects, including the Pentland Floating Offshore Wind Farm.',
+        logo_url:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
+      },
+      {
+        name: 'National Energy System Operator (NESO)',
+        type: 'system',
+        role: 'Strategic Grid & Clean Power 2030 System Planner',
+        description:
+          'The publicly owned independent system planner mapping the Strategic Spatial Energy Plan (SSEP) and accelerating grid connections to achieve Clean Power by 2030.',
         logo_url:
           'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Crown_Copyright_crest.svg/240px-Crown_Copyright_crest.svg.png',
       },

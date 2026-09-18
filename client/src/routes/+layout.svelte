@@ -22,7 +22,7 @@
   .app-shell {
     display: flex;
     height: 100dvh;
-    width: 100vw;
+    width: 100%;
     overflow: hidden;
     position: relative;
   }

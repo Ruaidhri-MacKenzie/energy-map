@@ -1,13 +1,30 @@
 :root {
   --sidebar-width: 340px;
-  --color-primary: #00d26a;
-  --color-primary-dark: #059669;
-  --color-accent-blue: #38bdf8;
-  --color-surface: #091322;
-  --color-surface-card: #0f1b30;
-  --color-surface-dim: #13233f;
-  --color-border: rgba(255, 255, 255, 0.12);
-  --color-border-glow: rgba(0, 210, 106, 0.4);
+
+  /* Official GBE Brand Palette (Brand Guidelines 2025) */
+  --gbe-british-blue: #003479;
+  --gbe-scotland-blue: #275cb1;
+  --gbe-sky-blue: #50b0bf;
+  --gbe-verdure: #4ca45d;
+  --gbe-neon-green: #04fc52;
+  --gbe-cyan: #33ddec;
+  --gbe-solar: #f9c643;
+  --gbe-orange: #ff6d1b;
+  --gbe-light-grey: #e5e6e7;
+  --gbe-dark-grey: #414142;
+
+  /* UI Tokens fully aligned with official GBE brand palette */
+  --color-primary: #4ca45d;
+  --color-primary-dark: #3a8549;
+  --color-primary-light: #5ebc6f;
+  --color-accent-blue: #50b0bf;
+  --color-accent-cyan: #33ddec;
+  --color-accent-scotland: #275cb1;
+  --color-surface: #041026;
+  --color-surface-card: #081d3d;
+  --color-surface-dim: #0d274f;
+  --color-border: rgba(80, 176, 191, 0.25);
+  --color-border-glow: rgba(76, 164, 93, 0.45);
   --color-text: #f8fafc;
   --color-text-muted: #94a3b8;
   --radius-sm: 6px;
@@ -33,14 +50,29 @@ body {
   height: 100%;
   width: 100%;
   font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+    'Nunito Sans',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Roboto',
+    sans-serif;
   color: var(--color-text);
-  background: #091322;
+  background: #041026;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
   touch-action: manipulation;
   user-select: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Helvetica Neue', Arial, 'Nunito Sans', sans-serif;
+  font-weight: 700;
 }
 
 button {
@@ -59,7 +91,7 @@ button {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(9, 19, 34, 0.6);
+  background: rgba(4, 16, 38, 0.6);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -68,7 +100,7 @@ button {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 210, 106, 0.5);
+  background: rgba(76, 164, 93, 0.6);
 }
 
 /* Leaflet Custom Glowing GBE Markers */
@@ -77,12 +109,7 @@ button {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.gbe-custom-pin:hover {
-  transform: scale(1.3);
-  z-index: 1000 !important;
+  /* Do NOT add CSS transform or transition: transform here as it interferes with Leaflet's marker coordinates */
 }
 
 .gbe-pin-beacon {
@@ -92,10 +119,15 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center center;
 }
 
-.gbe-pin-beacon:hover {
+.gbe-custom-pin:hover .gbe-pin-beacon {
+  transform: scale(1.25);
+}
+
+.gbe-custom-pin.selected .gbe-pin-beacon {
   transform: scale(1.15);
 }
 
@@ -107,37 +139,39 @@ button {
 .gbe-pin-core {
   width: 16px;
   height: 16px;
-  background: #00d26a;
+  background: #04fc52;
   border: 2px solid #ffffff;
   border-radius: 50%;
   box-shadow:
-    0 0 6px rgba(0, 210, 106, 0.6),
-    0 1px 3px rgba(0, 0, 0, 0.4);
+    0 0 10px rgba(4, 252, 82, 0.9),
+    0 0 18px rgba(4, 252, 82, 0.4),
+    0 1px 4px rgba(0, 0, 0, 0.5);
   z-index: 2;
 }
 
 .gbe-pin-beacon.hq .gbe-pin-core {
-  width: 24px;
-  height: 24px;
-  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #f9c643 0%, #ff6d1b 100%);
   border-color: #ffffff;
   box-shadow:
-    0 0 8px rgba(251, 191, 36, 0.7),
-    0 2px 4px rgba(0, 0, 0, 0.5);
+    0 0 14px rgba(249, 198, 67, 0.9),
+    0 0 24px rgba(255, 109, 27, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .gbe-pin-pulse {
   position: absolute;
-  inset: -3px;
+  inset: -6px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 210, 106, 0.35) 0%, rgba(0, 210, 106, 0) 70%);
+  background: radial-gradient(circle, rgba(4, 252, 82, 0.45) 0%, rgba(4, 252, 82, 0) 70%);
   pointer-events: none;
   z-index: 1;
 }
 
 .gbe-pin-beacon.hq .gbe-pin-pulse {
-  inset: -4px;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.4) 0%, rgba(251, 191, 36, 0) 70%);
+  inset: -8px;
+  background: radial-gradient(circle, rgba(249, 198, 67, 0.5) 0%, rgba(255, 109, 27, 0) 70%);
 }
 
 @media (prefers-reduced-motion: reduce) {

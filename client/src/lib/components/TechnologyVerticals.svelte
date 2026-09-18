@@ -1,4 +1,4 @@
-﻿<script lang="ts">
+<script lang="ts">
   import { gbeStore } from '$lib/stores/gbe.svelte';
   import type { GbeVertical } from '$lib/utils/gbeData';
 
@@ -92,16 +92,16 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: #091322;
+    background: #041026;
     color: #ffffff;
     overflow-y: auto;
     padding: 28px 40px;
   }
 
   .badge {
-    background: rgba(0, 210, 106, 0.15);
-    border: 1px solid #00d26a;
-    color: #34d399;
+    background: rgba(76, 164, 93, 0.15);
+    border: 1px solid #4ca45d;
+    color: #4ca45d;
     font-size: 0.78rem;
     font-weight: 800;
     padding: 4px 12px;
@@ -142,8 +142,8 @@
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    background: rgba(15, 27, 48, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #081d3d;
+    border: 1px solid rgba(80, 176, 191, 0.2);
     padding: 16px;
     border-radius: 14px;
     cursor: pointer;
@@ -157,13 +157,13 @@
 
   .vert-tab-btn:hover {
     background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(0, 210, 106, 0.3);
+    border-color: rgba(80, 176, 191, 0.4);
   }
 
   .vert-tab-btn.active {
-    background: rgba(0, 210, 106, 0.15);
-    border-color: #00d26a;
-    box-shadow: 0 0 16px rgba(0, 210, 106, 0.2);
+    background: rgba(76, 164, 93, 0.15);
+    border-color: #4ca45d;
+    box-shadow: 0 0 16px rgba(76, 164, 93, 0.25);
   }
 
   .btn-icon {
@@ -185,7 +185,7 @@
   }
 
   .vert-tab-btn.active .btn-title {
-    color: #34d399;
+    color: #4ca45d;
   }
 
   .btn-sub {
@@ -196,8 +196,8 @@
   }
 
   .vert-content-card {
-    background: rgba(15, 27, 48, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #081d3d;
+    border: 1px solid rgba(80, 176, 191, 0.25);
     border-radius: 18px;
     overflow: hidden;
     display: flex;
@@ -218,7 +218,7 @@
   .image-gradient {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(9, 19, 34, 0.1) 0%, rgba(9, 19, 34, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(4, 16, 38, 0.1) 0%, rgba(4, 16, 38, 0.95) 100%);
   }
 
   .hero-overlay {
@@ -237,7 +237,7 @@
 
   .hero-subtitle {
     font-size: 0.95rem;
-    color: #38bdf8;
+    color: #50b0bf;
     margin: 0;
     font-weight: 600;
   }
@@ -285,7 +285,7 @@
   }
 
   .check-icon {
-    color: #00d26a;
+    color: #4ca45d;
     font-weight: 800;
   }
 
@@ -293,8 +293,8 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    background: linear-gradient(135deg, rgba(0, 210, 106, 0.15) 0%, rgba(2, 132, 199, 0.15) 100%);
-    border: 1px solid rgba(0, 210, 106, 0.4);
+    background: linear-gradient(135deg, rgba(0, 52, 121, 0.4) 0%, rgba(76, 164, 93, 0.15) 100%);
+    border: 1px solid rgba(80, 176, 191, 0.4);
     padding: 16px 20px;
     border-radius: 12px;
   }
@@ -311,7 +311,7 @@
   .impact-label {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #34d399;
+    color: #50b0bf;
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }

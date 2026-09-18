@@ -63,7 +63,7 @@
           height="20"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#00d26a"
+          stroke="#4ca45d"
           stroke-width="2"
         >
           <circle cx="12" cy="12" r="3" />
@@ -156,7 +156,7 @@
           height="20"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#38bdf8"
+          stroke="#50b0bf"
           stroke-width="2"
         >
           <line x1="18" y1="20" x2="18" y2="10" />
@@ -210,6 +210,51 @@
         </div>
       </div>
     </div>
+
+    <!-- Verified Delivered Schemes Impact Card -->
+    <div class="delivered-schemes-card">
+      <div class="delivered-head">
+        <span class="delivered-badge">OFFICIAL DELIVERED SCHEMES DATA</span>
+        <h3>507 Delivered Installations Saving £135.6M in Lifetime Energy Bills</h3>
+        <p class="delivered-desc">
+          Verified delivery across Great Britain funded through Great British Energy & DESNZ
+          partnerships, directly protecting frontline public services and community initiatives.
+        </p>
+      </div>
+
+      <div class="delivered-stats-grid">
+        <div class="d-stat">
+          <div class="d-val">245</div>
+          <div class="d-lbl">Schools with Solar</div>
+          <div class="d-sub">Clean power on school roofs</div>
+        </div>
+        <div class="d-stat">
+          <div class="d-val">78</div>
+          <div class="d-lbl">NHS Hospital Trusts</div>
+          <div class="d-sub">Saving vital healthcare budgets</div>
+        </div>
+        <div class="d-stat">
+          <div class="d-val">53</div>
+          <div class="d-lbl">GBE Community Fund</div>
+          <div class="d-sub">Local ownership & renewables</div>
+        </div>
+        <div class="d-stat">
+          <div class="d-val">131</div>
+          <div class="d-lbl">MRF Public Facilities</div>
+          <div class="d-sub">Council & public retrofit</div>
+        </div>
+        <div class="d-stat highlight">
+          <div class="d-val">£135.7M</div>
+          <div class="d-lbl">Total Lifetime Savings</div>
+          <div class="d-sub">Direct reduction in public bills</div>
+        </div>
+        <div class="d-stat highlight">
+          <div class="d-val">29.1 MW</div>
+          <div class="d-lbl">Delivered Capacity</div>
+          <div class="d-sub">Rooftop & community generation</div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -218,16 +263,16 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: #091322;
+    background: #041026;
     color: #ffffff;
     overflow-y: auto;
     padding: 28px 40px;
   }
 
   .badge {
-    background: rgba(0, 210, 106, 0.15);
-    border: 1px solid #00d26a;
-    color: #34d399;
+    background: rgba(76, 164, 93, 0.15);
+    border: 1px solid #4ca45d;
+    color: #4ca45d;
     font-size: 0.78rem;
     font-weight: 800;
     padding: 4px 12px;
@@ -260,8 +305,8 @@
 
   .controls-card,
   .results-card {
-    background: rgba(15, 27, 48, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #081d3d;
+    border: 1px solid rgba(80, 176, 191, 0.2);
     border-radius: 18px;
     padding: 24px 28px;
   }
@@ -296,7 +341,7 @@
   .sl-val {
     font-size: 1.05rem;
     font-weight: 800;
-    color: #00d26a;
+    color: #4ca45d;
   }
 
   .range-slider {
@@ -306,7 +351,7 @@
     background: rgba(255, 255, 255, 0.15);
     outline: none;
     cursor: pointer;
-    accent-color: #00d26a;
+    accent-color: #4ca45d;
   }
 
   .range-labels {
@@ -349,21 +394,21 @@
   .kpi-box {
     padding: 16px 20px;
     border-radius: 14px;
-    background: rgba(9, 19, 34, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(4, 16, 38, 0.8);
+    border: 1px solid rgba(80, 176, 191, 0.2);
   }
 
   .kpi-box.green {
-    border-color: rgba(0, 210, 106, 0.4);
+    border-color: rgba(76, 164, 93, 0.45);
   }
   .kpi-box.blue {
-    border-color: rgba(56, 189, 248, 0.4);
+    border-color: rgba(80, 176, 191, 0.4);
   }
   .kpi-box.gold {
-    border-color: rgba(251, 191, 36, 0.4);
+    border-color: rgba(249, 198, 67, 0.4);
   }
   .kpi-box.purple {
-    border-color: rgba(167, 139, 250, 0.4);
+    border-color: rgba(51, 221, 236, 0.4);
   }
 
   .kpi-num {
@@ -374,16 +419,16 @@
   }
 
   .green .kpi-num {
-    color: #00d26a;
+    color: #4ca45d;
   }
   .blue .kpi-num {
-    color: #38bdf8;
+    color: #50b0bf;
   }
   .gold .kpi-num {
-    color: #fbbf24;
+    color: #f9c643;
   }
   .purple .kpi-num {
-    color: #a78bfa;
+    color: #33ddec;
   }
 
   .kpi-title {
@@ -399,8 +444,8 @@
   }
 
   .regional-section {
-    background: rgba(9, 19, 34, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(4, 16, 38, 0.6);
+    border: 1px solid rgba(80, 176, 191, 0.15);
     border-radius: 14px;
     padding: 16px 20px;
   }
@@ -446,17 +491,111 @@
   }
 
   .reg-badge {
-    background: rgba(0, 210, 106, 0.15);
-    color: #34d399;
+    background: rgba(76, 164, 93, 0.15);
+    color: #4ca45d;
     font-weight: 800;
     font-size: 0.85rem;
     padding: 4px 10px;
     border-radius: 6px;
   }
 
+  .delivered-schemes-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(0, 52, 121, 0.4) 0%, rgba(4, 16, 38, 0.85) 100%);
+    border: 1px solid rgba(80, 176, 191, 0.35);
+    border-radius: 18px;
+    padding: 26px 30px;
+    margin-top: 10px;
+  }
+
+  .delivered-badge {
+    background: rgba(80, 176, 191, 0.15);
+    border: 1px solid #50b0bf;
+    color: #50b0bf;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .delivered-head h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+    color: #ffffff;
+  }
+
+  .delivered-desc {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    margin-bottom: 20px;
+    max-width: 820px;
+    line-height: 1.5;
+  }
+
+  .delivered-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+
+  .d-stat {
+    background: rgba(4, 16, 38, 0.8);
+    border: 1px solid rgba(80, 176, 191, 0.2);
+    padding: 16px 12px;
+    border-radius: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .d-stat.highlight {
+    border-color: rgba(76, 164, 93, 0.45);
+    background: rgba(76, 164, 93, 0.1);
+  }
+
+  .d-val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .d-stat.highlight .d-val {
+    color: #4ca45d;
+  }
+
+  .d-lbl {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .d-sub {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 1100px) {
+    .delivered-stats-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
   @media (max-width: 900px) {
     .impact-grid {
       grid-template-columns: 1fr;
+    }
+    .delivered-stats-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 </style>

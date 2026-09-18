@@ -10,7 +10,14 @@ const dbPath = path.join(rootDir, 'server', 'db', 'energy-map.db');
 const staticDataDir = path.join(rootDir, 'client', 'static', 'data');
 
 if (!fs.existsSync(dbPath)) {
-  console.error(`Database not found at ${dbPath}`);
+  const layersJsonPath = path.join(staticDataDir, 'layers.json');
+  if (fs.existsSync(layersJsonPath)) {
+    console.log(
+      `ℹ Database not found at ${dbPath}. Pre-exported static datasets found in client/static/data - using existing static data.`
+    );
+    process.exit(0);
+  }
+  console.error(`Database not found at ${dbPath} and no static data found in ${staticDataDir}`);
   process.exit(1);
 }
 
@@ -174,5 +181,15 @@ const statsData = {
 
 fs.writeFileSync(path.join(gbeDir, 'stats.json'), JSON.stringify(statsData, null, 2), 'utf-8');
 console.log('✓ Exported GBE stats to gbe/stats.json');
+
+// 8. Enrich with official GBE media and comms content
+try {
+  const updateScript = path.join(__dirname, 'update-gbe-data.js');
+  if (fs.existsSync(updateScript)) {
+    import('./update-gbe-data.js');
+  }
+} catch (err) {
+  console.warn('Could not run update-gbe-data.js:', err.message);
+}
 
 console.log('\nData export completed successfully!');

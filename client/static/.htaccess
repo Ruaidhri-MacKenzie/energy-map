@@ -1,0 +1,26 @@
+# Enable proper MIME types for video streaming
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+  AddType video/webm .webm
+  AddType video/ogg .ogv
+</IfModule>
+
+# Ensure byte-range requests are honored for smooth seeking & buffering
+<IfModule mod_headers.c>
+  Header set Accept-Ranges bytes
+</IfModule>
+
+# Disable GZIP/Brotli on video/image files (compressing already-compressed video breaks byte-range streaming)
+<IfModule mod_deflate.c>
+  SetEnvIfNoCase Request_URI \.(?:mp4|webm|ogv|jpg|jpeg|png|gif|webp|svgz)$ no-gzip dont-vary
+</IfModule>
+
+# SPA fallback rewrite to index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

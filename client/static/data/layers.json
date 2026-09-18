@@ -161,5 +161,50 @@
     },
     "visible": false,
     "created_at": "2026-08-31 23:16:17"
+  },
+  {
+    "id": 12,
+    "name": "GBE Delivered Schemes - Schools",
+    "description": "245 rooftop solar PV installations across primary, secondary schools, and academy trusts saving £135.7M in lifetime energy bills.",
+    "type": "point",
+    "style_config": {
+      "color": "#003479",
+      "fillColor": "#04fc52",
+      "fillOpacity": 0.9,
+      "radius": 6.5,
+      "weight": 1.5
+    },
+    "visible": false,
+    "created_at": "2026-09-09 17:09:25"
+  },
+  {
+    "id": 13,
+    "name": "GBE Delivered Schemes - Hospitals",
+    "description": "78 clean energy installations across NHS hospital trusts delivering estimated £199.8M in healthcare energy savings.",
+    "type": "point",
+    "style_config": {
+      "color": "#003479",
+      "fillColor": "#33ddec",
+      "fillOpacity": 0.9,
+      "radius": 6.5,
+      "weight": 1.5
+    },
+    "visible": false,
+    "created_at": "2026-09-09 17:21:09"
+  },
+  {
+    "id": 14,
+    "name": "GBE Delivered Schemes - Community",
+    "description": "184 clean energy installations across Community Energy Fund projects (53) and municipal civic facilities (131).",
+    "type": "point",
+    "style_config": {
+      "color": "#003479",
+      "fillColor": "#a78bfa",
+      "fillOpacity": 0.9,
+      "radius": 6.5,
+      "weight": 1.5
+    },
+    "visible": false,
+    "created_at": "2026-09-09 17:21:09"
   }
 ]
